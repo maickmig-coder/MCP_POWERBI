@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "GC - Usados"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b5d34e93-7305-4737-84b3-4c63efe1b336"
+  }
+}

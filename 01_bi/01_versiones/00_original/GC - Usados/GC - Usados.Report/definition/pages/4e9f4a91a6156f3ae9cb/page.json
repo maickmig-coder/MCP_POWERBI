@@ -1,0 +1,106 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "4e9f4a91a6156f3ae9cb",
+  "displayName": "Comparativa D",
+  "displayOption": "FitToPage",
+  "height": 1500,
+  "width": 1300,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "27b4a276de5d81a7b29a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "LinkTable"
+              }
+            },
+            "Property": "Tipo"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F6F6F5'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "12D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "8819bdb06ef3ce573185",
+      "target": "8f2c9ac33265f938a863",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ad7a30ce7541d1c8675b",
+      "target": "a8b3b0a75e044a34cfe9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "ad7a30ce7541d1c8675b",
+      "target": "dd362712fb7dadba912d",
+      "type": "DataFilter"
+    },
+    {
+      "source": "8f2c9ac33265f938a863",
+      "target": "a8b3b0a75e044a34cfe9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "8f2c9ac33265f938a863",
+      "target": "ad7a30ce7541d1c8675b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "dd362712fb7dadba912d",
+      "target": "a8b3b0a75e044a34cfe9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "dd362712fb7dadba912d",
+      "target": "ad7a30ce7541d1c8675b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "8819bdb06ef3ce573185",
+      "target": "a8b3b0a75e044a34cfe9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "8819bdb06ef3ce573185",
+      "target": "ad7a30ce7541d1c8675b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "8819bdb06ef3ce573185",
+      "target": "dd362712fb7dadba912d",
+      "type": "DataFilter"
+    }
+  ]
+}

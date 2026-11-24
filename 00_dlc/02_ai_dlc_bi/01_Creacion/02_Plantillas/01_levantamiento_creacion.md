@@ -1,146 +1,112 @@
 # PLANTILLA — LEVANTAMIENTO DE BI NUEVO
 
-Completar lo conocido; dejar explícito `Pendiente`, `No aplica` o `Por confirmar` cuando corresponda. No inventar respuestas.
+Se guarda como `MCP_POWERBI\02_censo\[Nombre exacto BI]\[Nombre exacto BI] - levantamiento.md`.
+Completar lo conocido; dejar explícito `Pendiente`, `No aplica` o `Por confirmar`. No inventar respuestas.
 
-## 1. Identificación y trazabilidad
+## 1. Identificación y avance
 - Nombre exacto del BI:
-- Correo de quien trabaja/modifica:
+- Título del header y su ancho calculado (`17_diccionario_formatos.md` 2.1; título corto solo si pasa de ~40 caracteres):
+- Correo de quien trabaja/diseña:
 - Correo de quien solicita/es dueño:
 - Fecha de inicio:
-- Estado inicial:
-- CENSO del BI: `No aplica` para BI nuevo / `Reclasificar solicitud` si parte de un BI existente.
-- Diccionario de datos usado: `diccionario_id` / `No vigente — solicitado` (obligatorio; ver sección 5).
-- Ruta README histórico: `MCP_POWERBI\02_censo\[Nombre exacto BI]\README.md`
-- Ruta de trabajo Kiro: `MCP_POWERBI\01_bi\01_versiones\01_kiro\[Nombre exacto BI]\`
+- Avance: `5 % / 20 % / 35 % / 55 % / 80 % / 90 % / 95 % / 100 %` — fase actual:
+- CENSO del BI: `No aplica` (BI nuevo) / `Reclasificar solicitud` si parte de un BI existente.
+- Guía de filtros y formatos usada: `guia_id`
+- Diccionario de datos usado: `diccionario_id` / `No aplica (solo Excel)`
+- Ruta de trabajo: `MCP_POWERBI\01_bi\01_versiones\01_kiro\[Nombre exacto BI]\`
 
-## 2. Contexto y finalidad
-- ¿De qué trata el BI?
-- ¿Qué problema/necesidad busca resolver?
-- ¿Cuál es la finalidad?
-- ¿Qué decisiones debe apoyar?
-- ¿Qué preguntas debe responder?
-- Público objetivo y perfiles de uso:
+## 2. Qué quiere saber el cliente
+- ¿Qué decisiones va a tomar con el tablero?
+- Público y frecuencia de uso:
+- ¿Contra qué se compara? (periodo anterior, meta, otro centro…)
+
+| # | Pregunta que debe responder el tablero | Prioridad |
+|---|---|---|
+| P1 | | |
+
 - Alcance incluido:
 - Fuera de alcance:
 - Criterios de aceptación:
-- Restricciones y supuestos pendientes:
+- Supuestos pendientes:
 
-## 3. KPIs y reglas de negocio
-- ¿El usuario define los KPIs o desea propuestas de IA?: `Usuario define / Desea propuestas IA / Pendiente`
+## 3. Origen de los datos
 
-| KPI | Qué mide | Fórmula/lógica | Campos | Granularidad | Fuente | Filtros/periodo | Criterio de validación | Decisión |
-|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | |
+¿De dónde vamos a tomar los datos? (marcar todas las que apliquen)
+- [ ] Excel / CSV
+- [ ] DWH (Athena)
+- [ ] Base SQL (indicar cuál: PSC u otra)
+- [ ] Otra:
 
-- Reglas/excepciones de negocio:
-- Definición de periodos/fechas:
-- Tratamiento de nulos/duplicados:
-- Moneda/zona horaria/unidades, cuando aplique:
-- Fuente de verdad y método de conciliación:
+| Fuente | Tipo | Servidor/DSN, base y tabla — o ruta del archivo y hoja | Conexión | Origen del dato de conexión | Estado |
+|---|---|---|---|---|---|
+| | Excel / Athena / SQL / Otra | | `Replicada de [tablero]` / `Nueva` | `Diccionario (objeto_id)` / `Catálogo de Athena, sin uso previo` / `Encabezados del archivo` / `Esquema suministrado por [correo]` | `Escrita y revisada por la IA` / `Verificada por el analista [fecha]` |
 
-## 4. Visualizaciones y páginas
-- ¿El usuario define los gráficos o desea propuestas de IA?: `Usuario define / Desea propuestas IA / Pendiente`
+- Columnas incluidas y excluidas (con motivo; datos personales solo con decisión registrada):
+- Filtros de carga (qué filas se traen), decididos por el analista:
+- Filtros de carga que usan otros tableros (solo referencia; decisión para este BI):
+- Consultas SQL de otros tableros reutilizadas: filtros quitados / conservados (Paso 3.1 de la regla 16):
+- Excel: ruta acordada, hoja o tabla, dueño del archivo, cada cuánto se reemplaza:
+- Diferencias entre el diccionario y la conexión real (para reportar):
+- Dependencias externas (tablas o archivos que aún no existen):
+- No registrar contraseñas, tokens, secretos ni credenciales.
 
-| Página | Propósito | Pregunta que responde | Visual | Campos/medidas | Filtros | Ubicación sugerida | Decisión |
+## 4. KPIs
+- ¿Los define el analista o se proponen desde los datos?: `Analista / Propuesta desde la base / Pendiente`
+
+| KPI | Pregunta (P#) | Qué mide | Fórmula en palabras | Columnas | Granularidad | Periodo/filtros | Cómo se valida | Origen | Decisión | Correo |
+|---|---|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | `Analista / IA` | `Aprobado / Rechazado / Pendiente` | |
+
+- Reglas de negocio (fechas, estados, duplicados, nulos, monedas):
+- Fuente de verdad para conciliar cifras:
+
+## 5. Páginas y gráficos
+- ¿Los define el analista o se proponen según las preguntas?: `Analista / Propuesta / Pendiente`
+
+| Página | Pregunta (P#) | Tipo de pregunta (18, sección 3) | Gráfico | Campos/medidas | Posición (17, sección 3) | Decisión | Correo |
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
 
-- Cantidad de páginas:
-- Requisitos explícitos de layout:
-- Navegación:
-- Jerarquía de filtros corporativos presentes:
-- Filtros adicionales:
-- Botones, bookmarks y estados alternativos:
-- Drill-down / drill-through:
-- Tooltips:
-- Exportaciones:
-- Requisitos de accesibilidad/lectura:
+- Botones, navegación, marcadores:
+- Drill-through / tooltips / exportaciones:
 
-## 5. Fuentes y conexiones
+## 6. Filtros del header (segmentaciones)
 
-Fuente pedida por el usuario (en sus palabras):
+| Orden | Filtro | Campo (Tabla[columna]) | Propuesto por | Ancho calculado (17, 4.1) | Decisión |
+|---|---|---|---|---|---|
+| 1 | | | `Analista / IA (existe en la fuente; referencia guía §3)` | | |
 
-| Fuente/servidor | Motor | Base/esquema | Tablas/vistas/archivos | Método de conexión | Entorno | Dueño/permiso | Frecuencia de actualización | Origen del dato de conexión | Verificación en conexión real |
-|---|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | `Diccionario (objeto_id)` / `Catálogo de Athena, sin uso previo (esquema.tabla)` / `Nueva — esquema suministrado por [correo]` | `Simulación` / `Verificada [fecha]` / `No verificada` |
-
-Ejemplo: "Athena, Entregas Totales" → objeto `amazon_athena:Athena_ODBC2/AwsDataCatalog/bi_materialized_data/entregas_totales` del diccionario; consultas `Sim_entregas_totales` / `Real_entregas_totales` / `Src_entregas_totales`.
-
-- Filtros de carga del BI de referencia que se aplican / no se aplican (con decisión):
-- Columnas incluidas y excluidas (con justificación; atención a datos personales):
-- Filtros de carga de otros BI listados en la ficha y decisión para este BI:
-- Puntos abiertos de la ficha que afectan KPI de este BI y tratamiento:
-- Diferencias encontradas entre el diccionario y la conexión real (reportadas para actualizar censo/diccionario):
-- Fuentes no encontradas en el diccionario y responsable de suministrar sus datos o esquema:
-- Dependencias externas (tablas/vistas que no existen en origen):
-
-- Gateway/servicio requerido:
-- Parámetros por entorno:
-- Restricciones de acceso:
-- No registrar contraseñas, tokens, secretos ni credenciales.
-
-## 6. Modelo semántico
-- Tipo de modelo y justificación:
+## 7. Modelo semántico
 - Granularidad de cada tabla:
-- Hechos:
-- Dimensiones:
-- Claves:
-- Relaciones/cardinalidad/dirección de filtro:
-- Calendario y relaciones de fecha:
-- Medidas existentes reutilizables:
-- Medidas nuevas aprobadas:
-- Columnas/tablas calculadas:
+- Hechos / dimensiones / claves:
+- Relaciones (cardinalidad y dirección):
+- Calendario:
+- Tabla `Fecha De Actualización` (patrón 17, 2.3): `Sí`
+- Medidas reutilizadas de otros censos:
 - Transformaciones Power Query/SQL:
-- Tipos de datos, nulos, duplicados y controles de calidad:
-- Volumen aproximado y necesidades de rendimiento:
+- Volumen aproximado:
 
-## 7. Seguridad y operación
-- RLS/perfiles/restricciones:
+## 8. Diseño
+- Logo Nebula disponible en `00_dlc\02_ai_dlc_bi\00_fuentes\Logo_Nebula.png`:
+- Excepciones al estándar solicitadas y aprobación:
+- Decisiones abiertas del estándar, solo si este tablero las necesita: colores 6–8 del tema (4.17-2), color de advertencia (4.17-3):
+
+## 9. Seguridad y operación
+- RLS / perfiles:
 - Sensibilidad de datos:
-- Permisos de acceso/publicación:
-- Frecuencia y ventana de actualización:
-- Gateway/credenciales administradas:
-- Exportación/retención:
-- Evidencia de prueba de actualización:
-- Evidencia de prueba de seguridad:
-
-## 8. Diseño corporativo
-- Logo oficial disponible en `MCP_POWERBI\00_dlc\02_ai_dlc_bi\00_fuentes\Logo_Nebula.png`:
-- Header y última actualización:
-- Filtros corporativos aplicables:
-- Botones, cards, gráficos y tablas:
-- Colores/leyendas/navegación:
-- Excepciones solicitadas por el usuario y aprobación:
-- Decisiones pendientes del estándar (sección 4.17 del diseño) que afectan este BI y respuesta:
-  - unidades px/pt:
-  - colores 6–8 del tema:
-  - color de advertencia:
-  - tono de valores KPI de feedback:
-  - jerarquía de filtros (si no es dominio Leads):
-
-## 9. Riesgos, dependencias y pruebas
-- Riesgo inicial: `Bajo / Medio / Alto`
-- Dependencias principales:
-- Riesgos de datos/modelo/seguridad:
-- Pruebas de KPIs/totales:
-- Pruebas de filtros e interacciones:
-- Pruebas de actualización/RLS:
-- Pruebas de rendimiento:
-- Evidencia disponible:
+- Frecuencia de actualización:
+- Notas para la publicación que hará el analista (puerta de enlace, ruta del Excel, credenciales administradas):
 
 ## 10. Registro de decisiones
-| Fecha | Tema | Requisito o propuesta IA | Impacto/riesgo | Decisión | Correo decisor | Motivo/evidencia |
+| Fecha | Tema | Requisito o propuesta IA | Impacto/riesgo | Decisión | Correo decisor | Motivo |
 |---|---|---|---|---|---|---|
 | | | | | `Aprobado / Rechazado / Pendiente` | | |
 
-## 11. Entrega
-- Ruta Kiro:
-- Versión/referencia candidata:
-- Validaciones completadas:
-- Validaciones pendientes y responsable:
-- Alertas:
-- Versión base guardada en `01_versiones\00_original\[BI]` y census_id del censo Inicial:
-- README actualizado:
-- Registro central actualizado:
-- Documentación funcional/técnica:
-- Estado final: `En construcción / Bloqueado / Validado / Listo para entrega`
+## 11. Revisión y cierre
+- Desarrollo terminado y confirmado con el analista (90 %): fecha
+- Revisión del analista: conexión verificada, cifras conciliadas, ajustes (95 %): fecha
+- Versión guardada en `01_versiones\00_original\[BI]\`:
+- Censo `Inicial` registrado (obligatorio): census_id
+- Validación del censo con el dueño: `Hecha / Pendiente (Modificación y Depuración bloqueadas hasta hacerla)`
+- Publicación: a cargo del analista
+- Estado final: `En construcción / Bloqueado / Pendiente de censo / Listo para entrega`

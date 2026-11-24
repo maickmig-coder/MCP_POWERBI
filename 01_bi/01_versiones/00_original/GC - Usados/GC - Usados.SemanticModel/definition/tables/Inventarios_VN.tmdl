@@ -1,0 +1,269 @@
+table Inventarios_VN
+	lineageTag: 0148cf56-291d-4f83-8279-d16cae36c1db
+
+	column Ano_Periodo
+		dataType: string
+		lineageTag: 43e6c71f-4857-467e-8da7-dc42a8c1c9ce
+		summarizeBy: none
+		sourceColumn: Ano_Periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes_Periodo
+		dataType: string
+		lineageTag: c9cf41cc-2b3e-4f3c-bdf4-cb923534527e
+		summarizeBy: none
+		sourceColumn: Mes_Periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdEmpresas
+		dataType: string
+		lineageTag: 66555fba-40b1-4def-9649-fcc8cfcd68f5
+		summarizeBy: none
+		sourceColumn: IdEmpresas
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdCentros
+		dataType: string
+		lineageTag: 425f7ec8-8ec8-4c85-9d12-a6beb15385a3
+		summarizeBy: none
+		sourceColumn: IdCentros
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreEmpresa
+		dataType: string
+		lineageTag: c6a66edc-c502-45f1-a72a-d1ac3e346a45
+		summarizeBy: none
+		sourceColumn: NombreEmpresa
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreCentro
+		dataType: string
+		lineageTag: 8029e6bc-62bd-4cdb-b7b1-20573f6d7900
+		summarizeBy: none
+		sourceColumn: NombreCentro
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdMarcas
+		dataType: string
+		lineageTag: b28853fe-9aaf-4d36-8ed3-0134dbe09083
+		summarizeBy: none
+		sourceColumn: IdMarcas
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdGamas
+		dataType: int64
+		formatString: 0
+		lineageTag: 1175a5e1-edcf-4786-9ecd-e839718182ff
+		summarizeBy: sum
+		sourceColumn: IdGamas
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreMarca
+		dataType: string
+		lineageTag: eee85903-eb0e-413c-8ea7-6730beb66e9d
+		summarizeBy: none
+		sourceColumn: NombreMarca
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreGama
+		dataType: string
+		lineageTag: 5f3a8e4c-e341-470e-91d7-668548eca31a
+		summarizeBy: none
+		sourceColumn: NombreGama
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreModelo
+		dataType: string
+		lineageTag: 6e1228b5-d48b-4c80-954a-7cfe6848bbe8
+		summarizeBy: none
+		sourceColumn: NombreModelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column vin
+		dataType: string
+		lineageTag: 05058705-c1ad-4e06-98bb-8830434bf581
+		summarizeBy: none
+		sourceColumn: vin
+
+		annotation SummarizationSetBy = Automatic
+
+	column DescripcionCompraEstados
+		dataType: string
+		lineageTag: 12860068-8ee1-4456-b026-180029be19ae
+		summarizeBy: none
+		sourceColumn: DescripcionCompraEstados
+
+		annotation SummarizationSetBy = Automatic
+
+	column UsoDestino
+		dataType: string
+		lineageTag: ed19e6ec-6bb2-456e-8536-3c92c1906dfe
+		summarizeBy: none
+		sourceColumn: UsoDestino
+
+		annotation SummarizationSetBy = Automatic
+
+	column valorcompra
+		dataType: double
+		lineageTag: d30d6e93-3897-441c-8a1a-96a58865a910
+		summarizeBy: sum
+		sourceColumn: valorcompra
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CaseUnidadNegocio
+		dataType: string
+		lineageTag: 2dbb70dc-3561-40f5-8db4-ec70f03c6f7a
+		summarizeBy: none
+		sourceColumn: CaseUnidadNegocio
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaDeCorte
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ccc2622c-6e8e-4ca2-9364-2d2a9e353dde
+		summarizeBy: none
+		sourceColumn: FechaDeCorte
+
+		variation Variación
+			isDefault
+			relationship: 6d3bedb5-078f-4a1f-b7f3-8199a6cfd18d
+			defaultHierarchy: LocalDateTable_951461f7-24e2-4270-88ab-5e76994dd265.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaFactura
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2c75e00a-bcb6-4e92-ac90-2ed2c9cda14b
+		summarizeBy: none
+		sourceColumn: FechaFactura
+
+		variation Variación
+			isDefault
+			relationship: 3278f41f-80f4-4c5b-a66a-f59cbdcbf0e5
+			defaultHierarchy: LocalDateTable_c719db26-a888-463b-ac8f-b42854648c6b.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dias
+		dataType: int64
+		formatString: 0
+		lineageTag: 07fb1d23-b2aa-49fb-bece-900eb1101e15
+		summarizeBy: sum
+		sourceColumn: Dias
+
+		annotation SummarizationSetBy = Automatic
+
+	column Edad
+		dataType: string
+		lineageTag: 6ef0ba2a-b7ae-42ae-b876-b4059f14ee11
+		summarizeBy: none
+		sourceColumn: Edad
+
+		annotation SummarizationSetBy = Automatic
+
+	column pacto
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e2ff09a-11c1-4570-a4f9-94833ba53f15
+		summarizeBy: sum
+		sourceColumn: pacto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 917a552c-84b2-4c62-ae22-e4238fe585e8
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		variation Variación
+			isDefault
+			relationship: 222b87c6-6b12-42d6-be1f-d6f9385a5c98
+			defaultHierarchy: LocalDateTable_a877fcdc-95cd-4948-b112-1b892e631a9d.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Llave = DATE(YEAR([Fecha]),MONTH([fecha]),DAY([Fecha]))&"|Nuevos|"&[NombreMarca]&"|"&[NombreGama]&"|"&[Centro]&"|N/A|N/A|N/A"
+		lineageTag: ad9b4d24-de7b-443e-9e3e-2bcd51ba57ab
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dias2 =
+			var _1 = DATEDIFF(Inventarios_VN[FechaFactura],Inventarios_VN[FechaDeCorte],DAY)
+			         var _2 = IF(_1<=30 && Inventarios_VN[FechaFactura]<>BLANK(),"Tipo A(<30 Días)",
+			IF(_1>30 && _1<=60,"Tipo B(<60 Días)",
+			IF(_1>60 && _1<=90,"Tipo C(<90 Días)",
+			IF(_1>90 && _1<=120,"Tipo D(>90 Días <120 Días)",
+			IF(_1>120 && _1<=150,"Tipo D(>120 Días <150 Días)",
+			IF(_1>150,"Tipo B(150 Días)"))))))
+			RETURN _1
+		formatString: 0
+		lineageTag: 8c2b4cf2-2c98-44b7-a8cc-e13f01582994
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Centro =
+			COALESCE(
+			LOOKUPVALUE('vw_UnidadDeNegocio (2)'[NombreCentro],
+			'vw_UnidadDeNegocio (2)'[CodEmpresa],Inventarios_VN[IdEmpresas],
+			'vw_UnidadDeNegocio (2)'[CodCentro],Inventarios_VN[IdCentros],
+			'vw_UnidadDeNegocio (2)'[CodMarca],Inventarios_VN[IdMarcas],
+			'vw_UnidadDeNegocio (2)'[EC-M],"SI"),
+			IF([NombreCentro]="Minorista",CALCULATE(MAX('vw_UnidadDeNegocio (2)'[NombreCentro]),FILTER('vw_UnidadDeNegocio (2)',
+			'vw_UnidadDeNegocio (2)'[CodEmpresa]=Inventarios_VN[IdEmpresas]&&
+			'vw_UnidadDeNegocio (2)'[CodCentro]=Inventarios_VN[IdCentros]&&
+			'vw_UnidadDeNegocio (2)'[EC-M]="SI")),
+			[NombreCentro]))
+		lineageTag: 69bb5bfa-7f99-42d9-ac08-1207707fae54
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Inventarios_VN = m
+		mode: import
+		source =
+				let
+				    Origen = PowerPlatform.Dataflows(null),
+				    Workspaces = Origen{[Id="Workspaces"]}[Data],
+				    #"b2ee365d-2f16-431d-a22b-a3d39f915104" = Workspaces{[workspaceId="b2ee365d-2f16-431d-a22b-a3d39f915104"]}[Data],
+				    #"b8a56a41-261b-47ff-8085-1fc406ba92de" = #"b2ee365d-2f16-431d-a22b-a3d39f915104"{[dataflowId="b8a56a41-261b-47ff-8085-1fc406ba92de"]}[Data],
+				    Inventarios_VN_ = #"b8a56a41-261b-47ff-8085-1fc406ba92de"{[entity="Inventarios_VN",version=""]}[Data],
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Inventarios_VN_,{{"Ano_Periodo", type text}, {"Mes_Periodo", type text}}),
+				    #"Personalizada agregada" = Table.AddColumn(#"Tipo cambiado", "Fecha", each "1"&"/"&[Mes_Periodo]&"/"&[Ano_Periodo]),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Personalizada agregada",{{"Fecha", type date}}),
+				    #"Filas filtradas" = Table.SelectRows(#"Tipo cambiado1", each [Fecha] >= #date(2025, 1, 1)),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Filas filtradas",{"IdSecciones", "UltimaUbicacionVN", "UbicacionVNFechaInventario", "v2", "ECS", "Llave"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

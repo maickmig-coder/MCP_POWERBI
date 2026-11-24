@@ -1,107 +1,77 @@
 # CHECKLIST INTEGRAL — CREACIÓN DE BI
 
-Marcar `No aplica` con motivo cuando un control no corresponda. No declarar el BI listo si existe un bloqueo de seguridad, exactitud, integridad o aceptación.
+Checklist único de Creación (reemplaza a `checklist_general.md`, que era una copia idéntica). Marcar `Cumple`,
+`No cumple` o `No aplica` (con motivo). No declarar el BI listo si existe un bloqueo de seguridad, exactitud,
+integridad, aceptación o censo.
 
-## A. Inicio y alcance
+## A. Inicio y trazabilidad (fase 1 · 5 %)
 - [ ] Se confirmó que es un BI nuevo y no una modificación/depuración disfrazada.
-- [ ] Nombre exacto del BI aprobado.
-- [ ] Correo de quien trabaja/modifica registrado.
-- [ ] Correo de quien solicita/es dueño registrado.
-- [ ] README histórico creado en `02_censo\[Nombre exacto BI]\README.md`.
-- [ ] Registro central actualizado.
-- [ ] Objetivo, público, decisiones a soportar y alcance definidos.
-- [ ] Requisitos obligatorios separados de propuestas de IA.
-- [ ] Criterios de aceptación y exclusiones documentados.
-- [ ] Decisiones y aprobaciones registradas.
-- [ ] Nivel de riesgo inicial definido.
-- [ ] Carpeta de trabajo Kiro creada y ruta verificada.
-- [ ] CENSO del BI marcado `No aplica` por ser creación nueva; si parte de un BI existente, se reclasificó la solicitud.
+- [ ] Nombre exacto del BI aprobado y título del header acordado (título corto solo si pasa de ~40 caracteres).
+- [ ] Correo de quien trabaja/diseña y correo de quien solicita/es dueño registrados.
+- [ ] README, levantamiento (`[BI] - levantamiento.md`) y fila del registro central creados en `02_censo`.
+- [ ] Carpeta de trabajo `01_kiro\[Nombre exacto BI]\` creada y ruta verificada.
+- [ ] Guía de filtros y formatos al día (`guia_creacion.py estado` = AL_DIA) y su `guia_id` registrado.
+- [ ] Avance informado y registrado en el README.
 
-## B. Fuentes y acceso
-- [ ] El diccionario de datos se validó como vigente y su `diccionario_id` quedó registrado.
-- [ ] La fuente pedida se ubicó en el diccionario (o se declaró fuente nueva con datos/esquema suministrados).
-- [ ] Se decidieron con el usuario columnas (incluidos datos personales) y filtros de carga de otros BI; nada se heredó en silencio.
-- [ ] Modo simulación aplicado: parámetro `ModoSimulacion`, consultas `Sim_` / `Real_` / `Src_` copiadas del diccionario; tablas del modelo parten solo de `Src_`; carga deshabilitada en `Sim_` / `Real_` / `Src_`.
-- [ ] Versión liberada con `ModoSimulacion = false`; esquema real verificado contra la ficha; diferencias reportadas para actualizar censo/diccionario.
-- [ ] No se crearon tablas ni vistas en la base de datos; faltantes en origen registrados como dependencia externa.
-- [ ] Datos personales de la fuente excluidos o incluidos con justificación aprobada.
-- [ ] Sistemas, servidores, motores, bases, esquemas, tablas/vistas y archivos identificados.
-- [ ] Método de conexión y entorno (desarrollo/pruebas/producción) documentados.
-- [ ] Accesos autorizados verificados sin guardar contraseñas, tokens ni secretos en archivos.
-- [ ] Dueño de la fuente y restricciones de uso identificados cuando estén disponibles.
-- [ ] Frecuencia de actualización y ventana de disponibilidad acordadas.
-- [ ] Gateway, credenciales administradas, permisos de servicio y dependencias de actualización revisados cuando aplique.
-- [ ] Calidad de fuente: duplicados, nulos, claves, tipos, fechas, granularidad y cobertura evaluados.
-- [ ] SQL, Power Query, Dataflows/Flows, Excel y archivos se documentan cuando aplican.
-- [ ] Filtros de origen y selección de columnas se evalúan por necesidad funcional y volumen; no se eliminan campos unilateralmente.
+## B. Levantamiento (fase 2 · 20 %)
+- [ ] Preguntas del cliente registradas (P1, P2…) antes de definir KPIs o gráficos.
+- [ ] Se preguntó si el analista define los KPIs o desea propuestas desde la base.
+- [ ] Cada KPI responde a una pregunta, se puede calcular con columnas existentes y quedó aprobado, rechazado o pendiente.
+- [ ] Se preguntó si el analista define los gráficos o desea propuestas; cada gráfico es el adecuado para su tipo de pregunta (`18_kpis_y_graficos.md`).
+- [ ] Filtros del header dados por el analista; los propuestos por la IA existen en la fuente.
+- [ ] Alcance, exclusiones, criterios de aceptación, reglas de negocio y fuente de verdad documentados.
+- [ ] Decisiones abiertas del diseño (4.17-2, 4.17-3) preguntadas solo si el tablero las necesita.
 
-## C. Reglas de negocio y KPIs
-- [ ] Definiciones de negocio, fórmulas, excepciones y responsables de validación documentados.
-- [ ] Cada KPI tiene nombre, propósito, fórmula/lógica, campos requeridos, granularidad y formato.
-- [ ] Se preguntó si el usuario define los KPIs o desea propuestas de IA.
-- [ ] Cada propuesta de IA quedó marcada como aprobada, rechazada o pendiente.
-- [ ] Totales, periodos, monedas, zonas horarias y tratamiento de nulos definidos cuando aplican.
-- [ ] Fuente de verdad y método de conciliación de cifras definidos.
+## C. Fuentes y conexión (fase 3 · 35 %)
+- [ ] Se preguntó de dónde se consumen los datos (Excel/CSV, DWH Athena, SQL, otra).
+- [ ] Excel/CSV: ruta acordada (fuera del repositorio), hoja o tabla, parámetro `RutaArchivo`, tipos fijados.
+- [ ] Athena/SQL: diccionario vigente (`diccionario_id` registrado); fuente ubicada o declarada nueva.
+- [ ] Si la conexión ya existía en otro tablero, se replicó igual.
+- [ ] Consultas SQL de otros tableros: no se copiaron sus filtros sin decisión registrada.
+- [ ] Columnas, datos personales y filtros de carga decididos por el analista; nada se heredó en silencio.
+- [ ] Modo simulación aplicado cuando corresponde (`ModoSimulacion`, `Sim_` / `Real_` / `Src_`, carga deshabilitada en esas consultas).
+- [ ] No se crearon tablas ni vistas en la base; faltantes registrados como dependencia externa.
+- [ ] Ninguna contraseña, token ni cadena con credenciales en archivos.
 
-## D. Modelo semántico y cálculos
-- [ ] Granularidad de cada tabla definida.
-- [ ] Tablas de hechos/dimensiones y claves identificadas.
-- [ ] Relaciones, cardinalidad y dirección de filtro justificadas.
-- [ ] Tabla calendario y relaciones de fecha definidas cuando aplican.
-- [ ] Medidas reutilizables identificadas antes de crear lógica duplicada.
-- [ ] Columnas calculadas, tablas calculadas, transformaciones y DAX tienen justificación.
-- [ ] Tipos de datos, claves, valores nulos y calidad de relaciones validados.
-- [ ] RLS y demás restricciones de seguridad diseñadas y probadas cuando aplican.
-- [ ] No hay credenciales ni secretos incrustados en código, consultas o documentación.
+## D. Modelo (fase 4 · 55 %)
+- [ ] Granularidad, hechos/dimensiones, claves y relaciones justificadas.
+- [ ] Calendario y tabla `Fecha De Actualización` (patrón 17 §2.3).
+- [ ] Medidas reutilizables revisadas antes de crear lógica nueva; medidas aprobadas.
+- [ ] Tipos, nulos, duplicados y relaciones validados.
+- [ ] RLS diseñada y probada cuando aplica.
 
-## E. Páginas, visuales e interacción
-- [ ] Cada página tiene propósito y público definidos.
-- [ ] Se preguntó si el usuario define los gráficos o desea propuestas de IA.
-- [ ] Cada visual tiene propósito, campos/medidas y página asignada.
-- [ ] La ubicación responde a la mesa de trabajo; no se ubicaron visuales arbitrariamente.
-- [ ] Jerarquía de filtros corporativos aplicada a los filtros que realmente existen.
-- [ ] Títulos, nombres de campos y etiquetas corresponden al contenido real.
-- [ ] Header, logo oficial, última actualización, separador, filtros, botones, KPIs, gráficos, tablas, leyendas y navegación validados.
-- [ ] Solo logo Nebula en el header (sin logos de marca salvo excepción aprobada).
-- [ ] Segmentaciones en estilo oscuro (`#474747`, borde `#323131`, texto `#FFFFFF`, 69 × 135).
-- [ ] Botones con radio 6 px; variante menú con fondo `#1A73E8` y texto blanco.
-- [ ] dataColors del tema en el orden corporativo (azul, violeta, rojo, teal, naranja).
-- [ ] Contraste, legibilidad, consistencia y accesibilidad básica revisados; textos con colores que no cumplen 4.5:1 advertidos.
-- [ ] Decisiones pendientes del estándar (4.17) preguntadas o supuesto registrado.
-- [ ] Marcadores, botones, navegación, tooltips, drill-through, drill-down, exportaciones e interacciones probados cuando aplican.
-- [ ] Visuales ocultos y estados alternativos revisados; no hay objetos rotos heredados de plantillas/copias.
+## E. Páginas y diseño (fase 5 · 80 %)
+- [ ] Header de 156: título (x 10, ancho por caracteres), separador donde termina el título y «Última actualización» 15 px después del separador (y 7) en todas las páginas.
+- [ ] Solo logo Nebula (x 1144); ningún otro logo.
+- [ ] Segmentaciones oscuras de 69 de alto, radio 6, ancho calculado por caracteres (17 §4.1), en una fila desde x 9 y en el orden de la jerarquía.
+- [ ] Fila de KPI, botones y gráficos en las posiciones de 17 §3 (u otra composición aprobada).
+- [ ] Circulares/anillos con porcentaje y máximo 6 porciones; barras ordenadas con valor; tiempo en orden cronológico.
+- [ ] Títulos de gráficos y filtros corresponden al contenido real.
+- [ ] Tema basado en `Tema_1_BI_Nebula` con `good` `#4B8435` y `bad` `#B53737`; dataColors en orden corporativo.
+- [ ] Letras en pt con el número del diseño; contraste revisado.
+- [ ] Marcadores, botones, navegación e interacciones revisados; sin visuales ocultos ni objetos rotos.
 
-## F. Actualización, seguridad y operación
-- [ ] Frecuencia de actualización acordada y documentada.
-- [ ] Parámetros y rutas dependientes del entorno identificados.
-- [ ] Prueba de actualización realizada o marcada pendiente con responsable.
-- [ ] RLS probada con perfiles autorizados cuando aplica.
-- [ ] Requisitos de exportación, retención y sensibilidad considerados.
-- [ ] Dependencias de gateway, credenciales gestionadas y permisos de publicación documentados cuando aplican.
+## F. Validación técnica (fase 6 · 90 %)
+- [ ] Sin referencias rotas ni campos inexistentes.
+- [ ] Formato PBIP y estructura de proyecto válidos; archivos de texto en UTF-8 sin BOM cuando corresponde.
+- [ ] Desarrollo confirmado como terminado con el analista.
 
-## G. Pruebas y rendimiento
-- [ ] Cifras conciliadas con la fuente de verdad o evidencia de aceptación registrada.
-- [ ] KPIs, totales, conteos, filtros y periodos probados.
-- [ ] Relaciones, medidas, páginas e interacciones probadas.
-- [ ] Volumen, cardinalidad, tamaño y tiempos de actualización/renderizado evaluados cuando es posible.
-- [ ] Se midió antes/después si se hicieron optimizaciones.
-- [ ] Diferencias no esperadas investigadas y explicadas.
-- [ ] No se sacrificó exactitud por rendimiento sin aprobación.
+## G. Revisión del analista (fase 7 · 95 %)
+- [ ] El analista abrió el tablero, ingresó credenciales, guardó la conexión y actualizó sin errores.
+- [ ] `ModoSimulacion = false` (si se usó); esquema real verificado; diferencias reportadas para el censo/diccionario.
+- [ ] Cifras conciliadas con la fuente de verdad; filtros, periodos e interacciones probados.
+- [ ] Anchos de segmentación recalculados con los datos reales (17 §4.1).
+- [ ] Ajustes hechos en `01_kiro` y aprobación registrada.
 
-## H. Artefactos, documentación y entrega
-- [ ] Artefactos se encuentran en la copia Kiro.
-- [ ] Formato PBIP y estructura de proyecto conservados cuando aplique.
-- [ ] Tema JSON u otros activos corporativos documentados cuando se usaron.
-- [ ] README histórico actualizado.
-- [ ] Registro central actualizado.
-- [ ] Registro de creación/decisiones completado; Registro de Cambio usado cuando corresponda.
-- [ ] Documentación funcional y técnica guardada en `MCP_POWERBI\01_documentacion_tableros` cuando aplique.
-- [ ] Archivos de texto comprobados para codificación y BOM conforme a requisitos.
-- [ ] Alertas, riesgos, limitaciones y pendientes comunicados.
-- [ ] Versión/referencia entregada identificada y mecanismo de reversibilidad verificado.
-- [ ] Versión base aprobada guardada en `01_versiones\00_original\[Nombre exacto BI]\` y censada (tipo `Inicial`); el censo actualizó el diccionario.
-- [ ] Registro central refleja estado final y correos obligatorios.
-- [ ] Estado `Listo para entrega` sustentado por pruebas y aceptación.
+## H. Versión, censo y cierre (fase 8 · 100 %)
+- [ ] Versión guardada en `01_versiones\00_original\[Nombre exacto BI]\`.
+- [ ] Censo `Inicial` registrado (obligatorio, no se canceló ni pospuso); el censo actualizó el diccionario.
+- [ ] Validación del censo con el dueño hecha, o registrada como pendiente con su advertencia.
+- [ ] README (census_id de cierre, versión, 100 %) y registro central actualizados.
+- [ ] Notas para la publicación entregadas; la publicación la hace el analista.
+- [ ] Alertas, riesgos y pendientes comunicados.
 
 ## Bloqueos de Creación
-No declarar `Listo para entrega` si falta la aprobación del alcance, hay discrepancias críticas sin resolver, la seguridad/RLS necesaria no está validada, la actualización no es operativa cuando es requisito, existen errores bloqueantes de integridad o no se puede identificar la versión entregada. Documentar la causa y el estado.
+No declarar `Listo para entrega` si falta la aprobación del alcance, hay discrepancias críticas sin resolver, la
+conexión no fue verificada por el analista, la seguridad/RLS necesaria no está validada, existen errores bloqueantes
+de integridad o el censo `Inicial` no está registrado. Documentar la causa y el estado.

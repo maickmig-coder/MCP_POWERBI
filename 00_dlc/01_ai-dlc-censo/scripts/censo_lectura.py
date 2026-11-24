@@ -270,7 +270,9 @@ def read_model(sm_def: Path, root: Path) -> dict:
     if ex.exists():
         for e in parse_tmdl(ex.read_text(encoding="utf-8-sig")):
             if e["kind"] == "expression":
-                model["parametros"].append({"nombre": e["name"], "expr": e["expr"] or "", "ruta": ex.relative_to(root).as_posix()})
+                # un parámetro M lleva «meta [IsParameterQuery=true]»; lo demás son consultas compartidas sin tabla propia
+                model["parametros"].append({"nombre": e["name"], "expr": e["expr"] or "", "ruta": ex.relative_to(root).as_posix(),
+                                            "es_parametro": bool(re.search(r"IsParameterQuery\s*=\s*true", e["expr"] or "", re.I))})
     for fname in ("model.tmdl", "database.tmdl"):
         f = sm_def / fname
         if not f.exists():
@@ -302,7 +304,8 @@ M_OPS = {
 }
 NO_USE_OPS = {"Eliminación de columnas", "Renombrado", "Cambio de tipo", "Navegación", "Origen", "Selección de columnas", "Reordenamiento",
               "Transformación de columnas", "Reemplazo de valores", "Reemplazar errores", "Rellenar hacia abajo",
-              "Búfer", "Promover encabezados", "Tabla embebida", "Tabla literal", "Expresión"}
+              "Búfer", "Promover encabezados", "Tabla embebida", "Tabla literal", "Expresión",
+              "Expansión"}  # expandir crea las columnas que trae de otra consulta: no es un uso de ellas
 
 
 def _m_mask(code: str):
@@ -379,7 +382,7 @@ def m_steps(code: str) -> list[dict]:
                 break
         if eq is None:
             continue
-        name = seg[:eq].strip()
+        name = re.sub(r"/\*.*?\*/|//[^\n]*", " ", seg[:eq], flags=re.S).strip()  # un paso comentado no es parte del nombre
         if name.startswith('#"') and name.endswith('"'):
             name = name[2:-1].replace('""', '"')
         expr = seg[eq + 1:].strip()
@@ -407,6 +410,8 @@ def _m_classify(expr: str) -> dict:
                         "PowerBI.", "Dataflows", "OData.", "AzureStorage.", "Lakehouse.", "Fabric.")):
         op = "Origen"
     afecta, renombres, tipos, eliminadas, nuevas = [], [], [], [], []
+    sin_pasos = re.sub(r'#"(?:[^"]|"")*"', " ", expr)  # #"Paso anterior" es una referencia, no una columna
+    union = None
     if op == "Renombrado":
         renombres = [(a.replace('""', '"'), b.replace('""', '"')) for a, b in re.findall(r'\{\s*"((?:[^"]|"")*)"\s*,\s*"((?:[^"]|"")*)"\s*\}', expr)]
         afecta = [b for _, b in renombres]
@@ -414,17 +419,35 @@ def _m_classify(expr: str) -> dict:
         tipos = [(a.replace('""', '"'), t.strip()) for a, t in re.findall(r'\{\s*"((?:[^"]|"")*)"\s*,\s*([^{}]+?)\s*\}', expr)]
         afecta = [a for a, _ in tipos]
     elif op in ("Eliminación de columnas", "Selección de columnas", "Reordenamiento"):
-        afecta = _strings(expr)
+        afecta = _strings(sin_pasos)
         if op == "Eliminación de columnas":
             eliminadas = afecta
     elif op == "Transformación de columnas":
         afecta = [a.replace('""', '"') for a in re.findall(r'\{\s*"((?:[^"]|"")*)"\s*,', expr)]
     elif op == "Columna personalizada":
-        ss = _strings(expr)
+        ss = _strings(sin_pasos)
         nuevas = ss[:1]
         afecta = nuevas + [r for r in re.findall(r"\[([^\]=\[]+)\]", _m_mask(expr))]
     elif op == "Navegación":
         afecta = []
+    elif op == "Filtro de filas":
+        afecta = [r.strip() for r in re.findall(r"\[([^\]=\[]+)\]", _m_mask(expr))]
+    elif op == "Combinación" and fm:
+        args = _argumentos(expr, fm.end() - 1)
+        if len(args) >= 4:  # Table.NestedJoin(izquierda, {llaves}, derecha, {llaves}, "nueva", tipo)
+            derecha = args[2].strip()
+            derecha = derecha[2:-1].replace('""', '"') if derecha.startswith('#"') else derecha
+            union = {"tabla": derecha, "llaves": _strings(args[1]), "llaves_derecha": _strings(args[3]),
+                     "nueva": (_strings(args[4]) or [None])[0] if len(args) > 4 else None}
+            afecta = union["llaves"]
+    elif op == "Expansión" and fm:
+        args = _argumentos(expr, fm.end() - 1)  # Table.ExpandTableColumn(tabla, "columna", {originales}, {nuevas})
+        if len(args) >= 3:
+            originales = _strings(args[2])
+            union = {"columna": (_strings(args[1]) or [None])[0], "originales": originales,
+                     "nuevas": _strings(args[3]) if len(args) >= 4 else originales}
+            afecta = union["nuevas"]
+            nuevas = union["nuevas"]
     else:
         afecta = [r.strip() for r in re.findall(r"\[([^\]=\[]+)\]", _m_mask(expr))] + \
             ([a.replace('""', '"') for a in re.findall(r'\{\s*"((?:[^"]|"")*)"\s*,', expr)] if func.startswith("Table.") else [])
@@ -435,7 +458,7 @@ def _m_classify(expr: str) -> dict:
             uniq.append(a)
     nav = re.findall(r'Name\s*=\s*"((?:[^"]|"")*)"', expr) if op == "Navegación" else []
     return {"op": op, "funcion": func, "afecta": uniq, "renombres": renombres, "tipos": tipos, "eliminadas": eliminadas,
-            "nuevas": nuevas, "navegacion": nav}
+            "nuevas": nuevas, "navegacion": nav, "union": union}
 
 
 def _texto_m(literal: str) -> str:
@@ -501,6 +524,159 @@ def tablas_sql(sql: str) -> list[str]:
     return out
 
 
+def tablas_sql_detalle(sql: str, base: str | None = None) -> list[dict]:
+    """Tablas que lee un SQL con su nombre completo, tal como están escritas: {"nombre": «base.esquema.tabla», "base",
+    "esquema", "tabla", "clave": «esquema.tabla» en minúsculas (la clave del catálogo de Athena)}. Si el SQL no dice la
+    base (dos partes), se usa la base de la conexión. Así se ve, por ejemplo, que `DBMLC_0190.dbo.Empresas` está en otra
+    base del mismo servidor. Sin repetir (sin distinguir mayúsculas, como SQL Server)."""
+    s = re.sub(r"--[^\n]*|/\*.*?\*/", " ", sql, flags=re.S)
+    s = re.sub(r"'(?:[^']|'')*'", "''", s)
+    cte = {x.lower() for x in re.findall(r"(?:\bwith|,)\s*\"?(\w+)\"?\s+as\s*\(", s, flags=re.I)}
+    out, vistos = [], set()
+    for m in re.finditer(r'\b(?:from|join)\s+((?:["\[]?[\w$]+["\]]?\s*\.\s*){0,2}["\[]?[\w$]+["\]]?)', s, flags=re.I):
+        partes = [p.strip().strip('"[]') for p in m.group(1).split(".")]
+        if len(partes) < 2 or partes[-1].lower() in cte:
+            continue
+        b = partes[0] if len(partes) == 3 else base
+        nombre = ".".join(([b] if b else []) + partes[-2:])
+        if nombre.lower() in vistos:
+            continue
+        vistos.add(nombre.lower())
+        out.append({"nombre": nombre, "base": b, "esquema": partes[-2], "tabla": partes[-1],
+                    "clave": ".".join(partes[-2:]).lower()})
+    return out
+
+
+def sin_comentarios_m(codigo: str) -> str:
+    """Código M sin comentarios (fuera de los textos): una conexión desactivada con /* … */ no es la fuente."""
+    out, i, n = [], 0, len(codigo or "")
+    while i < n:
+        ch = codigo[i]
+        if ch == '"':
+            j = i + 1
+            while j < n and not (codigo[j] == '"' and codigo[j + 1:j + 2] != '"'):
+                j += 2 if codigo[j] == '"' else 1
+            out.append(codigo[i:j + 1])
+            i = j + 1
+        elif codigo.startswith("//", i):
+            j = codigo.find("\n", i)
+            i = n if j < 0 else j
+        elif codigo.startswith("/*", i):
+            j = codigo.find("*/", i + 2)
+            out.append("\n" * codigo.count("\n", i, n if j < 0 else j))
+            i = n if j < 0 else j + 2
+        else:
+            out.append(ch)
+            i += 1
+    return "".join(out)
+
+
+def referencias_m(codigo: str, nombres) -> list[str]:
+    """Nombres de otras consultas (tablas o expresiones compartidas) que usa un código M, fuera de textos y comentarios:
+    `#"2025"`, `Consignados`, `#"vw_UnidadDeNegocio (2)"`."""
+    limpio = sin_comentarios_m(codigo)
+    sin_textos = re.sub(r'"(?:[^"]|"")*"', '""', re.sub(r'#"(?:[^"]|"")*"', " ", limpio))  # primero los #"nombres"
+    out = []
+    for n in nombres:
+        cita = '#"' + n.replace('"', '""') + '"'
+        simple = re.fullmatch(r"[A-Za-z_]\w*", n) is not None
+        if cita in limpio or (simple and re.search(r'(?<![\w.#"])' + re.escape(n) + r'(?![\w"])', sin_textos)):
+            out.append(n)
+    return out
+
+
+CODIGO_RE = re.compile(r"[(\[=]|\b(VAR|RETURN|CALCULATE|SELECTCOLUMNS|FILTER|let|in|each)\b|Table\.|\.Database")
+
+
+def comentarios(codigo: str, lenguaje: str = "m") -> list[dict]:
+    """Bloques de código comentado (desactivado) de una expresión M o DAX, fuera de los textos: /* … */ (o un /* sin
+    cierre, que llega hasta el final) y comentarios de línea (// en M; // y -- en DAX), juntando las líneas seguidas.
+    Devuelve [{"linea": número de línea dentro de la expresión, "texto", "es_codigo"}]; «es_codigo» separa el código
+    desactivado de las notas en lenguaje natural («-- Compara con el primer día del mes»)."""
+    s, n, i, out = codigo or "", len(codigo or ""), 0, []
+    marcas = ("//", "--") if lenguaje == "dax" else ("//",)
+    while i < n:
+        ch = s[i]
+        if ch == '"':
+            j = i + 1
+            while j < n and not (s[j] == '"' and s[j + 1:j + 2] != '"'):
+                j += 2 if s[j] == '"' else 1
+            i = j + 1
+        elif s.startswith("/*", i):
+            j = s.find("*/", i + 2)
+            fin = n if j < 0 else j + 2
+            out.append({"linea": s.count("\n", 0, i) + 1, "texto": s[i + 2:(n if j < 0 else j)], "sin_cierre": j < 0})
+            i = fin
+        elif any(s.startswith(mk, i) for mk in marcas):
+            j = s.find("\n", i)
+            j = n if j < 0 else j
+            linea = s.count("\n", 0, i) + 1
+            texto = s[i:j].lstrip("/-").strip()
+            if out and out[-1].get("de_linea") and out[-1]["ultima"] == linea - 1:
+                out[-1]["texto"] += "\n" + texto
+                out[-1]["ultima"] = linea
+            else:
+                out.append({"linea": linea, "texto": texto, "de_linea": True, "ultima": linea})
+            i = j
+        else:
+            i += 1
+    for c in out:
+        c["texto"] = c["texto"].strip()
+        c["es_codigo"] = bool(c["texto"]) and bool(CODIGO_RE.search(c["texto"]))
+    return [c for c in out if c["texto"]]
+
+
+def origen_m(codigo: str) -> dict:
+    """Describe de dónde lee una consulta M, en palabras: servidor y base, DSN, área de trabajo y flujo de datos, sitio y
+    archivo. Ignora el código comentado. {"conector", "servidor", "base", "detalle", "navegacion"}."""
+    c = sin_comentarios_m(codigo)
+    res = {"conector": None, "servidor": None, "base": None, "detalle": "—", "navegacion": []}
+    m = re.search(r"\b(Sql\.Databases?|AmazonAthena\.Databases|AmazonRedshift\.Database|Odbc\.(?:DataSource|Query)|"
+                  r"PowerPlatform\.Dataflows|PowerBI\.Dataflows|SharePoint\.(?:Files|Contents|Tables)|Excel\.Workbook|"
+                  r"Csv\.Document|Web\.Contents|Folder\.Files|Snowflake\.Databases|Oracle\.Database|PostgreSQL\.Database|"
+                  r"MySQL\.Database|GoogleBigQuery\.Database|Databricks\.\w+)\s*\(", c)
+    if not m:
+        return res
+    res["conector"] = m.group(1)
+    args = _argumentos(c, m.end() - 1)
+    textos = [_strings(x)[0] if re.fullmatch(r'\s*"(?:[^"]|"")*"\s*', x) else None for x in args]
+    reg = [dict(re.findall(r'(\w+)\s*=\s*"((?:[^"]|"")*)"', x)) for x in re.findall(r"\{\s*\[([^\]]*)\]\s*\}", c)]
+    fn = res["conector"]
+    if fn.startswith("Sql."):
+        res["servidor"] = textos[0] if textos else None
+        res["base"] = (textos[1] if len(textos) > 1 and textos[1] else
+                       next((r["Name"] for r in reg if "Name" in r and "Kind" not in r), None))
+        item = next((f'{r["Schema"]}.{r["Item"]}' for r in reg if "Schema" in r and "Item" in r), None)
+        res["detalle"] = f"Servidor `{res['servidor']}` · base `{res['base'] or '—'}`" + (f" · tabla `{item}`" if item else "")
+    elif fn == "AmazonAthena.Databases" or fn.startswith("Odbc."):
+        res["servidor"] = textos[0] if textos else None
+        res["detalle"] = f"DSN `{res['servidor']}`"
+    elif fn == "AmazonRedshift.Database":
+        res["servidor"], res["base"] = (textos + [None, None])[:2]
+        res["detalle"] = f"Servidor `{res['servidor']}` · base `{res['base']}`"
+    elif "Dataflows" in fn:
+        ws = next((r["workspaceId"] for r in reg if "workspaceId" in r), None)
+        df = next((r["dataflowId"] for r in reg if "dataflowId" in r), None)
+        en = next((r["entity"] for r in reg if "entity" in r), None)
+        res["servidor"], res["base"], res["entidad"] = ws, df, en
+        res["detalle"] = f"Área de trabajo `{ws}` · flujo de datos `{df}` · entidad `{en}`"
+        res["navegacion"] = [x for x in (ws, df, en) if x]
+    elif fn.startswith("SharePoint."):
+        res["servidor"] = textos[0] if textos else None
+        archivo = next((r["Name"] for r in reg if "Name" in r and "Kind" not in r), None)
+        hoja = next((r["Item"] for r in reg if "Item" in r), None)
+        res["base"], res["hoja"] = archivo, hoja
+        res["detalle"] = (f"Sitio `{res['servidor']}`" + (f" · archivo `{archivo}`" if archivo else "") +
+                          (f" · hoja `{hoja}`" if hoja else ""))
+    else:
+        res["servidor"] = textos[0] if textos else None
+        res["detalle"] = f"`{res['servidor']}`" if res["servidor"] else "—"
+    if not res["navegacion"]:
+        res["navegacion"] = [r.get("Name") or r.get("Item") for r in reg
+                             if (r.get("Name") or r.get("Item")) and r.get("Id") != "Workspaces"]
+    return res
+
+
 def elide_long_literals(code: str, ruta: str) -> str:
     """Omite solo los literales largos codificados (base64 de tablas embebidas, R19). Un texto legible, como el SQL de
     una consulta nativa, nunca se omite: es la lógica de la fuente."""
@@ -516,7 +692,7 @@ def elide_long_literals(code: str, ruta: str) -> str:
 # =============================================================================================
 def _dax_mask(expr: str) -> str:
     s = re.sub(r'"(?:[^"]|"")*"', '""', expr)
-    s = re.sub(r"/\*.*?\*/", " ", s, flags=re.S)
+    s = re.sub(r"/\*.*?(\*/|$)", " ", s, flags=re.S)  # un comentario sin cierre llega hasta el final de la expresión
     s = re.sub(r"(//|--)[^\n]*", " ", s)
     return s
 

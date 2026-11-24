@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CENSO BI — ritual AI-DLC v2.3.10. Genera, valida y registra el censo de un tablero Power BI en PBIP.
+"""CENSO BI — ritual AI-DLC v2.3.12. Genera, valida y registra el censo de un tablero Power BI en PBIP.
 
 La única salida es un Markdown. El script hace todo el trabajo mecánico (inventarios, IDs, posiciones, bindings,
 dependencias, clasificación de uso, conciliación); la IA solo completa los marcadores [IA: ...].
@@ -39,10 +39,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from censo_analisis import TARJETAS, TIPO_LEGIBLE, analyze  # noqa: E402
-from censo_lectura import dax_refs, elide_long_literals, read_pbip, sql_nativo, tablas_sql  # noqa: E402
+from censo_lectura import (AUTO_DATE, M_OPS, comentarios, dax_refs, elide_long_literals, origen_m,  # noqa: E402
+                           read_pbip, referencias_m, sql_nativo, tablas_sql_detalle)
 import censo_versiones as cv  # noqa: E402
 
-RITUAL = "2.3.10"
+RITUAL = "2.3.12"
 # DLC del diccionario de datos (hermano de este DLC en 00_dlc): se actualiza al registrar un censo (R60)
 DICCIONARIO_DIR = Path(__file__).resolve().parents[2] / "00_diccionario_datos"
 
@@ -150,6 +151,41 @@ def _modulo_diccionario():
         return None
 
 
+def _pii(dd, nombre) -> str:
+    """«Sí (por el nombre)» si el nombre de la columna sugiere un dato personal (regla del diccionario de datos)."""
+    f = getattr(dd, "es_dato_personal", None)
+    si = f(nombre) if f else bool(dd.PII_RE.search(nombre or ""))
+    return "Sí (por el nombre)" if si else "—"
+
+
+def _norm_tabla(t: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", (t or "").lower())
+
+
+def equivalentes_athena(cat: dict, nombre: str, columnas: list[str]) -> list[tuple[str, int, int]]:
+    """Tablas del catálogo de Athena con el mismo nombre (sin importar esquema, guiones ni el prefijo «spiga_») que una
+    fuente que no está en el catálogo: SQL Server, flujo de datos. Es una pista para la migración, no una confirmación.
+    Devuelve [(«esquema.tabla», columnas del tablero que coinciden por nombre, total de columnas del tablero)]."""
+    n = _norm_tabla(nombre)
+    if not n:
+        return []
+    claves = {n, "spiga" + n, n[5:] if n.startswith("spiga") else n}
+    cols = {re.sub(r"[^a-z0-9]", "", c.lower()) for c in columnas if c}
+    out = []
+    for k, e in cat.items():
+        if _norm_tabla(k.split(".", 1)[1]) in claves:
+            reales = {re.sub(r"[^a-z0-9]", "", c.lower()) for c, _ in e["columnas"]}
+            out.append((k, len(cols & reales), len(cols)))
+    return sorted(out, key=lambda x: (-x[1], x[0]))[:4]
+
+
+def _txt_equivalentes(eq) -> str:
+    if not eq:
+        return "no hay en el catálogo de Athena una tabla con ese nombre"
+    return "posible equivalente en Athena, por nombre: " + ", ".join(
+        f"`{k}` ({m} de {t} columnas del tablero coinciden)" if t else f"`{k}`" for k, m, t in eq)
+
+
 def estructura_real(inv: dict, a: dict) -> dict:
     """R61: compara cada fuente de base de datos con su estructura real en el catálogo de Athena.
     Devuelve {"estado": texto del catálogo, "fuentes": [ {tabla, clave, en_catalogo, filas, cambios, fuera} ]}."""
@@ -174,16 +210,31 @@ def estructura_real(inv: dict, a: dict) -> dict:
                      "`00_dlc/00_diccionario_datos/config.json`. Es una copia del catálogo; si está desactualizado, una "
                      "columna puede figurar como «No está en el catálogo» sin que falte en la base.")
     tablas = {t["tabla"]: t for t in inv.get("tablas", [])}
-    for q in a["consultas"]:
-        info = dd.analizar_m(q["codigo"])
+    for q in a["consultas"] + a.get("compartidas", []):
+        info = dd.analizar_m(q["codigo"])  # el diccionario ignora el código comentado (/* … */)
         if not info["conector"]:
             continue  # embebida, literal o calculada en M: no viene de una base
+        org = origen_m(q["codigo"])
         f = {"tabla": q["tabla"], "motor": info["motor"], "clave": None, "en_catalogo": False, "filas": [], "cambios": [],
-             "fuera": [], "compuesto": info["compuesto"], "sql": None, "tablas_sql": [], "sin_catalogo": []}
+             "fuera": [], "compuesto": info["compuesto"], "sql": None, "tablas_sql": [], "sin_catalogo": [],
+             "origen": org, "compartida": q.get("compartida", False), "usada_por": q.get("tablas_finales", []),
+             "equivalentes": [], "detalle_sql": []}
         res["fuentes"].append(f)
+        cols_tablero = [a["col_rows"][(q["tabla"], c["nombre"])]["origen"] for c in tablas.get(q["tabla"], {"columnas": []})["columnas"]
+                        if not c["calculada"]]
         sqls = sql_nativo(q["codigo"])
         if sqls:  # consulta SQL nativa: se comparan las tablas que lee (FROM/JOIN) y las columnas que devuelve
             _estructura_sql(f, q, sqls, cat, dd, tablas, a)
+            for d in f["detalle_sql"]:
+                if not cat.get(d["clave"]):
+                    d["equivalentes"] = equivalentes_athena(cat, d["tabla"], cols_tablero)
+            continue
+        if info["motor"] == "Flujo de datos de Power BI":
+            f["equivalentes"] = equivalentes_athena(cat, org.get("entidad") or "", cols_tablero)
+            continue
+        if info["motor"] in ("SharePoint", "Archivo Excel", "Archivo CSV", "Carpeta", "Web"):
+            tipos = [t for st in q["pasos"] for t in st.get("tipos", [])]
+            f["columnas_archivo"] = list(dict.fromkeys(c for c, _ in tipos))
             continue
         clave = dd.clave_catalogo(info) if info["motor"] == "Amazon Athena" else None
         f["clave"] = clave
@@ -204,7 +255,7 @@ def estructura_real(inv: dict, a: dict) -> dict:
                 quitadas[dd.clave_col(x)] = f"Quitada en el paso {st['idx']} «{st['paso']}» (4)"
         for nombre, tipo_real in entrada["columnas"]:
             k = dd.clave_col(nombre)
-            pii = "Sí (por el nombre)" if dd.PII_RE.search(nombre) else "—"
+            pii = _pii(dd, nombre)
             if k in modelo:
                 origen, c = modelo.pop(k)
                 tipo_mod = c["tipo_dato"] or "—"
@@ -229,14 +280,24 @@ def estructura_real(inv: dict, a: dict) -> dict:
                 continue
             f["fuera"].append((origen, c))
             f["filas"].append([origen, "—", ref_txt(q["tabla"], c["nombre"]), c["tipo_dato"] or "—", "No está en el catálogo",
-                               "Sí (por el nombre)" if dd.PII_RE.search(origen) else "—"])
+                               _pii(dd, origen)])
     return res
 
 
 def creadas_en_power_query(q: dict) -> dict:
-    """Columnas que crea la propia consulta M (no vienen de la base): {nombre final: descripción}. Sigue los renombres."""
+    """Columnas que crea la propia consulta M (no vienen de la base): {nombre final: descripción}. Sigue los renombres.
+    Incluye las columnas combinadas (Table.CombineColumns) y las que trae otra consulta al expandir una combinación."""
     cod = q["codigo"]
     creadas = {}
+    for st in q["pasos"]:
+        u = st.get("union") or {}
+        if st["op"] == "Expansión" and u.get("nuevas"):
+            otra = next((x["union"]["tabla"] for x in q["pasos"] if x["op"] == "Combinación" and x.get("union")
+                         and x["union"].get("nueva") == u.get("columna")), u.get("columna"))
+            for o, n in zip(u["originales"], u["nuevas"]):
+                creadas[n] = f"Se crea en Power Query: viene de «{o}» de la consulta `{otra}` (paso {st['idx']} «{st['paso']}»)"
+    for m in re.finditer(r'Table\.CombineColumns\s*\(.*?\}\s*,\s*Combiner\.\w+\([^)]*\)\s*,\s*"((?:[^"]|"")*)"', cod, re.S):
+        creadas[m.group(1)] = "Se crea en Power Query: columnas combinadas"
     for m in re.finditer(r'Table\.DuplicateColumn\s*\(\s*[^,]+,\s*"((?:[^"]|"")*)"\s*,\s*"((?:[^"]|"")*)"', cod):
         creadas[m.group(2)] = f"Se crea en Power Query: copia de «{m.group(1)}»"
     for m in re.finditer(r'Table\.AddColumn\s*\(\s*[^,]+,\s*"((?:[^"]|"")*)"', cod):
@@ -253,11 +314,18 @@ def _estructura_sql(f: dict, q: dict, sqls: list, cat: dict, dd, tablas: dict, a
     está y con qué tipo real. Una columna que no está en ninguna tabla leída se calcula o renombra dentro del SQL."""
     f["sql"] = "\n\n".join(s for _, s in sqls)
     f["tablas_sql"] = []
+    base = f["origen"].get("base")
     for s in sqls:
-        f["tablas_sql"] += [x for x in tablas_sql(s[1]) if x not in f["tablas_sql"]]
+        for d in tablas_sql_detalle(s[1], base):
+            if d["nombre"].lower() not in {x["nombre"].lower() for x in f["detalle_sql"]}:
+                d["otra_base"] = bool(base and d["base"] and d["base"].lower() != base.lower())
+                f["detalle_sql"].append(d)
+            if d["clave"] not in f["tablas_sql"]:
+                f["tablas_sql"].append(d["clave"])
     leidas = {x: cat.get(x) for x in f["tablas_sql"]}
-    f["sin_catalogo"] = [x for x, e in leidas.items() if not e]
+    f["sin_catalogo"] = [d["nombre"] for d in f["detalle_sql"] if not leidas.get(d["clave"])]
     f["en_catalogo"] = any(leidas.values())
+    nombre_de = {d["clave"]: d["nombre"] for d in f["detalle_sql"]}
     f["clave"] = ", ".join(f["tablas_sql"]) or "consulta SQL"
     por_col = defaultdict(list)  # clave de columna -> [(tabla leída, nombre, tipo real)]
     for x, e in leidas.items():
@@ -270,7 +338,7 @@ def _estructura_sql(f: dict, q: dict, sqls: list, cat: dict, dd, tablas: dict, a
             continue
         origen = a["col_rows"][(q["tabla"], c["nombre"])]["origen"]
         origen = origen if origen not in ("", "—") else c["nombre"]
-        pii = "Sí (por el nombre)" if dd.PII_RE.search(origen) else "—"
+        pii = _pii(dd, origen)
         tipo_mod = c["tipo_dato"] or "—"
         if c["nombre"] in creadas or origen in creadas:
             f["filas"].append(["—", "—", "—", ref_txt(q["tabla"], c["nombre"]), tipo_mod, creadas.get(c["nombre"]) or creadas[origen], pii])
@@ -292,8 +360,8 @@ def _estructura_sql(f: dict, q: dict, sqls: list, cat: dict, dd, tablas: dict, a
         else:
             resultado = "Igual"
         if len(hallada) > 1:
-            resultado += f" (también en {', '.join(h[0] for h in hallada[1:])})"
-        f["filas"].append([x, nombre, tipo_real, ref_txt(q["tabla"], c["nombre"]), tipo_mod, resultado, pii])
+            resultado += f" (también en {', '.join(nombre_de.get(h[0], h[0]) for h in hallada[1:])})"
+        f["filas"].append([nombre_de.get(x, x), nombre, tipo_real, ref_txt(q["tabla"], c["nombre"]), tipo_mod, resultado, pii])
 
 
 def comparaciones_imposibles(sql: str) -> list[tuple[str, str]]:
@@ -413,24 +481,54 @@ def render(inv: dict, a: dict, args, census_id: str, fecha: str) -> str:
     w("# 3. Fuentes de datos y conexiones\n")
     w("Todas las tablas del modelo con su origen: bases de datos, tablas escritas a mano (embebidas), tablas calculadas y "
       "tablas de fecha automáticas. 3.2 compara cada base con su estructura real; 3.3 muestra el contenido de las tablas "
-      "embebidas; 3.4 detalla las tablas de fecha automáticas (R61–R63).\n")
+      "embebidas; 3.4 detalla las tablas de fecha automáticas; 3.5 inventaría el código desactivado (comentado), con sus "
+      "conexiones (R61–R63).\n")
     w("## 3.1 Fuentes y conexiones\n")
     w(f"Evidencia: particiones en `{M}/definition/tables/<Tabla>.tmdl`.\n")
     rows = []
-    for i, q in enumerate(a["consultas"], 1):
+    compartidas = a.get("compartidas", [])
+    n_tablas_m = len(a["consultas"])
+    fid_compartida = {}  # nombre de la consulta compartida -> fuente_id (se numeran después de las tablas)
+    for k, c in enumerate(compartidas, 1):
+        fid_compartida[c["tabla"]] = f"F{n_tablas_m + k:02d}"
+
+    def fila_origen(i, q, numero_4):
+        """Tipo, conector, servidor/base/archivo y navegación de una consulta M, en palabras (ignora el código comentado)."""
         s0 = q["pasos"][0] if q["pasos"] else {}
-        nav = [n for st in q["pasos"] for n in st.get("navegacion", [])]
-        func = s0.get("funcion") or "—"
-        arg = re.match(r"\s*[\w.#]+\s*\(\s*(\"[^\"]{0,60}\")", s0.get("codigo", "")) if s0 else None
-        conn = f"{func}({arg.group(1)})" if arg and func != "—" else func
+        org = origen_m(q["codigo"])
+        tipo = s0.get("op", "—")
+        conn = org["conector"] or s0.get("funcion") or "—"
+        donde = org["detalle"]
+        nav = " / ".join(org["navegacion"]) or "—"
+        usa = [n for n in fid_compartida if n in (q.get("referencias") or [])]
         if s0.get("op") == "Tabla embebida":
             e = tabla_embebida(q["codigo"]) or {}
             conn = ("Tabla embebida vacía (sin filas; 3.3)" if e.get("filas") == [] else "Tabla embebida (base64; contenido en 3.3)")
+            tipo, donde = "Tabla embebida", "Escrita a mano en el PBIP"
+        elif not org["conector"] and usa:
+            tipo = "Combina consultas compartidas" if s0.get("funcion") == "Table.Combine" else "Usa consultas compartidas"
+            conn = "Sin conector propio"
+            donde = "Lee " + ", ".join(f"`{n}` ({fid_compartida[n]})" for n in usa)
+        elif not org["conector"] and q["pasos"]:
+            tipo, conn = "Calculada en Power Query", "Sin conector"
+            donde = "No lee ninguna fuente: la consulta calcula su valor" + \
+                (" (fecha y hora del momento de la actualización)" if "LocalNow" in q["codigo"] else "")
         elif sql_nativo(q["codigo"]):
-            srv = re.search(r'\b([A-Za-z]\w*\.(?:Databases|Database|DataSource))\s*\(\s*("[^"]{0,60}")', q["codigo"])
-            conn = f"{srv.group(1)}({srv.group(2)})" if srv else conn
-            conn = f"{conn} · consulta SQL nativa (4.{i}; tablas que lee en 3.2)"
-        rows.append([f"F{i:02d}", q["tabla"], q["particion"], q["modo"], s0.get("op", "—"), conn, " / ".join(nav) or "—"])
+            conn = f"{org['conector']} · consulta SQL nativa (4.{numero_4}; tablas que lee en 3.2)"
+            bases = []
+            for _, sql in sql_nativo(q["codigo"]):
+                for d in tablas_sql_detalle(sql, org.get("base")):
+                    if d["base"] and d["base"].lower() not in {b.lower() for b in bases}:
+                        bases.append(d["base"])
+            otras = [b for b in bases if not org.get("base") or b.lower() != org["base"].lower()]
+            if otras:
+                donde += " · el SQL lee además la base " + ", ".join(f"`{b}`" for b in otras) + " del mismo servidor"
+        if usa and org["conector"]:
+            donde += " · además usa " + ", ".join(f"`{n}` ({fid_compartida[n]})" for n in usa)
+        return [f"F{i:02d}", q["tabla"], q["particion"], q["modo"], tipo, conn, donde, nav]
+
+    for i, q in enumerate(a["consultas"], 1):
+        rows.append(fila_origen(i, q, i))
     for t in reales:
         for p in t["particiones"]:
             if p["tipo"].startswith("calculated"):
@@ -441,17 +539,41 @@ def render(inv: dict, a: dict, args, census_id: str, fecha: str) -> str:
                            and re.search(rf"(?<![\w'\[]){re.escape(x['tabla'])}(?![\w\]])", sin_texto)}
                 origen = sorted((leidas & {x["tabla"] for x in tablas}) - {t["tabla"]})
                 rows.append([f"F{len(rows) + 1:02d}", t["tabla"], p["nombre"], p["modo"], "Tabla calculada DAX", "Expresión DAX (6.1)",
-                             "Lee: " + ", ".join(origen) if origen else "—"])
+                             "Calculada en el modelo", "Lee: " + ", ".join(origen) if origen else "—"])
     rel_fecha = {r["tabla_hacia"]: ref_txt(r["tabla_desde"], r["columna_desde"]) for r in inv.get("relaciones", [])}
     for t in autos:
         p = (t["particiones"] or [{}])[0]
         rows.append([f"F{len(rows) + 1:02d}", t["tabla"], p.get("nombre", "—"), p.get("modo", "import"),
-                     "Tabla de fecha automática (Power BI)", "Calendario DAX (3.4)",
+                     "Tabla de fecha automática (Power BI)", "Calendario DAX (3.4)", "Generada por Power BI",
                      f"Fechas de {rel_fecha[t['tabla']]}" if t["tabla"] in rel_fecha else "Plantilla (sin relación)"])
-    w(tabla(["fuente_id", "Tabla del modelo", "Partición", "Modo", "Tipo", "Conector", "Navegación"], rows))
-    w("El código M completo de cada consulta está en la sección 4.\n")
-    params = inv.get("parametros", [])
-    w("**Parámetros M:** " + ("; ".join(f"`{p['nombre']}` = `{cell(p['expr'])[:120]}`" for p in params) if params else "No aplica (sin `expressions.tmdl`).") + "\n")
+    # las consultas compartidas van después de las tablas para no mover los fuente_id de las tablas (F01…)
+    calc_y_auto = rows[n_tablas_m:]
+    rows = rows[:n_tablas_m]
+    for k, c in enumerate(compartidas, 1):
+        fila = fila_origen(n_tablas_m + k, c, n_tablas_m + k)
+        quien = c.get("tablas_finales") or []
+        fila[2] = "—"
+        fila[3] = "—"
+        fila[4] = (f"Consulta compartida — la usa: {', '.join(quien)}" if quien else
+                   "Consulta compartida sin uso — ninguna tabla la carga")
+        rows.append(fila)
+    for j, r in enumerate(calc_y_auto, len(rows) + 1):
+        rows.append([f"F{j:02d}"] + r[1:])
+    # el código comentado no es la fuente activa, pero no se pierde de vista: sus conexiones van al final (3.5)
+    muerto = a["codigo_desactivado"] = codigo_desactivado(inv, a)
+    for d in muerto:
+        if d.get("conexion"):
+            o = d["conexion"]
+            d["fuente_id"] = f"F{len(rows) + 1:02d}"
+            rows.append([d["fuente_id"], d["objeto"], d.get("particion", "—"), "—", "Fuente desactivada (código comentado, 3.5)",
+                         o["conector"], o["detalle"], " / ".join(o["navegacion"]) or "—"])
+    w(tabla(["fuente_id", "Tabla del modelo", "Partición", "Modo", "Tipo", "Conector", "Servidor, base o archivo", "Navegación"], rows))
+    w("El código M completo de cada consulta está en la sección 4" +
+      (f"; el de las consultas compartidas (expresiones de `expressions.tmdl`, sin tabla propia), en 4.{n_tablas_m + 1} "
+       f"a 4.{n_tablas_m + len(compartidas)}" if compartidas else "") + ".\n")
+    params = [p for p in inv.get("parametros", []) if p.get("es_parametro")]
+    w("**Parámetros M:** " + ("; ".join(f"`{p['nombre']}` = `{cell(p['expr'])[:120]}`" for p in params) if params else
+                               "ninguno.") + "\n")
     w("Credenciales: el PBIP no contiene credenciales; no se registran (R06). Frecuencia de actualización y propietario: ver sección 16.\n")
 
     w("## 3.2 Estructura real de las fuentes\n")
@@ -459,26 +581,51 @@ def render(inv: dict, a: dict, args, census_id: str, fecha: str) -> str:
     w(er["estado"] + "\n")
     if not er["fuentes"]:
         w("No aplica: ninguna tabla del modelo se carga desde una base de datos.\n")
-    n_consulta = {q["tabla"]: i for i, q in enumerate(a["consultas"], 1)}
+    n_consulta = {q["tabla"]: i for i, q in enumerate(a["consultas"] + a.get("compartidas", []), 1)}
     for f in er["fuentes"]:
-        w(f"### {f['tabla']}\n")
+        org = f["origen"]
+        w(f"### {f['tabla']}" + (" (consulta compartida)" if f["compartida"] else "") + "\n")
+        if f["compartida"]:
+            w(("La cargan: " + ", ".join(f"`{x}`" for x in f["usada_por"]) + ". " if f["usada_por"] else
+               "**Sin uso:** ninguna tabla del modelo la carga; se describe para que la fuente quede identificada. ") +
+              f"Código en 4.{n_consulta.get(f['tabla'], '?')}.\n")
         if f["sql"] is not None:
             if not f["tablas_sql"]:
                 w(f"Consulta SQL nativa (texto completo en 4.{n_consulta.get(f['tabla'], '?')}): no se identificaron tablas con "
                   "esquema después de FROM o JOIN; su estructura real no se pudo comparar.\n")
                 continue
-            def _desc(x):
-                e = er["catalogo"].get(x)
-                return f"`{x}` ({len(e['columnas'])} columnas en el catálogo)" if e else f"`{x}` (no está en el catálogo)"
+            def _desc(d):
+                e = er["catalogo"].get(d["clave"])
+                donde = (f"base `{d['base']}`" + (", otra base del mismo servidor" if d.get("otra_base") else "")) if d["base"] else "sin base explícita"
+                if e:
+                    return f"`{d['nombre']}` ({donde}; {len(e['columnas'])} columnas en el catálogo de Athena)"
+                return f"`{d['nombre']}` ({donde}; no está en el catálogo de Athena; {_txt_equivalentes(d.get('equivalentes'))})"
             cuenta = Counter(r[5].split(":")[0].split(" (")[0] for r in f["filas"])
-            w(f"Consulta SQL nativa (texto completo en 4.{n_consulta.get(f['tabla'], '?')}). Lee {len(f['tablas_sql'])} tabla(s): " +
-              "; ".join(_desc(x) for x in f["tablas_sql"]) + ". Cada columna que el tablero carga se busca en esas tablas. "
-              "Resultado: " + ", ".join(f"{k} {v}" for k, v in cuenta.items()) + ".\n")
-            w(tabla(["Tabla leída", "Columna en la base", "Tipo real", "Columna en el tablero", "Tipo en el tablero", "Resultado",
-                     "Posible dato personal"], f["filas"]))
+            w(f"{org['detalle']}. Consulta SQL nativa (texto completo en 4.{n_consulta.get(f['tabla'], '?')}). "
+              f"Lee {len(f['detalle_sql'])} tabla(s), cada una con su base: " +
+              "; ".join(_desc(d) for d in f["detalle_sql"]) + "." +
+              (" Cada columna que el tablero carga se busca en esas tablas. Resultado: " +
+               ", ".join(f"{k} {v}" for k, v in cuenta.items()) + "." if f["filas"] else "") + "\n")
+            if f["filas"]:
+                w(tabla(["Tabla leída", "Columna en la base", "Tipo real", "Columna en el tablero", "Tipo en el tablero", "Resultado",
+                         "Posible dato personal"], f["filas"]))
+            continue
+        if f["motor"] == "Flujo de datos de Power BI":
+            w(f"Flujo de datos de Power BI: {org['detalle']}. El catálogo de Athena no incluye flujos de datos: su estructura "
+              f"real no se pudo comparar; {_txt_equivalentes(f['equivalentes'])}. Las columnas que carga el tablero, con su "
+              "tipo, están en la Matriz A (6.1).\n")
+            continue
+        if "columnas_archivo" in f:
+            cols_a = f["columnas_archivo"]
+            w(f"{f['motor']}: {org['detalle']}. Un archivo no tiene catálogo: su estructura es la que fija la propia consulta" +
+              (f" en el cambio de tipo (4.{n_consulta.get(f['tabla'], '?')}): {len(cols_a)} columnas — " +
+               ", ".join(f"`{c}`" for c in cols_a) + "." if cols_a else ".") +
+              " Posible dato personal (por el nombre): " +
+              (", ".join(c for c in cols_a if _pii(_modulo_diccionario(), c) != "—") or "ninguno") + ".\n")
             continue
         if not f["clave"]:
-            w(f"Fuente {f['motor']}: no está en el alcance del catálogo de Athena; su estructura real no se pudo comparar.\n")
+            w(f"Fuente {f['motor']} ({org['detalle']}): no está en el alcance del catálogo de Athena; su estructura real no se "
+              "pudo comparar.\n")
             continue
         if not f["en_catalogo"]:
             w(f"`{f['clave']}` no está en el catálogo de Athena (fuente aún no migrada o catálogo desactualizado): su estructura "
@@ -492,12 +639,15 @@ def render(inv: dict, a: dict, args, census_id: str, fecha: str) -> str:
                 f["filas"]))
 
     w("## 3.3 Contenido de las tablas embebidas\n")
-    emb = [(q, tabla_embebida(q["codigo"])) for q in a["consultas"]]
+    emb = [(q, tabla_embebida(q["codigo"])) for q in a["consultas"] + a.get("compartidas", [])]
     emb = [(q, e) for q, e in emb if e is not None]
     if not emb:
         w("No aplica: el modelo no tiene tablas escritas a mano en Power Query.\n")
     for q, e in emb:
-        w(f"### {q['tabla']}\n")
+        w(f"### {q['tabla']}" + (" (consulta compartida)" if q.get("compartida") else "") + "\n")
+        if q.get("compartida"):
+            w(("La usa: " + ", ".join(f"`{x}`" for x in q.get("tablas_finales", [])) if q.get("tablas_finales") else
+               "Sin uso: ninguna tabla la carga") + ".\n")
         if "error" in e:
             w(f"El contenido está en `{q['ruta']}` pero {e['error']}; se revisa abriendo la tabla en Power BI Desktop.\n")
             continue
@@ -508,7 +658,7 @@ def render(inv: dict, a: dict, args, census_id: str, fecha: str) -> str:
               (f" El modelo la usa para agrupar {nmed} medida(s) (sección 7)." if nmed else "") + "\n")
             continue
         dd = _modulo_diccionario()
-        pii = [c for c in e["columnas"] if dd and dd.PII_RE.search(c)]
+        pii = [c for c in e["columnas"] if dd and _pii(dd, c) != "—"]
         w(f"Evidencia: `{q['ruta']}` (literal en base64 de la sección 4). {n} filas, {len(e['columnas'])} columnas." +
           (f" Posible dato personal (por el nombre): {', '.join(pii)}." if pii else "") +
           (f" Se muestran las primeras {MAX_FILAS_EMBEBIDA}." if n > MAX_FILAS_EMBEBIDA else "") +
@@ -533,11 +683,32 @@ def render(inv: dict, a: dict, args, census_id: str, fecha: str) -> str:
                 arows, num=("Columnas",)))
 
     # ---------------------------------------------------------------- 4
+    w("## 3.5 Código desactivado (comentado)\n")
+    if not muerto:
+        w("No aplica: el modelo no tiene código comentado en Power Query ni en DAX.\n")
+    else:
+        notas = a.get("notas_comentario", 0)
+        bloques = muerto
+        w("Código que está en el PBIP pero no se ejecuta porque está comentado (`/* … */`, `//` o `--`). No es la fuente ni la "
+          "lógica activa del tablero, pero se inventaría: muestra conexiones, filtros y cálculos que existieron o que alguien "
+          "dejó como referencia. Las conexiones desactivadas también figuran en 3.1. El código completo, con sus comentarios, "
+          "está en la sección indicada en «Dónde ver»." +
+          (f" Los comentarios que son notas en lenguaje natural ({notas}) no se listan." if notas else "") + "\n")
+        w(tabla(["#", "Objeto", "Lenguaje", "Qué es", "Línea", "Inicio del código", "Dónde ver"],
+                [[i, d["objeto"], d["lenguaje"], d["que"], d["linea"], d["inicio"], d["donde"]] for i, d in enumerate(bloques, 1)],
+                num=("#", "Línea")))
+
     w("# 4. Transformaciones (Power Query/M)\n")
     w("El código M completo de cada consulta está aquí una sola vez. Los renombres y tipos finales por columna están en la Matriz A "
       "(columnas «Nombre en origen» y «Tipo»), no se repiten en la tabla de pasos.\n")
-    for i, q in enumerate(a["consultas"], 1):
-        w(f"## 4.{i} {q['tabla']} (partición `{q['particion']}`, {len(q['pasos'])} pasos)\n")
+    for i, q in enumerate(a["consultas"] + a.get("compartidas", []), 1):
+        if q.get("compartida"):
+            quien = q.get("tablas_finales") or []
+            w(f"## 4.{i} {q['tabla']} (expresión compartida `{q['tabla']}`, {len(q['pasos'])} pasos)\n")
+            w("Consulta compartida sin tabla propia. " + ("La cargan: " + ", ".join(f"`{x}`" for x in quien) + "." if quien else
+                                                          "**Sin uso:** ninguna tabla la carga.") + "\n")
+        else:
+            w(f"## 4.{i} {q['tabla']} (partición `{q['particion']}`, {len(q['pasos'])} pasos)\n")
         w(f"Evidencia: `{q['ruta']}`.\n")
         sqls = sql_nativo(q["codigo"])
         codigo_m = q["codigo"]
@@ -575,7 +746,10 @@ def render(inv: dict, a: dict, args, census_id: str, fecha: str) -> str:
     w(tabla(["table_id", "Tabla", "Origen", "Visibilidad", "Columnas", "Medidas", "Particiones (modo)"], rows, num=("Columnas", "Medidas")))
     if autos:
         w(f"Además, {len(autos)} tablas de fecha automáticas (inventario en 6.2).\n")
-    w("[IA: indicar en una lista corta el rol (hechos, dimensión, auxiliar) y la granularidad de cada tabla de la 5.1.]\n")
+    w("[IA: indicar en una lista corta el rol (hechos, dimensión, auxiliar) y la granularidad de cada tabla de la 5.1. No llamar "
+      "«sin uso» a una tabla que tiene una fila H-A de tabla puente: decir que conecta otras tablas. Si dos tablas leen la misma "
+      "fuente (fila H-A «misma fuente»), decirlo. Si una tabla anexa filas de otra consulta (R68), no afirmar que esas filas llegan "
+      "al modelo cuando una fila H-A dice que un filtro puede dejarlas fuera.]\n")
     w("## 5.2 Relaciones\n")
     w(f"Evidencia: `{M}/definition/relationships.tmdl`.\n")
     w(tabla(["relationship_id", "Desde", "Hacia", "Cardinalidad", "Filtro", "Activa", "joinOnDateBehavior"],
@@ -726,7 +900,10 @@ def render(inv: dict, a: dict, args, census_id: str, fecha: str) -> str:
       "«Recuento»: cuenta filas, con repetidos). Las tarjetas cuyo título promete un promedio, valores distintos o una vigencia que "
       "el cálculo no hace tienen su fila al inicio de la sección 16 (R65).\n")
     w("[IA: completar la columna «Interpretación funcional» según lo que calcula cada tarjeta (ver la equivalencia de `Count` y "
-      "`CountNonNull` arriba). Si el título no coincide con lo calculado y no lo cubre ya una fila H-A, registrarlo en la sección 16.]\n")
+      "`CountNonNull` arriba). Seguir cada columna que la medida suma o cuenta hasta su origen (Matriz A, 3.2 y 4): si solo la "
+      "traen las filas anexadas de otra consulta o una tabla escrita a mano (fila H-A de R68), decirlo y citar esa fila; no "
+      "atribuirla a la fuente principal de la tabla. Si el título no coincide con lo calculado y no lo cubre ya una fila H-A, "
+      "registrarlo en la sección 16.]\n")
     rows = []
     for v in vis:
         if v["tipo"] in TARJETAS:
@@ -886,11 +1063,13 @@ def render(inv: dict, a: dict, args, census_id: str, fecha: str) -> str:
       "guardada no son reglas (siguen inventariados en 11.1).\n")
     w("[IA: completar «Interpretación funcional», «Certeza» y «Validación del dueño» («No requerida» si es Encontrado; «Pendiente de validación» si es Inferido, hasta que el dueño responda, R55); agregar reglas que solo se deduzcan del conjunto (R64): en especial, si los filtros de página juntos reparten el universo del tablero (una página por segmento) o si una tabla embebida de 3.3 define qué filas cuentan en cada segmento, registrarlo como regla de conjunto que cite los rule_id que la forman, con certeza «Inferido». Una columna calculada se interpreta desde su expresión en 6.1 (no desde su nombre) y respetando su «Estado de uso»; su significado de negocio es «Inferido» (R51).]\n")
     rr, n = [], 0
-    for q in a["consultas"]:
+    for q in a["consultas"] + [c for c in a.get("compartidas", []) if c.get("tablas_finales")]:
         for st in q["pasos"]:
             if st["op"] == "Filtro de filas":
                 n += 1
-                rr.append([f"RN{n:02d}", f"Filtro de carga en {q['tabla']}", f"Paso {st['idx']} «{st['paso']}» (4): {cell(st['codigo'])[:140]}", "—", "—"])
+                donde = (f"{q['tabla']} (consulta compartida de {', '.join(q['tablas_finales'])})" if q.get("compartida")
+                         else q["tabla"])
+                rr.append([f"RN{n:02d}", f"Filtro de carga en {donde}", f"Paso {st['idx']} «{st['paso']}» (4): {cell(st['codigo'])[:140]}", "—", "—"])
     for t in reales:
         for c in t["columnas"]:
             if c["calculada"]:
@@ -911,7 +1090,8 @@ def render(inv: dict, a: dict, args, census_id: str, fecha: str) -> str:
     w("- Medidas más referenciadas por otras medidas: " + (", ".join(f"[{k[2]}] ({n})" for n, k in top) or "ninguna") + ".")
     w("- Tablas sin relaciones con otras tablas: " + (", ".join(aisl) or "ninguna") + ".\n")
     w("[IA: mapa de arquitectura en un bloque `text` de 5–12 líneas: Fuente → Consulta → Tabla → Columna/Medida → Visual → Página → KPI. "
-      "No repetir conteos ni hallazgos: citar su ID de la sección 16.]\n")
+      "Cada fuente con su servidor y base, DSN, flujo de datos o archivo y hoja (3.1), las tablas escritas a mano o anexadas y las "
+      "conexiones desactivadas (3.5). No repetir conteos ni hallazgos: citar su ID de la sección 16.]\n")
 
     # ---------------------------------------------------------------- 16
     w("# 16. Hallazgos, vacíos y puntos de revisión\n")
@@ -919,7 +1099,9 @@ def render(inv: dict, a: dict, args, census_id: str, fecha: str) -> str:
       "las genera el script; la IA revisa certeza, prioridad e impacto y agrega las de negocio (`H01`, `V01`…). No se repite un asunto "
       "que ya cubre otra fila: se ajusta esa fila. La columna «Punto de revisión» no usa verbos de cambio (R47).\n")
     w("[IA: revisar las filas H-A y V-A, ajustar prioridad/impacto y agregar hallazgos o vacíos de negocio que no estén cubiertos "
-      "(por ejemplo, títulos que no coinciden con lo calculado en la sección 10 o definiciones de KPI sin confirmar).]\n")
+      "(por ejemplo, títulos que no coinciden con lo calculado en la sección 10 o definiciones de KPI sin confirmar). Revisar en "
+      "especial las filas H-A de la revisión de la carga (R68: filas anexadas, misma fuente, datos personales, nombres reutilizados): "
+      "si afectan una tarjeta, citarlas en la sección 10. Si una tabla escrita a mano (3.3) tiene fechas, decir hasta cuándo llega.]\n")
     w(tabla(["ID", "Tipo", "Categoría", "Descripción concreta", "Página y objeto", "page_id", "visual_id / object_id (con nombre)", "bookmark_id / estado",
              "Evidencia exacta", "Certeza", "Objetos afectados y dependencias", "Impacto", "Prioridad", "Punto de revisión", "Validación requerida", "Estado", "Respuesta del dueño"],
             [r + ["—"] for r in hallazgos(inv, a, pname, vn, bn) + vacios(args)]))
@@ -1042,10 +1224,10 @@ def titulos_que_no_coinciden(inv, a):
 def hallazgos(inv, a, pname, vn, bn):
     rows, n = [], 0
 
-    def add(tipo, cat, desc, pag, pid, oid, bk, ev, afect, imp, prio, punto):
+    def add(tipo, cat, desc, pag, pid, oid, bk, ev, afect, imp, prio, punto, certeza="Encontrado"):
         nonlocal n
         n += 1
-        rows.append([f"H-A{n:02d}", tipo, cat, desc, pag, pid, oid, bk, ev, "Encontrado", afect, imp, prio, punto, "Sí", "Pendiente de validación"])
+        rows.append([f"H-A{n:02d}", tipo, cat, desc, pag, pid, oid, bk, ev, certeza, afect, imp, prio, punto, "Sí", "Pendiente de validación"])
 
     # R65: primero, las tarjetas cuyo título promete algo que su cálculo no hace (lo que más confunde a quien lee el tablero)
     titulos = titulos_que_no_coinciden(inv, a)
@@ -1172,12 +1354,21 @@ def hallazgos(inv, a, pname, vn, bn):
                 "El tablero puede estar dejando fuera (o dentro) filas que la condición pretendía filtrar", "Alta",
                 "Confirmar con el dueño qué debía filtrar cada condición y si las filas que hoy carga el tablero son las esperadas.")
     # R61: fuentes frente a su estructura real (sección 3.2); al final para no mover los IDs de las filas anteriores
+    flujos = []
     for f in a.get("estructura_real", {}).get("fuentes", []):
+        if f["compartida"] and not f["usada_por"]:
+            continue  # consulta compartida sin uso: se lista en su propio hallazgo y en 17.2
+        if f["motor"] == "Flujo de datos de Power BI":
+            flujos.append(f)
         if f["sql"] is not None and f["sin_catalogo"]:
-            add("Vacío", "Fuentes", f"La consulta SQL de «{f['tabla']}» lee tablas que no están en el catálogo de Athena: "
-                + ", ".join(f"`{x}`" for x in f["sin_catalogo"]) + "; las columnas que vienen de ellas no se pudieron comparar con "
-                "su estructura real.", "Modelo", "—", f["tabla"], "—", "Sección 3.2 y SQL de la sección 4",
-                f"Columnas de {f['tabla']} (6.1)", "No se sabe si el tablero trae esas columnas con su tipo real", "Media",
+            detalle = {d["nombre"]: d for d in f["detalle_sql"]}
+            add("Vacío", "Fuentes", f"La consulta SQL de «{f['tabla']}» ({f['origen']['detalle']}) lee tablas que no están en el "
+                "catálogo de Athena: " + "; ".join(
+                    f"`{x}`" + (" (otra base del mismo servidor)" if detalle.get(x, {}).get("otra_base") else "") +
+                    f" — {_txt_equivalentes(detalle.get(x, {}).get('equivalentes'))}" for x in f["sin_catalogo"]) +
+                ". Las columnas que vienen de ellas no se pudieron comparar con su estructura real.", "Modelo", "—", f["tabla"], "—",
+                "Sección 3.2 y SQL de la sección 4", f"Columnas de {f['tabla']} (6.1)",
+                "No se sabe si el tablero trae esas columnas con su tipo real", "Media",
                 "Confirmar con el dueño si esas tablas ya están migradas a Athena y con qué nombre.")
         elif f["sql"] is None and f["clave"] and not f["en_catalogo"]:
             add("Vacío", "Fuentes", f"La tabla `{f['clave']}` (tabla del modelo «{f['tabla']}») no está en el catálogo de Athena: "
@@ -1199,13 +1390,62 @@ def hallazgos(inv, a, pname, vn, bn):
                 "; ".join(f"{c['column_id']} · {ref_txt(f['tabla'], c['nombre'])}" for _, c in f["fuera"]), "—", "Sección 3.2",
                 "—", "Bajo: puede ser un catálogo desactualizado", "Baja",
                 "Confirmar con el dueño si esas columnas siguen existiendo en la base.")
+    if flujos:
+        add("Vacío", "Fuentes", f"{len(flujos)} tabla(s) vienen de flujos de datos de Power BI, que el catálogo de Athena no "
+            "incluye; su estructura real no se pudo comparar: " + "; ".join(
+                f"«{f['tabla']}» (entidad `{f['origen'].get('entidad')}`: {_txt_equivalentes(f['equivalentes'])})" for f in flujos) + ".",
+            "Modelo", "—", ", ".join(f["tabla"] for f in flujos), "—", "Secciones 3.1 y 3.2", "Columnas de esas tablas (6.1)",
+            "No se sabe si el tablero trae todas las columnas ni con su tipo real", "Media",
+            "Confirmar con el dueño de qué base alimenta cada flujo de datos y si ya existe en Athena.")
+    muerto = a.get("codigo_desactivado", [])
+    conexiones = [d for d in muerto if d.get("conexion")]
+    if conexiones:
+        add("Observación", "Fuentes", f"{len(conexiones)} conexión(es) desactivada(s) con código comentado: " + "; ".join(
+            f"«{d['objeto']}» ({d['conexion']['conector']} · {d['conexion']['detalle']})" for d in conexiones) +
+            ". No es la fuente activa de la tabla, pero queda en el PBIP como referencia.", "Modelo", "—",
+            "; ".join(f"{d['fuente_id']} · {d['objeto']}" for d in conexiones), "—", "Secciones 3.1 y 3.5",
+            "Ninguno en el tablero", "Bajo: no cambia los datos mostrados", "Baja",
+            "Confirmar con el dueño si esa conexión sigue siendo una fuente de respaldo o es historia.")
+    otros = [d for d in muerto if not d.get("conexion")]
+    if otros:
+        por_objeto = defaultdict(int)
+        for d in otros:
+            por_objeto[d["objeto"]] += 1
+        add("Observación", "Modelo", f"{len(otros)} bloque(s) de código desactivado (comentado) en {len(por_objeto)} objeto(s): " +
+            ", ".join(f"{o} ({n})" for o, n in sorted(por_objeto.items())) + ". Son filtros, uniones o cálculos que no se "
+            "ejecutan; el detalle está en 3.5.", "Modelo", "—", "; ".join(sorted(por_objeto)), "—", "Sección 3.5",
+            "Los objetos listados", "Bajo: no cambia los datos mostrados; puede confundir a quien lea el código", "Baja",
+            "Confirmar con el dueño si ese código desactivado se conserva como referencia.")
+    sin_uso = [c for c in a.get("compartidas", []) if not c.get("tablas_finales")]
+    if sin_uso:
+        def _o(c):
+            o = origen_m(c["codigo"])
+            return f"`{c['tabla']}` ({o['detalle'] if o['conector'] else 'sin conexión'})"
+        add("Observación", "Fuentes", f"{len(sin_uso)} consulta(s) compartida(s) de `expressions.tmdl` no las carga ninguna tabla: " +
+            "; ".join(_o(c) for c in sin_uso) + ". Conservan su conexión en el PBIP aunque el tablero no las use.",
+            "Modelo", "—", ", ".join(c["tabla"] for c in sin_uso), "—", "Secciones 3.1, 4 y 17.2", "Ninguno en el tablero",
+            "Bajo: no cambian los datos mostrados", "Baja", "Confirmar con el dueño si esas consultas siguen vigentes.")
+    for fila in revision_carga(inv, a):
+        add(*fila[:12], certeza=fila[12])
+    for t, vecinas in tablas_puente(inv, a).items():
+        rels = [r for r in inv.get("relaciones", []) if r["activa"] and t in (r["tabla_desde"], r["tabla_hacia"])]
+        add("Riesgo", "Modelo", f"La tabla «{t}» no aparece en visuales, filtros ni medidas, pero sus relaciones conectan " +
+            ", ".join(f"«{x}»" for x in vecinas) + " y al menos una filtra en ambos sentidos: un filtro sobre una de ellas puede "
+            "llegar a las otras a través de esta tabla.", "Modelo", "—",
+            "; ".join(f"{r['relationship_id']} · {ref_txt(r['tabla_desde'], r['columna_desde'])} → "
+                      f"{ref_txt(r['tabla_hacia'], r['columna_hacia'])} ({r['filtro']})" for r in rels), "—",
+            "relationships.tmdl (5.2) y Matriz A (6.1)", "Tablas " + ", ".join(vecinas) + " y las tarjetas que las usan",
+            "Las cifras de esas tablas pueden depender de esta tabla; quitarla o cambiarla puede cambiar resultados", "Media",
+            f"Confirmar con el dueño para qué está «{t}» y si el filtro entre {', '.join(vecinas)} es intencional.")
     return rows
 
 
 RIESGO = {"Columna": "Medio: puede tener uso fuera del PBIP (fuente, otros reportes)", "Columna calculada": "Bajo: sin consumidores en el PBIP",
+          "Consulta compartida": "Bajo: ninguna tabla la carga; su conexión se conserva solo en el PBIP",
           "Medida": "Bajo: sin consumidores en el PBIP", "Visual": "Bajo si está oculto; medio si es visible", "Bookmark": "Bajo",
           "Recurso": "Bajo"}
 PRUEBAS = {"Columna": "Confirmar con el dueño y con la fuente; comparar totales de visuales antes y después",
+           "Consulta compartida": "Actualizar el modelo completo y revisar que ninguna tabla dé error",
            "Columna calculada": "Comparar visuales y medidas antes y después", "Medida": "Abrir todas las páginas y revisar errores",
            "Visual": "Comparar la página en cada bookmark antes y después", "Bookmark": "Probar navegación y botones",
            "Recurso": "Revisar visualmente fondos, logos e íconos"}
@@ -1214,13 +1454,16 @@ PRUEBAS = {"Columna": "Confirmar con el dueño y con la fuente; comparar totales
 def candidatas(inv, a):
     rows = []
 
-    def add(tipo, obj, oid, sec, est):
-        rows.append([len(rows) + 1, tipo, obj, oid, sec, est, "—"])
+    def add(tipo, obj, oid, sec, est, nota="—"):
+        rows.append([len(rows) + 1, tipo, obj, oid, sec, est, nota])
 
+    puentes = tablas_puente(inv, a)
     for (t, c), r in a["col_rows"].items():
         cc = a["cols"][(t, c)]
         if r["estado"] == "Sin uso interno identificado" and not t.startswith(("LocalDateTable_", "DateTableTemplate_")):
-            add("Columna calculada" if cc["calculada"] else "Columna", ref_txt(t, c), cc["column_id"], "6.1", r["estado"])
+            nota = (f"La tabla {t} propaga filtros entre {', '.join(puentes[t])} (relaciones de 5.2): no basta con revisar "
+                    "esta columna" if t in puentes else "—")
+            add("Columna calculada" if cc["calculada"] else "Columna", ref_txt(t, c), cc["column_id"], "6.1", r["estado"], nota)
     for (t, m), r in a["meas_rows"].items():
         if r["estado"] == "Sin uso interno identificado":
             add("Medida", f"[{m}]", a["meas"][(t, m)]["measure_id"], "7", r["estado"])
@@ -1234,7 +1477,245 @@ def candidatas(inv, a):
     for r in inv.get("recursos", []):
         if r.get("estado") in ("Sin uso interno identificado", "Referencia rota"):
             add("Recurso", r["resource_id"], r["resource_id"], "13.1", r["estado"])
+    n_tab = len(a["consultas"])
+    for k, c in enumerate(a.get("compartidas", []), 1):
+        if not c.get("tablas_finales"):
+            add("Consulta compartida", f"`{c['tabla']}` (expressions.tmdl)", c["tabla"], f"3.1 y 4.{n_tab + k}",
+                "Sin uso interno identificado", "Ninguna tabla la carga")
     return rows
+
+
+def codigo_desactivado(inv, a) -> list[dict]:
+    """Inventario del código comentado (desactivado) de las consultas M (tablas y compartidas) y de las expresiones DAX
+    (medidas, columnas y tablas calculadas). Una conexión comentada se describe como fuente desactivada. Las notas en
+    lenguaje natural no se listan; su cantidad queda en a["notas_comentario"]."""
+    out, notas = [], 0
+
+    def inicio(t):
+        t = re.sub(r"\s+", " ", t).strip()
+        return t if len(t) <= 160 else t[:160].rstrip() + " [sigue]"
+
+    def agregar(objeto, lenguaje, codigo, donde, particion=None):
+        nonlocal notas
+        for c in comentarios(codigo, "dax" if lenguaje == "DAX" else "m"):
+            if not c["es_codigo"]:
+                notas += 1
+                continue
+            d = {"objeto": objeto, "lenguaje": lenguaje, "linea": c["linea"], "inicio": inicio(c["texto"]), "donde": donde,
+                 "particion": particion}
+            org = origen_m(c["texto"]) if lenguaje == "Power Query (M)" else {"conector": None}
+            if org["conector"]:
+                d["conexion"] = org
+                d["que"] = f"Conexión desactivada: {org['conector']} · {org['detalle']}"
+            elif lenguaje == "Power Query (M)":
+                pasos = sorted(set(re.findall(r"\bTable\.\w+", c["texto"])))
+                d["que"] = ("Paso desactivado: " + ", ".join(M_OPS.get(x, x) for x in pasos)) if pasos else "Código M desactivado"
+            else:
+                d["que"] = "Expresión DAX desactivada" + (" (comentario sin cierre: llega hasta el final)" if c.get("sin_cierre") else "")
+            out.append(d)
+
+    todas = a["consultas"] + a.get("compartidas", [])
+    for i, q in enumerate(todas, 1):
+        agregar(q["tabla"] + (" (consulta compartida)" if q.get("compartida") else ""), "Power Query (M)", q["codigo"],
+                f"4.{i}", q["particion"])
+    for t in inv.get("tablas", []):
+        if t["auto"]:
+            continue
+        for p in t["particiones"]:
+            if p["tipo"].startswith("calculated"):
+                agregar(f"{t['tabla']} (tabla calculada)", "DAX", p.get("source") or "", "6.1", p["nombre"])
+        for c in t["columnas"]:
+            if c["calculada"]:
+                agregar(ref_txt(t["tabla"], c["nombre"]), "DAX", c["expr"] or "", "6.1")
+        for m_ in t["medidas"]:
+            agregar(f"[{m_['nombre']}]", "DAX", m_["expr"] or "", "7")
+    a["notas_comentario"] = notas
+    return out
+
+
+def _paso_ref(q, st):
+    return f"paso {st['idx']} «{st['paso']}»"
+
+
+def columnas_finales_m(q) -> list[str] | None:
+    """Columnas que entrega una consulta escrita a mano (tabla embebida), siguiendo sus pasos: duplicar, renombrar, quitar,
+    seleccionar y agregar. None si no se puede saber sin abrir la fuente."""
+    e = tabla_embebida(q["codigo"])
+    if not e or "error" in e:
+        return None
+    cols = list(e["columnas"])
+    for st in q["pasos"][1:]:
+        cod = st["codigo"]
+        if st["op"] == "Duplicar columna":
+            m = re.search(r'Table\.DuplicateColumn\s*\(\s*[^,]+,\s*"((?:[^"]|"")*)"\s*,\s*"((?:[^"]|"")*)"', "x(" + cod) or \
+                re.search(r'^\s*[^,]+,\s*"((?:[^"]|"")*)"\s*,\s*"((?:[^"]|"")*)"', cod.split("(", 1)[-1])
+            if m:
+                cols.append(m.group(2))
+        elif st["op"] == "Renombrado":
+            ren = dict(st["renombres"])
+            cols = [ren.get(c, c) for c in cols]
+        elif st["op"] == "Eliminación de columnas":
+            cols = [c for c in cols if c not in st["eliminadas"]]
+        elif st["op"] == "Selección de columnas":
+            cols = [c for c in cols if c in st["afecta"]]
+        elif st["op"] == "Columna personalizada" and st["nuevas"]:
+            cols.append(st["nuevas"][0])
+    return cols
+
+
+def revision_carga(inv, a) -> list[list]:
+    """R68 — revisión automática de la carga (Power Query). Devuelve filas para la sección 16:
+    1) filas anexadas (Table.Combine con una tabla escrita a mano): qué columnas no traen y que usan los pasos siguientes,
+       qué filtro posterior puede dejarlas fuera y qué columnas del modelo solo traen ellas (y qué medidas las usan);
+    2) dos o más tablas que leen la misma fuente; 3) columnas con posible dato personal cargadas, y cuáles no se usan;
+    4) una columna quitada cuyo nombre toma después otra columna."""
+    out = []
+    dd = _modulo_diccionario()
+    compartidas = {c["tabla"]: c for c in a.get("compartidas", [])}
+    consultas = {q["tabla"]: q for q in a["consultas"]}
+    n_4 = {q["tabla"]: i for i, q in enumerate(a["consultas"] + a.get("compartidas", []), 1)}
+    tablas = {t["tabla"]: t for t in inv.get("tablas", [])}
+
+    # 1) filas anexadas
+    for q in a["consultas"]:
+        for k, st in enumerate(q["pasos"]):
+            if st["op"] != "Anexado":
+                continue
+            anexadas = [n for n in referencias_m(st["codigo"], list(compartidas) + list(consultas)) if n != q["tabla"]]
+            for nombre in anexadas:
+                origen_q = compartidas.get(nombre) or consultas.get(nombre)
+                cols_anex = columnas_finales_m(origen_q) if origen_q else None
+                if cols_anex is None:
+                    continue
+                disponibles, contaminadas, faltan_en, filtros = set(cols_anex), set(), [], []
+                for st2 in q["pasos"][k + 1:]:
+                    if st2["op"] == "Renombrado":
+                        for viejo, nuevo in st2["renombres"]:
+                            if viejo in disponibles:
+                                disponibles.add(nuevo)
+                            if viejo in contaminadas:
+                                contaminadas.add(nuevo)
+                    elif st2["op"] in ("Columna personalizada", "Combinar columnas", "Duplicar columna"):
+                        textos = re.findall(r'"((?:[^"]|"")*)"', re.sub(r'#"(?:[^"]|"")*"', " ", st2["codigo"]))
+                        if st2["op"] == "Duplicar columna" and len(textos) >= 2:  # (tabla, "origen", "nueva")
+                            nuevas, refs = [textos[1]], [textos[0]]
+                        elif st2["op"] == "Combinar columnas" and textos:  # la última cadena es el nombre de la columna nueva
+                            nuevas, refs = [textos[-1]], [r for r in st2["afecta"] if r != textos[-1]]
+                        else:
+                            nuevas = st2["nuevas"] or []
+                            refs = [r for r in st2["afecta"] if r not in nuevas]
+                        faltan = [r for r in refs if r not in disponibles and r not in contaminadas]
+                        for nv in nuevas:
+                            disponibles.add(nv)
+                            if faltan or set(refs) & contaminadas:
+                                contaminadas.add(nv)
+                        if faltan:
+                            faltan_en.append((st2, faltan, nuevas))
+                    elif st2["op"] == "Filtro de filas":
+                        malas = [r for r in st2["afecta"] if r in contaminadas or r not in disponibles]
+                        if malas:
+                            filtros.append((st2, malas, "null" in st2["codigo"]))
+                # columnas del modelo que solo traen las filas anexadas (M distingue mayúsculas: «Tabla» no es «tabla»)
+                base = "\n".join(x["codigo"] for x in q["pasos"][:k]) + "\n".join(sql for _, sql in sql_nativo(q["codigo"]))
+                solo = []
+                for c in tablas[q["tabla"]]["columnas"]:
+                    o = a["col_rows"][(q["tabla"], c["nombre"])]["origen"]
+                    if not c["calculada"] and o in cols_anex and not re.search(r"(?<![\w.])" + re.escape(o) + r"(?!\w)", base):
+                        usos = sorted({x[2] for x in a["consumers"].get(("col", q["tabla"], c["nombre"]), []) if x[0] == "measure"})
+                        solo.append((c, usos, a["col_rows"][(q["tabla"], c["nombre"])]["estado"]))
+                if not (faltan_en or filtros or solo):
+                    continue
+                partes = [f"«{q['tabla']}» anexa las filas de «{nombre}» ({_paso_ref(q, st)}, 4.{n_4[q['tabla']]})."]
+                if faltan_en:
+                    partes.append("Esas filas no traen columnas que usan los pasos siguientes, así que en ellas valen vacío: " + "; ".join(
+                        f"{_paso_ref(q, s2)} usa {', '.join(f'`{x}`' for x in fl)}" + (f" para crear `{', '.join(nv)}`" if nv else "")
+                        for s2, fl, nv in faltan_en[:4]) + ".")
+                if filtros:
+                    partes.append("Después, " + "; ".join(
+                        f"{_paso_ref(q, s2)} filtra por {', '.join(f'`{x}`' for x in ml)}" +
+                        (" y descarta los vacíos: puede dejar fuera todas las filas anexadas" if nul else "")
+                        for s2, ml, nul in filtros) + ".")
+                if solo:
+                    partes.append("Columnas del modelo que solo traen las filas anexadas: " + "; ".join(
+                        f"`{c['nombre']}`" + (f" (la usa {', '.join(u)})" if u else f" ({est.lower()})") for c, u, est in solo) + ".")
+                usadas = sorted({u for _, us, _ in solo for u in us})
+                grave = bool(filtros and any(nul for _, _, nul in filtros) and usadas)
+                out.append(["Riesgo", "Fuentes", " ".join(partes), "Modelo", "—", f"{q['tabla']}; {nombre}", "—",
+                            f"Pasos de 4.{n_4[q['tabla']]} y de 4.{n_4.get(nombre, '?')}; contenido en 3.3",
+                            "Medidas " + ", ".join(usadas) + " y sus tarjetas (10)" if usadas else f"Columnas de {q['tabla']} (6.1)",
+                            ("Las medidas que suman columnas de las filas anexadas pueden mostrar vacío o menos de lo esperado; "
+                             "no se ejecutó el modelo" if usadas else "Las filas anexadas pueden no llegar al modelo; no se ejecutó el modelo"),
+                            "Alta" if grave else "Media",
+                            f"Verificar en Power BI Desktop si «{q['tabla']}» tiene filas de «{nombre}» y confirmar con el dueño qué deben "
+                            "aportar a las medidas", "Inferido"])
+
+    # 2) misma fuente en dos o más tablas
+    grupos = defaultdict(list)
+    for q in a["consultas"]:
+        o = origen_m(q["codigo"])
+        if o["conector"] and o["navegacion"] and not sql_nativo(q["codigo"]):
+            grupos[(o["conector"], o["detalle"], tuple(o["navegacion"]))].append(q["tabla"])
+    for (con, det, _), ts in grupos.items():
+        if len(ts) > 1:
+            out.append(["Observación", "Fuentes", f"{len(ts)} tablas leen la misma fuente ({con} · {det}): " +
+                        ", ".join(f"«{t}»" for t in ts) + ". Cada una la transforma con sus propios pasos (sección 4).",
+                        "Modelo", "—", ", ".join(ts), "—", "Sección 3.1 y pasos de la sección 4", ", ".join(ts),
+                        "Bajo: dos versiones del mismo dato pueden dar cifras distintas", "Baja",
+                        "Confirmar con el dueño para qué sirve cada tabla que lee la misma fuente.", "Encontrado"])
+
+    # 3) datos personales cargados
+    if dd is not None:
+        por_tabla = []
+        for q in a["consultas"]:
+            cols = [(c, a["col_rows"][(q["tabla"], c["nombre"])]) for c in tablas[q["tabla"]]["columnas"] if not c["calculada"]]
+            pii = [(c, r) for c, r in cols if _pii(dd, r["origen"] if r["origen"] not in ("", "—") else c["nombre"]) != "—"]
+            if pii:
+                por_tabla.append((q["tabla"], pii))
+        if por_tabla:
+            sin_uso = sum(1 for _, ps in por_tabla for _, r in ps if r["estado"] == "Sin uso interno identificado")
+            out.append(["Observación", "Datos", f"{len(por_tabla)} tabla(s) cargan columnas con posible dato personal (por el "
+                        "nombre): " + "; ".join(f"«{t}»: " + ", ".join(
+                            f"`{c['nombre']}`" + (" (sin uso)" if r["estado"] == "Sin uso interno identificado" else "")
+                            for c, r in ps) for t, ps in por_tabla) +
+                        (f". {sin_uso} de ellas no tienen uso interno identificado." if sin_uso else "."),
+                        "Modelo", "—", ", ".join(t for t, _ in por_tabla), "—", "Sección 3.2 (posible dato personal) y Matriz A (6.1)",
+                        "Columnas listadas", "El modelo guarda datos personales; los que no se usan no aportan al tablero",
+                        "Media" if sin_uso else "Baja",
+                        "Confirmar con el dueño qué datos personales necesita el tablero.", "Encontrado"])
+
+    # 4) nombre reutilizado: se quita una columna y otra toma su nombre
+    for q in a["consultas"]:
+        quitadas = {}
+        for st in q["pasos"]:
+            for x in st.get("eliminadas") or []:
+                quitadas[x] = st
+            for viejo, nuevo in st.get("renombres") or []:
+                if nuevo in quitadas and viejo != nuevo:
+                    out.append(["Observación", "Datos", f"En «{q['tabla']}» la columna `{nuevo}` se quita ({_paso_ref(q, quitadas[nuevo])}) "
+                                f"y luego `{viejo}` toma ese nombre ({_paso_ref(q, st)}): `{q['tabla']}[{nuevo}]` contiene lo que "
+                                f"era `{viejo}`, no lo que su nombre sugiere.", "Modelo", "—", f"{q['tabla']}[{nuevo}]", "—",
+                                f"Pasos de la sección 4.{n_4[q['tabla']]}", f"Columna {q['tabla']}[{nuevo}] (6.1)",
+                                "Quien lea la columna puede tomarla por otro dato", "Baja",
+                                f"Confirmar con el dueño qué representa `{q['tabla']}[{nuevo}]`.", "Encontrado"])
+    return out
+
+
+def tablas_puente(inv, a) -> dict:
+    """Tablas sin ninguna columna «En uso» que conectan otras tablas por relaciones activas, al menos una en ambos
+    sentidos: no se muestran en el tablero, pero un filtro sobre una de sus vecinas llega a las otras a través de ellas.
+    {tabla: [tablas vecinas]}."""
+    out = {}
+    rel = [r for r in inv.get("relaciones", []) if r["activa"]]
+    for t in inv.get("tablas", []):
+        nombre = t["tabla"]
+        if t["auto"] or any(a["col_rows"][(nombre, c["nombre"])]["estado"] == "En uso" for c in t["columnas"]):
+            continue
+        mias = [r for r in rel if nombre in (r["tabla_desde"], r["tabla_hacia"])
+                and not (r["tabla_hacia"] if r["tabla_desde"] == nombre else r["tabla_desde"]).startswith(AUTO_DATE)]
+        vecinas = sorted({r["tabla_hacia"] if r["tabla_desde"] == nombre else r["tabla_desde"] for r in mias})
+        if len(vecinas) >= 2 and any(r["filtro"] == "bothDirections" for r in mias):
+            out[nombre] = vecinas
+    return out
 
 
 # =============================================================================================
@@ -1336,7 +1817,10 @@ def validate(md: str, pbip: Path | None):
                 k = hdr.index("Estado de uso")
                 for r in rows:
                     v = r[k] if k < len(r) else ""
-                    if v not in CAT["estado_uso"] and not (n == 6 and "," in v):
+                    # 6.2 resume el estado de las columnas de cada tabla de fecha: «En uso 3, Uso técnico 4» o «Uso técnico 7»
+                    resumen = n == 6 and all(re.fullmatch(r"(.+) \d+", p) and re.fullmatch(r"(.+) \d+", p).group(1) in CAT["estado_uso"]
+                                             for p in v.split(", "))
+                    if v not in CAT["estado_uso"] and not resumen:
                         err.append(f"Sección {n}: estado de uso «{v}» fuera de CAT-02 (fila {r[0]}).")
             present = [c for c in CLASES if c in hdr]
             if present and "Estado de uso" in hdr and "column_id" in hdr:

@@ -4,123 +4,107 @@
 
 Aplicar este proceso solo cuando se construya un BI nuevo. Si se parte de un BI existente, una copia funcional o un modelo ya publicado que requiere cambios, detenerse y confirmar si corresponde Modificación o Depuración/Mejora. No usar Creación para evitar el CENSO obligatorio de los otros procesos.
 
-## 2. Levantamiento obligatorio
+## 2. Inicio
 
-Antes de diseñar o construir, obtener y registrar:
-- nombre exacto del BI;
-- contexto y problema de negocio;
-- finalidad y decisiones que debe apoyar;
-- preguntas que debe responder y qué se requiere medir;
-- público y perfiles de uso;
-- alcance incluido y excluido;
-- criterios de aceptación;
-- fuentes, servidores, propietarios disponibles y método de conexión;
-- reglas de negocio, excepciones y fuente de verdad;
-- KPIs y medidas;
-- páginas y propósito de cada página;
-- filtros, navegación e interacciones;
-- actualización y operación;
-- seguridad, RLS y restricciones cuando apliquen;
-- riesgos, dependencias y limitaciones conocidas.
+1. Confirmar que es un BI nuevo y su nombre exacto.
+2. Pedir únicamente el correo de quien trabaja/diseña y el correo de quien solicita/es dueño. Guardarlos en el README y en el registro central. No pedir nombre, cargo, teléfono ni otros datos personales.
+3. Crear `MCP_POWERBI\02_censo\[Nombre exacto BI]\` con su `README.md` y su `[Nombre exacto BI] - levantamiento.md` (plantilla `02_Plantillas/01_levantamiento_creacion.md`); actualizar `02_censo\REGISTRO_CONTROL_TABLEROS.md`.
+4. Crear la carpeta de trabajo `MCP_POWERBI\01_bi\01_versiones\01_kiro\[Nombre exacto BI]\`. Todo se construye ahí.
+5. Actualizar la guía de filtros y formatos (`guia_creacion.py estado`; si no está `AL_DIA`, `generar`).
+6. Informar el avance: **5 %** (sección 11).
 
-Si falta información que pueda alterar cifras, seguridad, modelo o alcance, preguntar antes de implementar. Registrar explícitamente los supuestos pendientes; no convertirlos en hechos.
+## 3. Levantamiento: primero las preguntas del cliente
 
-## 3. Identificación por correo
+Orden obligatorio (detalle en `../../00_Base_Compartida/18_kpis_y_graficos.md`):
 
-Antes de iniciar, solicitar únicamente:
-- correo de quien trabaja/modifica el tablero;
-- correo de quien solicita/es dueño del requerimiento.
+1. **Qué quiere saber el cliente:** decisiones que apoya, preguntas que debe responder (P1, P2…), público, frecuencia de uso y contra qué se compara.
+2. **De dónde vienen los datos** (sección 6, Paso 0).
+3. **KPIs:** preguntar literalmente **«¿Ya tienes definidos los KPIs o quieres que te proponga opciones a partir de los datos?»**. Si los da el analista, verificar que se pueden calcular con la fuente; si pide propuestas, analizar las columnas de la fuente y proponer solo lo medible (18, sección 2).
+4. **Gráficos:** preguntar **«¿Ya sabes qué gráficos quieres o te propongo según las preguntas?»**. Cada gráfico se elige por el tipo de pregunta (18, sección 3); si el analista pide uno inadecuado (ej.: circular con 15 porciones), advertirlo con la alternativa.
+5. **Filtros (segmentaciones):** los da el analista. La IA propone los que **existen en la fuente** y sirven a las preguntas, tomando como referencia los más usados en los censos (guía, sección 3). Orden según diseño 4.2.
+6. Alcance incluido y excluido, criterios de aceptación, reglas de negocio (fechas, estados, duplicados, nulos, monedas), fuente de verdad para conciliar cifras, actualización, seguridad/RLS cuando aplique, riesgos y dependencias.
+7. Decisiones pendientes del diseño que siguen abiertas (4.17-2 colores 6–8 y 4.17-3 color de advertencia) solo si el tablero las necesita.
 
-Guardar ambos en README y registro central. No pedir nombre, cargo, teléfono ni otros datos personales para este control.
+Si falta información que pueda alterar cifras, seguridad, modelo o alcance, preguntar antes de implementar. Los supuestos se registran como pendientes, no como hechos. Ninguna propuesta de la IA se construye sin aprobación registrada (`Aprobado / Rechazado / Pendiente`, con correo de quien decidió).
 
-## 4. KPIs y reglas de negocio
+## 4. Fuentes y conexión
 
-Preguntar literalmente: **“¿Deseas definir los KPIs o quieres que proponga opciones?”**
+Aplicar `../../00_Base_Compartida/16_diccionario_datos_y_simulacion.md`:
 
-Si el usuario solicita propuestas, para cada KPI presentar nombre, qué mide, utilidad, fórmula/lógica, campos requeridos, granularidad, filtros/periodos relevantes, fuente, dependencias y limitaciones. Marcar la propuesta como pendiente hasta que el usuario/analista la apruebe. No inventar definiciones de negocio ni cambiar una fórmula aprobada silenciosamente.
+- **Paso 0 (siempre):** preguntar **«¿De dónde vamos a tomar los datos: un Excel o CSV, el DWH (Athena), una base SQL (por ejemplo, la de PSC) u otra fuente?»**
+- **Excel / CSV:** camino sencillo (Paso 0.1): ruta acordada, encabezados y tipos, parámetro `RutaArchivo`, sin simulación.
+- **DWH (Athena) o base SQL:** diccionario vigente → ubicar la fuente (tablas de los tableros + catálogo de Athena) → si la conexión ya existe en otro tablero, **replicarla igual** → ficha y decisiones (columnas, datos personales, filtros de carga) → construir en modo simulación (`ModoSimulacion`, `Sim_` / `Real_` / `Src_`).
+- **Consulta SQL de otro tablero:** preferir la tabla original del catálogo; nunca copiar su SQL con filtros sin revisión (Paso 3.1).
+- **Fuente o conexión nueva:** pedir datos de conexión no secretos o las columnas (Paso 6).
 
-Documentar reglas para fechas, periodos, estados, duplicados, nulos, monedas, zonas horarias, inclusiones/exclusiones y conciliación cuando correspondan.
+**Reparto del trabajo:** la IA deja todas las consultas escritas y revisadas. El analista abre el tablero en Power BI Desktop, ingresa sus credenciales, guarda la conexión, actualiza y guarda el PBIP en `01_kiro\[Nombre exacto BI]\`. La conexión queda verificada solo cuando el analista confirma que actualizó sin errores.
 
-## 5. Visualizaciones y páginas
+Nunca pedir ni escribir contraseñas, tokens ni cadenas con credenciales. La IA no crea tablas ni vistas en la base de datos; una tabla inexistente en origen es una dependencia externa. Registrar servidor, motor, base, esquema, tablas o archivo, método de conexión y frecuencia de actualización cuando se conozcan.
 
-Preguntar: **“¿Deseas definir los gráficos o quieres que proponga opciones?”**
+## 5. Modelo semántico
 
-Si solicita opciones, presentar para cada una tipo de visual, pregunta que responde, campos/medidas, página sugerida, motivo, ventajas/limitaciones y dependencias. Esperar aprobación. Solicitar propósito y criterio de aceptación de cada página. No ubicar visuales arbitrariamente; aplicar la mesa de trabajo corporativa y las instrucciones explícitas del usuario.
+Definir con el analista la granularidad, tablas de hechos/dimensiones, claves, relaciones (cardinalidad y dirección de filtro), calendario, medidas, columnas/tablas calculadas y transformaciones. Usar estrella cuando aplique, sin imponerla si el caso pide otra estructura justificada.
 
-## 6. Fuentes y seguridad de conexión
+Todo tablero lleva la tabla `Fecha De Actualización` con el patrón de `17_diccionario_formatos.md` (2.3). Antes de crear lógica nueva, revisar si existe una medida o transformación reutilizable en los censos de otros BI; no reutilizar objetos con referencia rota o hallazgos abiertos. Validar tipos, claves, nulos, duplicados y relaciones.
 
-### 6.1 Diccionario de datos y simulación de conexión (obligatorio)
+## 6. Diseño y formatos
 
-Antes de definir cualquier conexión, aplicar `../../00_Base_Compartida/16_diccionario_datos_y_simulacion.md`:
-1. validar que el diccionario de datos (`MCP_POWERBI\00_dlc\00_diccionario_datos`) está vigente; si no, detener la parte de fuentes;
-2. ubicar en el diccionario la fuente que nombra el usuario (ej.: "Athena, Entregas Totales");
-3. presentar la ficha del objeto y decidir con el usuario columnas (incluidos datos personales) y filtros de carga;
-4. construir en modo simulación (`ModoSimulacion`, `Sim_` / `Real_` / `Src_`) con el esquema del diccionario;
-5. antes de liberar, cambiar a la conexión real y verificar el esquema contra la ficha;
-6. si la fuente no está en el diccionario, solicitar los datos de conexión no secretos (o el esquema) y declararla fuente nueva.
+- Colores, letras y estilos: `../../00_Base_Compartida/02_diseno_corporativo.md` (V10.2).
+- Posiciones y tamaños exactos: `../../00_Base_Compartida/17_diccionario_formatos.md`. Header de 156 de alto; título con ancho por caracteres, separador donde termina el título y «Última actualización» siempre pegada al separador; solo logo Nebula (`00_fuentes\Logo_Nebula.png`); segmentaciones oscuras de 69 de alto, radio 6 y ancho calculado por la IA según los caracteres del dato; cuerpo según el tablero de referencia «Cotizaciones».
+- Tema: partir de `Tema_1_BI_Nebula` y cambiar `good` / `bad` a `#4B8435` / `#B53737`.
+- Si el logo no está, informar y pedirlo; no sustituirlo.
 
-La IA no crea tablas ni vistas en la base de datos. Una tabla inexistente en origen es una dependencia externa.
+## 7. Herramienta de modelado
 
-### 6.2 Registro y seguridad
+Kiro y Claude Code usan el servidor de modelado de Power BI (`@microsoft/powerbi-modeling-mcp`, configurado en `.kiro\settings\mcp.json` y `.mcp.json`) para crear tablas, medidas y relaciones y para consultar el modelo cuando el analista tiene el tablero abierto en Power BI Desktop (ej.: medir el largo de los valores de una segmentación). Si el servidor no está disponible, se trabaja sobre los archivos del PBIP y se declara en el levantamiento.
 
-Registrar servidor, motor, base, esquema, tablas/vistas/archivos, método de conexión, entorno, frecuencia de actualización y dependencias técnicas cuando se conozcan. No solicitar ni escribir contraseñas, tokens, secretos ni cadenas con credenciales en los archivos del DLC. Usar mecanismos autorizados de acceso y documentar únicamente referencias no secretas.
+## 8. Seguridad y operación
 
-Validar permisos, gateway, actualización y propietario de fuente cuando apliquen. No afirmar que una conexión o actualización funciona sin prueba o evidencia.
+Evaluar RLS, permisos, actualización, puerta de enlace, parámetros por entorno, exportación y sensibilidad de datos cuando apliquen. **La publicación en Power BI Service la hace el analista por su cuenta**: queda fuera de este proceso. La IA solo deja anotado lo que el analista debe tener en cuenta al publicar (puerta de enlace, ruta de Excel, credenciales administradas).
 
-## 7. Modelo semántico y transformación
+## 9. Pruebas y criterios de aceptación
 
-Definir con el analista la granularidad, tablas de hechos/dimensiones, claves, relaciones, cardinalidad, dirección de filtro, calendario, medidas, columnas/tablas calculadas, transformaciones y DAX. Evaluar el diseño apropiado (por ejemplo, estrella cuando aplique), sin imponer un patrón si el caso requiere otra estructura justificada.
+Antes de pasar a la revisión del analista:
+- sin referencias rotas, campos inexistentes ni visuales ocultos heredados;
+- cada KPI y gráfico responde a una pregunta aprobada y usa el gráfico adecuado (18);
+- header, segmentaciones y cuerpo según 17;
+- archivos en UTF-8 sin BOM cuando corresponda;
+- checklist `03_Flujo_y_Checklists/checklist_integral.md` completo (los puntos que no aplican, con motivo).
 
-Antes de crear lógica nueva, revisar si existe medida, columna, tabla o transformación reutilizable, incluidas las documentadas en los censos de otros BI (medidas, tabla "Fecha De Actualización", tema); no reutilizar objetos con referencia rota o con hallazgos abiertos sin resolverlos. Seleccionar columnas y filtrar datos por necesidad funcional y rendimiento, pero no eliminar información ni cambiar lógica sin autorización explícita. Validar tipos de datos, claves, nulos, duplicados y relaciones.
+Con el analista (tablero abierto y actualizado): conciliar KPIs y totales con la fuente de verdad, probar filtros, periodos, navegación e interacciones, y RLS/actualización cuando sean requisito. No declarar que una prueba pasó si no se ejecutó.
 
-## 8. Diseño corporativo
+## 10. Cierre: versión y censo obligatorio
 
-Aplicar `../../00_Base_Compartida/02_diseno_corporativo.md` y usar la fuente oficial del logo:
-`MCP_POWERBI\00_dlc\02_ai_dlc_bi\00_fuentes\Logo_Nebula.png`
+1. Al terminar el desarrollo (90 %), la IA **confirma con el analista** que el tablero está terminado: «¿Damos por terminado el desarrollo para revisarlo juntos?».
+2. Revisión del analista (abre, actualiza, revisa cifras y diseño). Los ajustes se hacen en `01_kiro`. Con su aprobación: 95 %.
+3. Guardar la versión base en `01_versiones\00_original\[Nombre exacto BI]\` (copia del PBIP aprobado, sin `.pbi\localSettings.json` ni `cache.abf`).
+4. **Censar esa versión es obligatorio y no se puede cancelar ni posponer**: se ejecuta en seguida con el DLC del censo (tipo `Inicial`, los mismos dos correos). Si el analista pide omitirlo, la IA explica que el tablero queda en 95 % «Pendiente de censo», no se entrega y no puede modificarse ni depurarse después. Al registrarse, el censo lleva las fuentes al diccionario de datos.
+5. Si quien censa no es el dueño, el censo queda «pendiente de validación». La IA ofrece de inmediato la validación con el dueño (`iniciar-validacion` + `guia-validacion`); si no se hace en ese momento, se registra como pendiente en el README con la advertencia de que Modificación y Depuración quedarán bloqueadas hasta validarlo.
+6. Actualizar README (census_id de cierre, versión entregada, 100 %) y registro central. Publicación: a cargo del analista.
 
-Se usa únicamente el logo Nebula. Si no está disponible, informar y solicitar la fuente o autorización; no sustituirlo automáticamente. Segmentaciones en estilo oscuro y botones con radio 6 px. Las decisiones listadas como pendientes en la sección 4.17 del diseño se preguntan en el levantamiento; no se resuelven por cuenta de la IA. Mantener jerarquía de filtros, header, tipografía, paleta, cards, botones, gráficos, tablas, leyendas, navegación y consistencia entre páginas según la regla corporativa vigente. No confundir Theme JSON con un reemplazo de las reglas de layout.
+No declarar `Listo para entrega` con bloqueantes abiertos, conexión no verificada por el analista o sin el censo registrado.
 
-## 9. Seguridad y operación
+## 11. Avance en porcentaje
 
-Evaluar RLS, permisos de acceso, actualización, gateway, parámetros por entorno, exportación y sensibilidad de datos cuando apliquen. Probar seguridad con perfiles autorizados. No publicar ni dar por lista una configuración crítica no validada.
+Kiro (o Claude) informa el avance al terminar cada fase y cuando la persona pregunta «avance del tablero». Se registra en el README (identificación y histórico).
 
-## 10. Trazabilidad y repositorio de trabajo
+| Fase | Qué queda hecho | Avance |
+|---:|---|---:|
+| 1 | Inicio: BI nuevo confirmado, correos, README, levantamiento creado, registro central, carpeta `01_kiro`, guía al día | 5 % |
+| 2 | Levantamiento aprobado: preguntas, KPIs, gráficos, filtros, alcance y criterios de aceptación | 20 % |
+| 3 | Fuentes: origen definido, columnas y filtros de carga decididos, consultas escritas y revisadas | 35 % |
+| 4 | Modelo: tablas, relaciones, calendario, `Fecha De Actualización` y medidas aprobadas | 55 % |
+| 5 | Páginas: header, segmentaciones, KPIs y gráficos según 17 y 18 | 80 % |
+| 6 | Validación técnica y checklist completo; desarrollo terminado y confirmado con el analista | 90 % |
+| 7 | Revisión del analista: conexión real verificada, cifras conciliadas, ajustes hechos y aprobación | 95 % |
+| 8 | Versión `00_original` guardada y censo `Inicial` registrado | 100 % |
 
-Desde el inicio:
-1. confirmar nombre exacto;
-2. crear/localizar `MCP_POWERBI\02_censo\[Nombre exacto BI]\` para el README histórico y la trazabilidad;
-3. crear el README y actualizar `MCP_POWERBI\02_censo\REGISTRO_CONTROL_TABLEROS.md`;
-4. crear y usar la carpeta de trabajo `MCP_POWERBI\01_bi\01_versiones\01_kiro\[Nombre exacto BI]\`;
-5. construir exclusivamente en Kiro;
-6. al aprobarse la entrega, guardar la versión base en `01_versiones\00_original\[Nombre exacto BI]\` y censarla (tipo `Inicial`; el censo actualiza el diccionario);
-7. actualizar documentación, decisiones, evidencias, versión y estado final.
+Una fase no se marca terminada con pendientes bloqueantes. El porcentaje nunca sube por estimación: solo al cerrar la fase.
 
-Para una creación nueva, el CENSO del BI que se crea se marca `No aplica`; la consulta del diccionario de datos (6.1), que consolida todos los censos, sí es obligatoria. Si se determina que el trabajo parte de un BI existente, reclasificarlo antes de continuar.
+## 12. Entregables mínimos
 
-## 11. Pruebas y criterios de aceptación
-
-Antes de declarar la entrega:
-- conciliar KPIs y totales con fuente de verdad o evidencia aprobada;
-- probar filtros, periodos, relaciones, medidas, navegación e interacciones;
-- revisar visuales ocultos, marcadores, botones y estados alternativos cuando apliquen;
-- comprobar actualización y RLS cuando sean requisitos;
-- evaluar rendimiento según volumen y disponibilidad de medición;
-- registrar diferencias, limitaciones y pendientes;
-- comprobar la versión entregada y su reversibilidad.
-
-Marcar controles no aplicables con justificación. No declarar `Listo para entrega` con bloqueantes abiertos.
-
-## 12. Propuestas y decisiones
-
-La IA puede analizar y proponer KPIs, visuales, modelo, DAX, consultas y optimizaciones. Cada propuesta que cambie la lógica de negocio, el alcance, la seguridad o los resultados requiere decisión explícita del analista. Registrar `Aprobado`, `Rechazado` o `Pendiente`, con motivo cuando corresponda. Ejecutar solo lo aprobado.
-
-## 13. Entregables mínimos
-
-- BI en la copia de trabajo Kiro;
-- versión/referencia entregada;
-- README histórico y registro central actualizados;
-- levantamiento de requerimientos y decisiones;
-- documentación funcional/técnica pertinente;
-- evidencia de pruebas y validación;
-- alertas, riesgos y pendientes;
-- versión base protegida según el mecanismo de liberación autorizado.
+- PBIP aprobado en `01_versiones\00_original\[Nombre exacto BI]\` y su censo `Inicial` registrado;
+- README histórico (con avance 100 %) y registro central actualizados;
+- levantamiento con preguntas, KPIs, gráficos, filtros, fuentes y decisiones (`02_censo\[BI]\[BI] - levantamiento.md`);
+- evidencia de pruebas, alertas, riesgos y pendientes;
+- notas para la publicación que hará el analista.

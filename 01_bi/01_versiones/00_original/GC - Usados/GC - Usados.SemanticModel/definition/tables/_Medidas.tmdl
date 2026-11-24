@@ -1,0 +1,775 @@
+table _Medidas
+	lineageTag: 11ce05f8-f5a0-4ce7-8f26-7c5083e6e64e
+
+	measure #_Entregas =
+			SUM(entregas_totales[Cantidad])
+			
+			/*
+			DISTINCTCOUNTNOBLANK(FacturadosNoEntregadosVN_VO[vin Consignación])
+			+SUM(entregas_totales[Cantidad])
+			+SUM(FacturadosNoEntregadosVN_VO[Cantidad])*/
+		formatString: #,0
+		lineageTag: 9e1657e3-467e-43c3-94f2-f2caa75fd9f2
+
+	measure #_Precio = SUM(entregas_totales[valor]) ---- + SUM(Inventario_VO[valorCompra]) + SUM(Inventarios_VN[valorcompra])
+		lineageTag: b258de1a-13c5-422e-9a22-e3c55d6f8537
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure #_Traspasos =
+			COUNTROWS(VO)
+			
+			
+			/*
+			CALCULATE(
+			    SUM('VO'),
+			    USERELATIONSHIP(
+			        'LinkTable'[Llave VO],
+			        'VO - Excluyente'[Llave VO]
+			    )
+			)
+			CALCULATE( DISTINCTCOUNT('Trámites'[id]), FILTER('Trámites',[estado_actual]="Finalizado"||[estado_actual]="Aprobado Runt"))*/
+		formatString: #,0
+		lineageTag: 0b499170-2a8c-4c7a-8f39-94fcbc1cc8e9
+
+	measure '%_ Mercado Nacional' = DIVIDE([#_Entregas],[#_Traspasos]+[#_Matrículas])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: ceca235b-2cf0-4e49-806a-2c04224e4629
+
+	measure #_FacturadosNoEntregados =
+			DISTINCTCOUNTNOBLANK(FacturadosNoEntregadosVN_VO[vin Consignación])
+			+SUM(FacturadosNoEntregadosVN_VO[Cantidad])
+		formatString: #,0
+		lineageTag: beb20ded-a7e0-43cc-bb9d-b1dba97cbd1d
+
+	measure #_Matrículas =
+			SUM('runt_final'[Cantidad])
+			/*
+			CALCULATE(
+			    SUM('runt_final'[Cantidad]),
+			    USERELATIONSHIP(
+			        'LinkTable'[Llave Runt],
+			        'runt_final'[Llave Runt]
+			    )
+			)*/
+		formatString: #,0
+		lineageTag: a2c47fa4-3eba-463b-be85-8bb22e2e5b9d
+
+	measure '#_Entregas + #_FacturadosNoEntregados' = [#_Entregas]+[#_FacturadosNoEntregados]
+		formatString: #,0
+		lineageTag: 26775b8c-dad8-4cd3-bb3e-bef1877d7e6c
+
+	measure #_InventarioDisponible =
+			
+			/*
+			CALCULATE(DISTINCTCOUNT(Inventarios_VN[vin]),Inventarios_VN[DescripcionCompraEstados]="Disponible", Inventarios_VN[UsoDestino]<>"En Consignacion", Inventarios_VN[UsoDestino]<>"En Consignación Concesionarios",Inventarios_VN[UsoDestino]<>"Custodia",Inventarios_VN[pacto]=BLANK())
+			+*/
+			
+			CALCULATE(DISTINCTCOUNT('Inventario VO'[vin]),'Inventario VO'[DescripcionCompraEstados]="Disponible",'Inventario VO'[UsoDestino]<>"Fuera de Standar",'Inventario VO'[pacto]=BLANK())
+			
+			/*CALCULATE(DISTINCTCOUNT(Inventario_VO[vin]),Inventario_VO[DescripcionCompraEstados]="Disponible",Inventario_VO[UsoDestino]<>"Fuera de Standar",Inventario_VO[pacto]=BLANK())
+		formatString: #,0
+		lineageTag: 1d167925-f931-45a5-a47e-af5835147b3c
+
+	measure #_InventarioReserva =
+			
+			CALCULATE(DISTINCTCOUNT(Inventarios_VN[vin]),Inventarios_VN[DescripcionCompraEstados]="Reservado",Inventarios_VN[pacto]=BLANK() )
+			+CALCULATE(DISTINCTCOUNT('Inventario VO'[vin]),'Inventario VO'[DescripcionCompraEstados]="Reservado",'Inventario VO'[pacto]=BLANK())
+			+CALCULATE(DISTINCTCOUNT(CustodioCompras[VIN]),CustodioCompras[DescripcionEstadoCompra]="Reservado")
+		formatString: #,0
+		lineageTag: dbc77dbe-8c6f-404c-9585-8051632fcb77
+
+	measure #_InventarioCustodioCompras = ```
+			CALCULATE(count(CustodioCompras[VIN]),CustodioCompras[DescripcionEstadoCompra]<>"Reservado")+ CALCULATE(COUNT(spiga_Compras_SEL_StockVO[vin]),spiga_Compras_SEL_StockVO[DescripcionEstadoCompra]<>"Reservado") 
+			```
+		formatString: #,0
+		lineageTag: 35e0d29a-fcd4-4f56-8faa-3287e31434fe
+
+	measure #_InventarioPacto = if(SUM(Inventarios_VN[pacto])+SUM('Inventario VO'[pacto])=0,BLANK(),SUM(Inventarios_VN[pacto])+SUM('Inventario VO'[pacto]))
+		formatString: #,0
+		lineageTag: a2cd8d21-0632-41bf-9eef-2be76879fab6
+
+	measure #_InventarioTotal = [#_InventarioDisponible]+[#_InventarioReserva]+[#_InventarioCustodioCompras]+[#_InventarioPacto]
+		formatString: #,0
+		lineageTag: 2f4f2409-2d10-493e-a32f-8fe1122299b7
+
+	measure #_InventarioMes = DIVIDE([#_InventarioTotal],[#_Entregas + #_FacturadosNoEntregados])
+		formatString: #,0.00
+		lineageTag: e8ccacf1-28cd-4a24-85b7-233d9cdcbc37
+
+	measure #_SugeridoVentas =
+			var _1 = [#_Entregas]+[#_FacturadosNoEntregados]*1
+			                      var _2 = [#_InventarioTotal]
+			                      var _3= _1-_2
+			                      return IF(_3<0,0,_3)
+		formatString: #,0
+		lineageTag: 579bce32-360f-4739-a9be-878773b9befb
+
+	measure '#_InventarioMes Color' = ```
+			var _1 = IF([#_InventarioMes]=BLANK(),"#B8D4F8",
+			                       IF([#_InventarioMes]>1.5 ,"#F5C9CD",
+			                       IF([#_InventarioMes]>=1 && [#_InventarioMes]<=1.5 ,"#E1FFE1",
+			                       IF([#_InventarioMes]<1 ,"#FFFFC5"))))
+			RETURN _1
+			
+			```
+		lineageTag: 5007c37f-f64f-4b96-b797-4bc74e9628d1
+
+	measure '#_SugeridoVentas Medida' =
+			var _1 = [#_Entregas]+[#_FacturadosNoEntregados]*1
+			                      var _2 = [#_InventarioTotal]
+			                      return _1-_2
+		formatString: 0
+		lineageTag: 2d347c7d-7950-49d8-9f3a-468717b37da4
+
+	measure '#_SugeridoVentas Medida Color' = IF([#_SugeridoVentas Medida]<0,"#F5C9CD","#76ABF1")
+		lineageTag: 127370d0-d0c7-4d82-a24f-9916f79d6515
+
+	measure #_InventarioDías = AVERAGE('Inventario VO'[Dias2])+AVERAGE(Inventarios_VN[Dias2])
+		formatString: #,0
+		lineageTag: 3e50917d-180e-4c75-9f7b-e9379ab42ee8
+
+	measure #_EntregasUsados = CALCULATE([#_Entregas],FILTER(LinkTable,[Tipo]="Usados"))
+		formatString: 0
+		lineageTag: 297a07e5-be7c-4951-9347-2f1095f5ad34
+
+	measure '#_EntregasUsados + #_FacturadosNoEntregadosUsados' = CALCULATE([#_Entregas + #_FacturadosNoEntregados],FILTER(LinkTable,[Tipo]="Usados"))
+		formatString: #,0
+		lineageTag: 67ee374f-bf8e-4f73-80c4-9b438d2ecaf8
+
+	measure #_Clientes =
+			DISTINCTCOUNTNOBLANK(entregas_totales[Llave Tercero])
+			----+ DISTINCTCOUNTNOBLANK(FacturadosNoEntregadosVN_VO[Llave Tercero])
+		formatString: #,0
+		lineageTag: 860c28de-3c2f-4e86-9095-6d0a6403683c
+
+	measure 'Fecha Max Actual' = CALCULATE(MAX('Calendario'[Fecha]))
+		formatString: Short Date
+		lineageTag: 93754c3e-2c34-4ff4-8e95-da6270c8f09c
+
+	measure 'Fecha Max Actual 1' = DATE(YEAR([Fecha Max Actual]),MONTH([Fecha Max Actual]),1)
+		formatString: Short Date
+		lineageTag: 62eab76b-d2c6-4548-aa12-fdcab04c9627
+
+	measure 'Fecha Max Anterior' =
+			
+			VAR FechaActual = [Fecha Max Actual 1]
+			RETURN
+			    CALCULATE(
+			        MAX('Calendario'[Fecha]),
+			        FILTER(
+			            ALL('Calendario'),
+			            'Calendario'[Fecha] < FechaActual
+			        )
+			    )
+		formatString: Short Date
+		lineageTag: aafa531b-d3a9-4176-b8b0-64fc5e73bca3
+
+	measure #_TraspasosMesActual = ```
+			
+			VAR FechaF = FORMAT([Fecha Max Actual], "DD/MM/YYYY")
+			VAR R =
+			    CALCULATE(
+			        [#_Traspasos],
+			    REMOVEFILTERS(
+			        'LinkTable'[Fecha]
+			    ),  YEAR('LinkTable'[Fecha])=YEAR(FechaF)&&
+			            MONTH('LinkTable'[Fecha]) = MONTH(FechaF) -- Compara con el primer día del mes anterior
+			        )
+			    
+			RETURN R
+			```
+		formatString: #,0
+		lineageTag: 1379e140-09a1-4ef6-bab9-1b780454be76
+
+	measure #_TraspasosMesAnterior =
+			
+			VAR FechaF = [Fecha Max Anterior]
+			VAR AnoF = YEAR(FechaF)
+			VAR MesF = MONTH(FechaF)
+			RETURN
+			    CALCULATE(
+			        [#_Traspasos],
+			        REMOVEFILTERS('Calendario'),
+			        REMOVEFILTERS('LinkTable'[Fecha]),
+			        YEAR('LinkTable'[Fecha]) = AnoF,
+			        MONTH('LinkTable'[Fecha]) = MesF
+			    )
+		formatString: #,0
+		lineageTag: ee594c4a-22bb-44fe-961a-b61e89ffba72
+
+	measure #_TraspasosPeriodoActVSPeriodoAnt = DIVIDE([#_TraspasosMesActual]-[#_TraspasosMesAnterior],[#_TraspasosMesAnterior])
+		formatString: 0%;-0%;0%
+		lineageTag: bc752e13-1606-4c90-9042-b4f11516c1ee
+
+	measure #_TopDepartamento = ```
+			
+			VAR TablaDepartamentos =
+			    FILTER(
+			        ADDCOLUMNS(
+			            ALLSELECTED('LinkTable'[Departamento Final]),
+			            "@Traspasos", CALCULATE([#_Traspasos])
+			        ),
+			        'LinkTable'[Departamento Final] <> "N/A"
+			            && NOT ISBLANK('LinkTable'[Departamento Final])
+			    )
+			VAR TopDepartamento =
+			    TOPN(
+			        1,
+			        TablaDepartamentos,
+			        [@Traspasos], DESC,
+			        'LinkTable'[Departamento Final], ASC
+			    )
+			RETURN
+			    CONCATENATEX(
+			        TopDepartamento,
+			        'LinkTable'[Departamento Final],
+			        ", "
+			    )
+			
+			
+			```
+		lineageTag: 0d24569e-0bcd-401c-85db-8ddf3e639985
+
+	measure #_TopDepartamentoParticipación =
+			
+			VAR DepartamentoTop = [#_TopDepartamento]
+			VAR Traspasos = CALCULATE(
+			        [#_Traspasos],
+			        FILTER(
+			            ALL('LinkTable'[Departamento Final]),
+			            'LinkTable'[Departamento Final] = DepartamentoTop
+			        )
+			    )
+			RETURN DIVIDE(traspasos,[#_Traspasos])
+		formatString: #,0%;-#,0%;#,0%
+		lineageTag: f2f0f620-67ab-4a08-b077-5dd472f8706a
+
+	measure #_TopMarca = ```
+			
+			VAR TablaMarcas =
+			    FILTER(
+			        ADDCOLUMNS(
+			            ALLSELECTED('LinkTable'[Marca Final]),
+			            "@Traspasos", CALCULATE([#_Traspasos])
+			        ),
+			        'LinkTable'[Marca Final] <> "N/A"
+			            && NOT ISBLANK('LinkTable'[Marca Final])
+			    )
+			VAR TopMarca =
+			    TOPN(
+			        1,
+			        TablaMarcas,
+			        [@Traspasos], DESC,
+			        'LinkTable'[Marca Final], ASC
+			    )
+			RETURN
+			    CONCATENATEX(
+			        TopMarca,
+			        'LinkTable'[Marca Final],
+			        ", "
+			    )
+			
+			```
+		lineageTag: fb6c8bcd-d537-4409-9c08-505c921b85a4
+
+	measure #_TopMarcaParticipación =
+			
+			VAR DepartamentoTop = [#_TopMarca]
+			VAR Traspasos = CALCULATE(
+			        [#_Traspasos],
+			        FILTER(
+			            ALL('LinkTable'[Marca Final]),
+			            'LinkTable'[Marca Final] = DepartamentoTop
+			        )
+			    )
+			RETURN DIVIDE(traspasos,[#_Traspasos])
+		formatString: #,0%;-#,0%;#,0%
+		lineageTag: 45ea3238-ff62-471f-b2e6-75c8931a7c93
+
+	measure #_TopSegmento =
+			
+			VAR TablaMarcas =
+			    FILTER(
+			        ADDCOLUMNS(
+			            ALLSELECTED('LinkTable'[Segmento]),
+			            "@Traspasos", CALCULATE([#_Traspasos])
+			        ),
+			        'LinkTable'[Segmento] <> "N/A"
+			            && NOT ISBLANK('LinkTable'[Segmento])
+			    )
+			VAR TopMarca =
+			    TOPN(
+			        1,
+			        TablaMarcas,
+			        [@Traspasos], DESC,
+			        'LinkTable'[Segmento], ASC
+			    )
+			RETURN
+			    CONCATENATEX(
+			        TopMarca,
+			        'LinkTable'[Segmento],
+			        ", "
+			    )
+		lineageTag: 0b92041a-ddc0-4713-af47-9d0d6af4f538
+
+	measure #_TopSegmentoParticipación =
+			
+			VAR DepartamentoTop = [#_TopSegmento]
+			VAR Traspasos = CALCULATE(
+			        [#_Traspasos],
+			        FILTER(
+			            ALL('LinkTable'[Segmento]),
+			            'LinkTable'[Segmento] = DepartamentoTop
+			        )
+			    )
+			RETURN DIVIDE(traspasos,[#_Traspasos])
+		formatString: 0%;-0%;0%
+		lineageTag: 6b2fc40c-63c8-49c9-901a-7053ebff151d
+
+	measure #_TopCombustible =
+			
+			VAR TablaMarcas =
+			    FILTER(
+			        ADDCOLUMNS(
+			            ALLSELECTED('LinkTable'[Combustible Final]),
+			            "@Traspasos", CALCULATE([#_Traspasos])
+			        ),
+			        'LinkTable'[Combustible Final] <> "N/A"
+			            && NOT ISBLANK('LinkTable'[Combustible Final])
+			    )
+			VAR TopMarca =
+			    TOPN(
+			        1,
+			        TablaMarcas,
+			        [@Traspasos], DESC,
+			        'LinkTable'[Combustible Final], ASC
+			    )
+			RETURN
+			    CONCATENATEX(
+			        TopMarca,
+			        'LinkTable'[Combustible Final],
+			        ", "
+			    )
+		lineageTag: 4531b166-3e72-4426-8ec1-b879269fec24
+
+	measure #_TopCombustibleParticipación =
+			
+			VAR DepartamentoTop = [#_TopCombustible]
+			VAR Traspasos = CALCULATE(
+			        [#_Traspasos],
+			        FILTER(
+			            ALL('LinkTable'[Combustible Final]),
+			            'LinkTable'[Combustible Final] = DepartamentoTop
+			        )
+			    )
+			RETURN DIVIDE(traspasos,[#_Traspasos])
+		formatString: 0%;-0%;0%
+		lineageTag: c9f4c39b-f413-4680-a318-8a7202d5fafd
+
+	measure #_TraspasosAñoActual = ```
+			
+			VAR FechaF = FORMAT([Fecha Max Actual], "DD/MM/YYYY")
+			VAR R =
+			    CALCULATE(
+			        [#_Traspasos],
+			    REMOVEFILTERS(
+			        'LinkTable'[Fecha]
+			    ),  YEAR('LinkTable'[Fecha])<=YEAR(FechaF)
+			        )
+			    
+			RETURN R
+			```
+		formatString: 0
+		lineageTag: 65212496-f57b-471b-aca6-7e5a4c6b4868
+
+	measure #_TraspasosAñoAnterior = ```
+			
+			VAR FechaF = [Fecha Max Actual]
+			VAR AnoF = YEAR(FechaF)-1
+			VAR R =
+			    CALCULATE(
+			        [#_Traspasos],
+			        REMOVEFILTERS('LinkTable'[Fecha]),
+			        REMOVEFILTERS('Calendario'),
+			        YEAR('LinkTable'[Fecha]) = AnoF
+			        )
+			    
+			RETURN
+			    R
+			```
+		formatString: 0
+		lineageTag: 55d50c30-66a7-42f3-af70-ed42215de781
+
+	measure #_TraspasosTituloAñoAnteriorVSAñoActual = YEAR([Fecha Max Actual]) &" vs " & YEAR([Fecha Max Actual])-1
+		lineageTag: 5e8bb650-9d94-4a77-8a98-89a4755ddb4d
+
+	measure #_TraspasosAñoVS = DIVIDE([#_TraspasosAñoActual]-[#_TraspasosAñoAnterior],[#_TraspasosAñoAnterior])
+		lineageTag: d2f92b03-d8c7-46f5-90a6-fc667f800482
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure #_TraspasosTituloMesAnteriorVSMesActual =
+			
+			UPPER(LEFT(FORMAT([Fecha Max Actual], "mmmm"), 1)) &
+			LOWER(MID(FORMAT([Fecha Max Actual], "mmmm"), 2, LEN(FORMAT([Fecha Max Actual], "mmmm")))) &
+			" " & YEAR([Fecha Max Actual]) &
+			" vs " &
+			UPPER(LEFT(FORMAT([Fecha Max Anterior], "mmmm"), 1)) &
+			LOWER(MID(FORMAT([Fecha Max Anterior], "mmmm"), 2, LEN(FORMAT([Fecha Max Anterior], "mmmm")))) &
+			" " & YEAR([Fecha Max Anterior])
+		lineageTag: e389e133-ef9d-485a-843a-49925e37faed
+
+	measure #_TopMarcaGamaEntregas1 =
+			
+			VAR TablaMarcaGama =
+			    FILTER(
+			        ADDCOLUMNS(
+			            SUMMARIZE(
+			                ALLSELECTED('LinkTable'),
+			                'LinkTable'[Marca Final],
+			                'LinkTable'[Gama Final]
+			            ),
+			            "@Entregas", CALCULATE([#_Entregas])
+			        ),
+			        'LinkTable'[Marca Final] <> "N/A"
+			            && NOT ISBLANK('LinkTable'[Marca Final])
+			            && 'LinkTable'[Gama Final] <> "N/A"
+			            && NOT ISBLANK('LinkTable'[Gama Final])
+			    )
+			VAR TopMarcaGama =
+			    TOPN(
+			        1,
+			        TablaMarcaGama,
+			        [@Entregas], DESC,
+			        'LinkTable'[Marca Final], ASC,
+			        'LinkTable'[Gama Final], ASC
+			    )
+			RETURN
+			    CONCATENATEX(
+			        TopMarcaGama,
+			        'LinkTable'[Marca Final] & " " & 'LinkTable'[Gama Final],
+			        ", "
+			    )
+		lineageTag: edf2f946-8a81-4e7b-a5af-10f4c133d7c4
+
+	measure #_TopMarcaGamaEntregas2 =
+			
+			VAR TablaMarcaGama =
+			    FILTER(
+			        ADDCOLUMNS(
+			            SUMMARIZE(
+			                ALLSELECTED('LinkTable'),
+			                'LinkTable'[Marca Final],
+			                'LinkTable'[Gama Final]
+			            ),
+			            "@Entregas", CALCULATE([#_Entregas])
+			        ),
+			        'LinkTable'[Marca Final] <> "N/A"
+			            && NOT ISBLANK('LinkTable'[Marca Final])
+			            && 'LinkTable'[Gama Final] <> "N/A"
+			            && NOT ISBLANK('LinkTable'[Gama Final])
+			    )
+			VAR TopMarcaGama =
+			    TOPN(
+			        2,
+			        TablaMarcaGama,
+			        [@Entregas], DESC,
+			        'LinkTable'[Marca Final], ASC,
+			        'LinkTable'[Gama Final], ASC
+			    )
+			VAR SegundaMarcaGama =
+			    TOPN(
+			        1,
+			        TopMarcaGama,
+			        [@Entregas], ASC,
+			        'LinkTable'[Marca Final], DESC,
+			        'LinkTable'[Gama Final], DESC
+			    )
+			RETURN
+			    CONCATENATEX(
+			        SegundaMarcaGama,
+			        'LinkTable'[Marca Final] & " " & 'LinkTable'[Gama Final],
+			        ", "
+			    )
+		lineageTag: 6bee9f2a-c369-4a48-a3c6-850ca42e9b20
+
+	measure #_TopMarcaGamaEntregas3 =
+			
+			VAR TablaMarcaGama =
+			    FILTER(
+			        ADDCOLUMNS(
+			            SUMMARIZE(
+			                ALLSELECTED('LinkTable'),
+			                'LinkTable'[Marca Final],
+			                'LinkTable'[Gama Final]
+			            ),
+			            "@Entregas", CALCULATE([#_Entregas])
+			        ),
+			        'LinkTable'[Marca Final] <> "N/A"
+			            && NOT ISBLANK('LinkTable'[Marca Final])
+			            && 'LinkTable'[Gama Final] <> "N/A"
+			            && NOT ISBLANK('LinkTable'[Gama Final])
+			    )
+			VAR TopMarcaGama =
+			    TOPN(
+			        3,
+			        TablaMarcaGama,
+			        [@Entregas], DESC,
+			        'LinkTable'[Marca Final], ASC,
+			        'LinkTable'[Gama Final], ASC
+			    )
+			VAR TerceraMarcaGama =
+			    TOPN(
+			        1,
+			        TopMarcaGama,
+			        [@Entregas], ASC,
+			        'LinkTable'[Marca Final], DESC,
+			        'LinkTable'[Gama Final], DESC
+			    )
+			RETURN
+			    CONCATENATEX(
+			        TerceraMarcaGama,
+			        'LinkTable'[Marca Final] & " " & 'LinkTable'[Gama Final],
+			        ", "
+			    )
+		lineageTag: 2bbd4bdb-3f08-43e8-8ae4-07eab6ef961d
+
+	measure #_TopMarcaGamaEntregas4 =
+			
+			VAR TablaMarcaGama =
+			    FILTER(
+			        ADDCOLUMNS(
+			            SUMMARIZE(
+			                ALLSELECTED('LinkTable'),
+			                'LinkTable'[Marca Final],
+			                'LinkTable'[Gama Final]
+			            ),
+			            "@Entregas", CALCULATE([#_Entregas])
+			        ),
+			        'LinkTable'[Marca Final] <> "N/A"
+			            && NOT ISBLANK('LinkTable'[Marca Final])
+			            && 'LinkTable'[Gama Final] <> "N/A"
+			            && NOT ISBLANK('LinkTable'[Gama Final])
+			    )
+			VAR TopMarcaGama =
+			    TOPN(
+			        4,
+			        TablaMarcaGama,
+			        [@Entregas], DESC,
+			        'LinkTable'[Marca Final], ASC,
+			        'LinkTable'[Gama Final], ASC
+			    )
+			VAR CuartaMarcaGama =
+			    TOPN(
+			        1,
+			        TopMarcaGama,
+			        [@Entregas], ASC,
+			        'LinkTable'[Marca Final], DESC,
+			        'LinkTable'[Gama Final], DESC
+			    )
+			RETURN
+			    CONCATENATEX(
+			        CuartaMarcaGama,
+			        'LinkTable'[Marca Final] & " " & 'LinkTable'[Gama Final],
+			        ", "
+			    )
+		lineageTag: 7babb538-d355-4773-95c3-dc55a33fe064
+
+	measure #_TopMarcaGamaEntregas5 =
+			
+			VAR TablaMarcaGama =
+			    FILTER(
+			        ADDCOLUMNS(
+			            SUMMARIZE(
+			                ALLSELECTED('LinkTable'),
+			                'LinkTable'[Marca Final],
+			                'LinkTable'[Gama Final]
+			            ),
+			            "@Entregas", CALCULATE([#_Entregas])
+			        ),
+			        'LinkTable'[Marca Final] <> "N/A"
+			            && NOT ISBLANK('LinkTable'[Marca Final])
+			            && 'LinkTable'[Gama Final] <> "N/A"
+			            && NOT ISBLANK('LinkTable'[Gama Final])
+			    )
+			VAR TopMarcaGama =
+			    TOPN(
+			        5,
+			        TablaMarcaGama,
+			        [@Entregas], DESC,
+			        'LinkTable'[Marca Final], ASC,
+			        'LinkTable'[Gama Final], ASC
+			    )
+			VAR QuintaMarcaGama =
+			    TOPN(
+			        1,
+			        TopMarcaGama,
+			        [@Entregas], ASC,
+			        'LinkTable'[Marca Final], DESC,
+			        'LinkTable'[Gama Final], DESC
+			    )
+			RETURN
+			    CONCATENATEX(
+			        QuintaMarcaGama,
+			        'LinkTable'[Marca Final] & " " & 'LinkTable'[Gama Final],
+			        ", "
+			    )
+		lineageTag: 5dc50ec6-ea42-46de-bdef-c01b84d5f748
+
+	measure #_TraspasosMesActualAñoAnterior = ```
+			
+			VAR FechaF = [Fecha Max Actual]
+			VAR AnoF = YEAR(FechaF)-1
+			VAR MesF = MONTH(FechaF)
+			VAR R =
+			    CALCULATE(
+			        [#_Traspasos],
+			        REMOVEFILTERS('LinkTable'[Fecha]),
+			        REMOVEFILTERS('Calendario'),
+			            YEAR('LinkTable'[Fecha]) = AnoF
+			               , MONTH('LinkTable'[Fecha]) = MesF
+			        )
+			    
+			RETURN
+			    R
+			```
+		formatString: 0
+		lineageTag: d3a24e4d-9357-4a2d-b1ad-077e326771a3
+
+	measure #_TraspasosTituloMesActVSAñoAnt =
+			
+			UPPER(LEFT(FORMAT([Fecha Max Actual], "mmmm"), 1)) &
+			LOWER(MID(FORMAT([Fecha Max Actual], "mmmm"), 2, LEN(FORMAT([Fecha Max Actual], "mmmm")))) &
+			" " & YEAR([Fecha Max Actual]) &
+			" vs " &
+			UPPER(LEFT(FORMAT([Fecha Max Actual], "mmmm"), 1)) &
+			LOWER(MID(FORMAT([Fecha Max Actual], "mmmm"), 2, LEN(FORMAT([Fecha Max Anterior], "mmmm")))) &
+			" " & YEAR([Fecha Max Actual])-1
+		lineageTag: 55e97095-1cb3-4a0f-86e4-42ee1b07190a
+
+	measure #_TraspasosMesActualVSMesAñoAnterior = DIVIDE([#_TraspasosMesActual]-[#_TraspasosMesActualAñoAnterior],[#_TraspasosMesActualAñoAnterior])
+		lineageTag: ef7ad325-c5bb-4a5a-829f-2ca82e1b1bbb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure #_TraspasosAñoAnteriorHastaFechaActual = ```
+			
+			VAR FechaF = [Fecha Max Actual]
+			VAR AnoF = YEAR(FechaF)-1
+			VAR FechaAnt = DATE(AnoF,MONTH([Fecha Max Actual]),DAY([Fecha Max Actual]))
+			VAR R =
+			    CALCULATE(
+			        [#_Traspasos],
+			        REMOVEFILTERS('LinkTable'[Fecha]),
+			        REMOVEFILTERS('Calendario'),
+			            YEAR('LinkTable'[Fecha]) = AnoF ,
+			            'LinkTable'[Fecha]<=FechaAnt
+			        )
+			    
+			RETURN
+			    R
+			```
+		formatString: 0
+		lineageTag: 8d9f193b-a6d0-4d06-83d3-ed75a7b63545
+
+	measure #_TraspasosAñoActualHastaFechaActual =
+			
+			VAR FechaF = [Fecha Max Actual]
+			VAR AnoF = YEAR(FechaF)
+			VAR FechaAnt = DATE(AnoF,MONTH([Fecha Max Actual]),DAY([Fecha Max Actual]))
+			VAR R =
+			    CALCULATE(
+			        [#_Traspasos],
+			        REMOVEFILTERS('LinkTable'[Fecha]),
+			        FILTER(
+			            ALL('LinkTable'),
+			            YEAR('LinkTable'[Fecha]) = AnoF &&
+			            'LinkTable'[Fecha]<=FechaAnt
+			        )
+			    )
+			RETURN
+			    R
+		formatString: 0
+		lineageTag: 4a3b6b11-5d7c-4595-9216-13df6fed2adb
+
+	measure #_Recurrencia = DIVIDE([#_Entregas],[#_Clientes])---AVERAGE(Tercero[Entregas])
+		formatString: 0.0
+		lineageTag: c906e80b-9b1a-4b9f-a114-b48a75666333
+
+		changedProperty = IsHidden
+
+	measure #_RecurrenciaDías = AVERAGE(Tercero[Promedio Días])
+		formatString: #,0
+		lineageTag: dd3ccf1c-c031-4306-b592-bfb2c093f8ff
+
+	measure #_MesVisitaHoy = AVERAGE(Tercero[Última Visita a Hoy])
+		formatString: #,0
+		lineageTag: f14d0cfe-57c8-4f88-a284-1e4f3eb88973
+
+	measure '#_ Mercado Nacional' = [#_Traspasos]+[#_Matrículas]
+		formatString: #,0
+		lineageTag: b0c9c268-d763-42ac-8369-2ceed8dffca8
+
+	measure #_EntregasMesAnterior = ```
+			
+			VAR FechaF = [Fecha Max Anterior]
+			VAR AnoF = YEAR(FechaF)
+			VAR MesF = MONTH(FechaF)
+			VAR R =
+			    CALCULATE(
+			        [#_Entregas],
+			        REMOVEFILTERS('LinkTable'[Fecha]),
+			        REMOVEFILTERS('Calendario'),
+			            YEAR('LinkTable'[Fecha]) = AnoF,
+			                MONTH('LinkTable'[Fecha]) = MesF
+			        )
+			    
+			RETURN
+			    R
+			```
+		formatString: #,0
+		lineageTag: 0677e385-7714-4ca5-b150-f9868712cf5e
+
+	measure #_EntregasMesActual = ```
+			
+			VAR FechaF = FORMAT([Fecha Max Actual], "DD/MM/YYYY")
+			VAR R =
+			    CALCULATE(
+			        [#_Entregas],
+			    REMOVEFILTERS(
+			        'LinkTable'[Fecha]
+			    ),  YEAR('LinkTable'[Fecha])=YEAR(FechaF)&&
+			            MONTH('LinkTable'[Fecha]) = MONTH(FechaF) -- Compara con el primer día del mes anterior
+			        )
+			    
+			RETURN R
+			```
+		formatString: #,0
+		lineageTag: 939bc9ba-bda8-41af-bbae-6f2cbd4f4ea0
+
+	measure #_EntregasMesActVSMesAnt = DIVIDE([#_EntregasMesActual]-[#_EntregasMesAnterior],[#_EntregasMesAnterior])
+		formatString: #,0%;-#,0%;#,0%
+		lineageTag: 4bff6926-7791-42cc-9305-3de18b06f558
+
+	column Columna1
+		dataType: string
+		lineageTag: 21dd5d4d-6183-4fd0-ac6b-d6922513216c
+		summarizeBy: none
+		sourceColumn: Columna1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,88 @@
+table Terceros
+	lineageTag: 3f171ca8-6c47-4245-9275-329bd2363fa1
+
+	column FkTerceroClases
+		dataType: string
+		lineageTag: 8e14ffab-676b-4474-9592-90b9e0eee4db
+		summarizeBy: none
+		sourceColumn: FkTerceroClases
+
+		annotation SummarizationSetBy = Automatic
+
+	column NifCif
+		dataType: string
+		lineageTag: 2a44ac2c-bc67-4cb9-8923-22808a619426
+		summarizeBy: none
+		sourceColumn: NifCif
+
+		annotation SummarizationSetBy = Automatic
+
+	column PkTerceros
+		dataType: string
+		lineageTag: d55d0c6b-3b76-4a57-b2e7-d70e6b5acf8a
+		summarizeBy: none
+		sourceColumn: PkTerceros
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nombres
+		dataType: string
+		lineageTag: f4fe5214-1733-4239-8d29-7bb182177714
+		summarizeBy: none
+		sourceColumn: Nombres
+
+		annotation SummarizationSetBy = Automatic
+
+	column Genero
+		dataType: string
+		lineageTag: 6559a9fb-fc2d-4b9d-8757-7af2cfd34376
+		summarizeBy: none
+		sourceColumn: Genero
+
+		annotation SummarizationSetBy = Automatic
+
+	column Email_Corporativo
+		dataType: string
+		lineageTag: 6d69c3a4-4202-4ff3-af42-cd88795ab83b
+		summarizeBy: none
+		sourceColumn: Email_Corporativo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Combinada
+		dataType: string
+		lineageTag: 3541ff3a-0417-4ad4-8a10-0f8eaa4cdcf8
+		summarizeBy: none
+		sourceColumn: Combinada
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sexo = IF([Genero]="H","Hombre",IF([Genero]="M","Mujer","N/A"))
+		lineageTag: 489cd34e-1f68-4660-bfb5-77925a5ff50e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Terceros = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("USCVMCPSCB-10\PSCNOMINABD3", "PSCService_DB", [Query="SELECT DISTINCT#(lf)    st.FkTerceroClases,#(lf)    st.Apellido1,  #(lf)    st.Apellido2, #(lf)    st.NifCif,#(lf)    st.PkTerceros,#(lf)    st.Nombre AS Nombres,#(lf)    st.Sexo AS Genero,#(lf)    stc.Email AS Email_Corporativo#(lf)FROM PSCService_DB.dbo.spiga_terceros st#(lf)LEFT JOIN PSCService_DB.dbo.spiga_tercerosCorreos stc#(lf)    ON st.PkTerceros = stc.PkFkTerceros;"]),
+				    #"Columna combinada insertada" = Table.AddColumn(Origen, "Combinada", each Text.Combine({[Nombres], " ", [Apellido1]," ", Text.Trim([Apellido2])}), type text),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Columna combinada insertada","  "," ",Replacer.ReplaceText,{"Combinada"}),
+				    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado","  "," ",Replacer.ReplaceText,{"Combinada"}),
+				    #"Texto recortado" = Table.TransformColumns(#"Valor reemplazado1",{{"Combinada", Text.Trim, type text}}),
+				    #"Filas filtradas" = Table.SelectRows(#"Texto recortado", each [NifCif] <> null and [NifCif] <> ""),
+				    #"Texto en mayúsculas" = Table.TransformColumns(#"Filas filtradas",{{"Combinada", Text.Upper, type text}}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Texto en mayúsculas",{{"FkTerceroClases", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Apellido1", "Apellido2"}),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Columnas quitadas",{{"PkTerceros", type text}}),
+				    #"Duplicados quitados" = Table.Distinct(#"Tipo cambiado1", {"NifCif"}),
+				    #"Filas filtradas2" = Table.SelectRows(#"Duplicados quitados", each ([NifCif] <> "00000000"))
+				in
+				    #"Filas filtradas2"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

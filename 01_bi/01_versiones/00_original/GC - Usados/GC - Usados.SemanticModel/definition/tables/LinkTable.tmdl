@@ -1,0 +1,447 @@
+table LinkTable
+	lineageTag: c29297bd-09ae-4fff-8d8b-ed27bdbaa0ac
+
+	column Llave
+		lineageTag: da60ffc4-d11c-44e4-9634-d9776d756c86
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Llave]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fecha = ```
+			MID([Llave],1,[P1]-1)
+			
+			```
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 514c86a8-0c41-4350-9ed0-f35699fcb1d5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column P1 = FIND("|",LinkTable[Llave])
+		formatString: 0
+		lineageTag: e84acfcb-7fd9-4991-b6fc-4ee25213d8cb
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column T = LEN(LinkTable[Llave])
+		formatString: 0
+		lineageTag: 70f2bded-3480-4ba0-b7a0-007203d45247
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column P2 = FIND("|",MID(LinkTable[Llave],[P1]+1,[T]-([P1]+1)))
+		formatString: 0
+		lineageTag: 4a945d37-ca94-4b7e-872d-df76c9e6c2f6
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo = MID([Llave],[P1]+1,[P2]-1)
+		lineageTag: 125ad1c4-2261-4188-a1fa-104c314f8c05
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Marca =
+			
+			VAR Marca = MID([Llave],[P1]+[P2]+1,[P3]-1)
+			RETURN IF(Marca="BYD Autos", "BYD",Marca)
+		lineageTag: 3654ef94-faa5-47b6-95b9-eef422614869
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Marca VO' =
+			COALESCE(
+			CALCULATE(MAX('VO'[MARCA]),FILTER('VO',CONTAINSSTRING(UPPER('VO'[MARCA]),UPPER('LinkTable'[Marca]))||CONTAINSSTRING(UPPER('LinkTable'[Marca]),UPPER('VO'[MARCA])))),
+			"OTRAS")
+		lineageTag: 10688c08-c315-4428-ade2-d0ff92162a08
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P3 = FIND("|",MID(LinkTable[Llave],[P1]+[P2]+1,[T]-([P1]+[P2]+1)))
+		formatString: 0
+		lineageTag: c94f5725-2421-4cde-bbf3-334db7effe42
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gama = MID([Llave],[P1]+[P2]+[P3]+1,[P4]-1)
+		lineageTag: c8b2c53d-4234-4a22-86e3-8d986692f1bb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P4 = FIND("|",MID(LinkTable[Llave],[P1]+[P2]+[P3]+1,[T]-([P1]+[P2]+[P3]+1)))
+		formatString: 0
+		lineageTag: f95a968c-fdbc-4a45-bdc8-7f3fbbbfeda5
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Centro = MID([Llave],[P1]+[P2]+[P3]+[P4]+1,[P5]-1)
+		lineageTag: b7083549-1cd4-4c0b-b7a7-b76bbb14c530
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Departamentos = ```
+			
+			VAR CentroTexto = UPPER([Centro])
+			RETURN
+			SWITCH(
+			    TRUE(),
+			
+			    CONTAINSSTRING(CentroTexto, "ARMENIA"), "Quindío",
+			
+			    CONTAINSSTRING(CentroTexto, "B/QUILLA")
+			        || CONTAINSSTRING(CentroTexto, "BARRANQUILLA"), "Atlántico",
+			
+			    CONTAINSSTRING(CentroTexto, "BOGOT")
+			        || CONTAINSSTRING(CentroTexto, "BTA")
+			        || CONTAINSSTRING(CentroTexto, "BTÁ")
+			        || CONTAINSSTRING(CentroTexto, "BÁ")
+			        || CONTAINSSTRING(CentroTexto, "GRUPO ORTIZ")
+			        || CONTAINSSTRING(CentroTexto, "CALLE 123"), "Bogotá D.C.",
+			
+			    CONTAINSSTRING(CentroTexto, "B/MANGA")
+			        || CONTAINSSTRING(CentroTexto, "BUCARAMANGA"), "Santander",
+			
+			    CONTAINSSTRING(CentroTexto, "CALI"), "Valle del Cauca",
+			
+			    CONTAINSSTRING(CentroTexto, "CHÍA")
+			        || CONTAINSSTRING(CentroTexto, "CHIA")
+			        || CONTAINSSTRING(CentroTexto, "RUTA 40")
+			        || CONTAINSSTRING(CentroTexto, "COTA")
+			        || CONTAINSSTRING(CentroTexto, "FUNZA"), "Cundinamarca",
+			
+			    CONTAINSSTRING(CentroTexto, "CUCUTA")
+			        || CONTAINSSTRING(CentroTexto, "CÚCUTA"), "Norte de Santander",
+			
+			    CONTAINSSTRING(CentroTexto, "DUITAMA")
+			        || CONTAINSSTRING(CentroTexto, "SOGAMOSO"), "Boyacá",
+			
+			    CONTAINSSTRING(CentroTexto, "ENVIGADO")
+			        || CONTAINSSTRING(CentroTexto, "ITAG")
+			        || CONTAINSSTRING(CentroTexto, "SABANETA")
+			        || CONTAINSSTRING(CentroTexto, "MEDELLIN")
+			        || CONTAINSSTRING(CentroTexto, "MEDELLÍN"), "Antioquia",
+			
+			    CONTAINSSTRING(CentroTexto, "IBAGU"), "Tolima",
+			
+			    CONTAINSSTRING(CentroTexto, "MANIZALES"), "Caldas",
+			
+			    CONTAINSSTRING(CentroTexto, "MONTERIA")
+			        || CONTAINSSTRING(CentroTexto, "MONTERÍA"), "Córdoba",
+			
+			    CONTAINSSTRING(CentroTexto, "NEIVA"), "Huila",
+			
+			    CONTAINSSTRING(CentroTexto, "-PER-")
+			        || CONTAINSSTRING(CentroTexto, "PEREIRA"), "Risaralda",
+			
+			    CONTAINSSTRING(CentroTexto, "P.GAITAN")
+			        || CONTAINSSTRING(CentroTexto, "PUERTO GAITAN"), "Meta",
+			
+			    CONTAINSSTRING(CentroTexto, "VALLEDUPAR"), "Cesar",
+			
+			    CONTAINSSTRING(CentroTexto, "VILLAVO")
+			        || CONTAINSSTRING(CentroTexto, "VILLAVICENCIO"), "Meta",
+			
+			    CONTAINSSTRING(CentroTexto, "YOPAL"), "Casanare",
+			
+			    CONTAINSSTRING(CentroTexto, "LIMA")
+			        || CONTAINSSTRING(CentroTexto, "PERU")
+			        || CONTAINSSTRING(CentroTexto, "PERÚ"), "Perú",
+			
+			    "N/A"
+			)
+			
+			```
+		lineageTag: d528dd24-1d2a-4698-9eb3-4195a714a78f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Región = ```
+			
+			SWITCH(
+			    TRUE(),
+			
+			    'LinkTable'[Departamento Final] IN {
+			        "Amazonas",
+			        "Caquetá",
+			        "Guainía",
+			        "Guaviare",
+			        "Putumayo",
+			        "Vaupés"
+			    }, "Amazonía",
+			
+			    'LinkTable'[Departamento Final] IN {
+			        "Antioquia",
+			        "Bogotá D.C.",
+			        "Boyacá",
+			        "Caldas",
+			        "Cundinamarca",
+			        "Huila",
+			        "Norte de Santander",
+			        "Quindío",
+			        "Risaralda",
+			        "Santander",
+			        "Tolima"
+			    }, "Andina",
+			
+			    'LinkTable'[Departamento Final] IN {
+			        "Atlántico",
+			        "Bolivar",
+			        "Cesar",
+			        "Córdoba",
+			        "La Guajira",
+			        "Magdalena",
+			        "Sucre",
+			        "Archipielago de San Andres, Providencia"
+			    }, "Caribe",
+			
+			    'LinkTable'[Departamento Final] IN {
+			        "Arauca",
+			        "Casanare",
+			        "Meta",
+			        "Vichada"
+			    }, "Orinoquía",
+			
+			    'LinkTable'[Departamento Final] IN {
+			        "Cauca",
+			        "Choco",
+			        "Narino",
+			        "Valle del Cauca"
+			    }, "Pacífica",
+			
+			    'LinkTable'[Departamento Final] = "Perú", "Perú",
+			
+			    "N/A"
+			)
+			
+			```
+		lineageTag: 654e2c26-8166-491e-a26a-222ddab9189e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P5 = FIND("|",MID(LinkTable[Llave],[P1]+[P2]+[P3]+[P4]+1,[T]-([P1]+[P2]+[P3]+[P4]+1)))
+		formatString: 0
+		lineageTag: a0ff7253-da23-45c5-a30b-a3cb44216993
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Combustible = MID([Llave],[P1]+[P2]+[P3]+[P4]+[P5]+1,[P6]-1)
+		lineageTag: 6aa45ee8-c577-4ee3-a8ee-55b543989661
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P6 = FIND("|",MID(LinkTable[Llave],[P1]+[P2]+[P3]+[P4]+[P5]+1,[T]-([P1]+[P2]+[P3]+[P4]+[P5]+1)))
+		formatString: 0
+		lineageTag: 1802e3e1-a7fe-461c-9315-3865724065eb
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column P7 = FIND("|",MID(LinkTable[Llave],[P1]+[P2]+[P3]+[P4]+[P5]+[P6]+1,[T]-([P1]+[P2]+[P3]+[P4]+[P5]+[P6]+1)))
+		formatString: 0
+		lineageTag: a072ec43-8314-485a-9646-27c9b835988c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento = MID([Llave],[P1]+[P2]+[P3]+[P4]+[P5]+[P6]+1,[P7]-1)
+		lineageTag: 38f14c8a-7db5-4785-a6be-10e6a018e81b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Departamento = MID([Llave],[P1]+[P2]+[P3]+[P4]+[P5]+[P6]+[P7]+1,[T]-1)
+		lineageTag: 492686d2-09ee-4154-aaf8-e8e887800ad7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Marca Final' =
+			
+			IF([Marca]="Citroën","Citroen",
+			IF([Marca]="Dongfeng","Dong Feng",
+			IF([Marca]="Dfac-Dong Feng","Dong Feng",
+			IF([Marca]="Great Wall Motors","Great Wall",
+			IF([Marca]="Mercedes-Benz","Mercedes Benz",
+			[Marca])))))
+		lineageTag: 9432797b-39ab-4717-9d07-cfc65e0bf1be
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Departamento Final' =
+			
+			IF([Departamento]="Bogota D.C.","Bogotá D.C.",
+			IF([Departamento]="Atlantico","Atlántico",
+			IF([Departamento]="Caqueta","Caquetá",
+			IF([Departamento]="Boyaca","Boyacá",
+			IF([Departamento]="Quindio","Quindío",
+			IF([Departamento]="Cordoba","Córdoba",
+			IF([Departamento]="Guainia","Guainía",
+			IF([Departamento]<>"N/A",[Departamento],[Departamentos]))))))))
+		lineageTag: f910d54d-b763-428d-9b2e-7fb83b58016e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Combustible Final' = ```
+			
+			VAR TipoCombustible =
+			    UPPER(TRIM([Combustible]))
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			
+			        TipoCombustible = "BIODIESEL",
+			            "Biodiésel",
+			
+			        TipoCombustible IN {
+			            "DIES ELEC",
+			            "DIESEL ELEC."
+			        },
+			            "Diésel híbrido/eléctrico",
+			
+			        TipoCombustible = "DIESEL",
+			            "Diésel",
+			
+			        TipoCombustible IN {
+			            "ELECTRICO",
+			            "ELÉCTRICO"
+			        },
+			            "Eléctrico",
+			
+			        TipoCombustible = "GAS GASOL",
+			            "Gasolina/Gas",
+			
+			        TipoCombustible IN {
+			            "GAS. ELEC.",
+			            "GASO ELEC"
+			        },
+			            "Gasolina/Gas híbrido-eléctrico",
+			
+			        TipoCombustible IN {
+			            "GASOLINA ELECTRICO",
+			            "GASOLINA/HIBRIDO"
+			        },
+			            "Híbrido gasolina",
+			
+			        TipoCombustible = "GASOLINA",
+			            "Gasolina",
+			
+			        TipoCombustible = "GNV",
+			            "Gas natural vehicular (GNV)",
+			
+			        TipoCombustible = "HÍBRIDOS PLUG IN"
+			            || TipoCombustible = "HIBRIDOS PLUG IN",
+			            "Híbrido enchufable (PHEV)",
+			
+			        TipoCombustible = "N/A"
+			            || ISBLANK([Combustible]),
+			            "Sin información",
+			
+			        "Sin información"
+			    )
+			
+			```
+		lineageTag: 797a900b-7929-4e6a-aa8e-c88b2b55c7ff
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tecnología = ```
+			
+			VAR CombustibleTexto =
+			    UPPER(TRIM([Combustible]))
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			
+			        ISBLANK([Combustible])
+			            || CombustibleTexto = "N/A",
+			            "Sin información",
+			
+			        CombustibleTexto IN {
+			            "ELECTRICO",
+			            "ELÉCTRICO"
+			        },
+			            "Eléctrico",
+			
+			        CombustibleTexto IN {
+			            "DIES ELEC",
+			            "DIESEL ELEC.",
+			            "GAS. ELEC.",
+			            "GASO ELEC",
+			            "GASOLINA ELECTRICO",
+			            "GASOLINA/HIBRIDO",
+			            "HÍBRIDOS PLUG IN",
+			            "HIBRIDOS PLUG IN"
+			        },
+			            "Híbrido",
+			
+			        CombustibleTexto IN {
+			            "GNV",
+			            "GAS GASOL"
+			        },
+			            "Gas",
+			
+			        CombustibleTexto IN {
+			            "BIODIESEL",
+			            "DIESEL",
+			            "GASOLINA"
+			        },
+			            "Combustión interna",
+			
+			        "Por clasificar"
+			    )
+			
+			```
+		lineageTag: b836214e-d981-4cdc-a2a7-47b4cdd19296
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column País = [Departamento Final]&", Colombia"
+		lineageTag: 08265bbc-18a6-480c-b254-62b94c220c6f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gama Final' = [Gama]
+		lineageTag: 28bd12ec-45de-49e1-8a1e-f804276c7bc2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition LinkTable = calculated
+		mode: import
+		source =
+				DISTINCT(UNION(
+				    SELECTCOLUMNS('entregas_totales',"Llave",[Llave]),
+				    SELECTCOLUMNS('FacturadosNoEntregadosVN_VO',"Llave",[Llave]),
+				    ---SELECTCOLUMNS('CustodioCompras',"Llave",[Llave]),
+				    SELECTCOLUMNS('Inventario VO',"Llave",[Llave]),
+				    SELECTCOLUMNS('Inventarios_VN',"Llave",[Llave]),
+				    ---SELECTCOLUMNS('spiga_Compras_SEL_StockVO',"Llave",[Llave]),
+				    SELECTCOLUMNS('VO',"Llave",[Llave]),
+				    SELECTCOLUMNS('runt_final',"Llave",[Llave])
+				    ))
+
+	annotation PBI_Id = 620e3ed4931a463fac162cb92ddd4d19
+

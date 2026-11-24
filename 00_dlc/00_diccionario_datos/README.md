@@ -1,4 +1,4 @@
-# AI-DLC — Diccionario de datos (v2.4.1)
+# AI-DLC — Diccionario de datos (v2.4.2)
 
 Inventario, en un solo lugar, de **las conexiones, tablas y columnas que usan los tableros**. Se arma leyendo
 todos los censos. Además deja una "versión de práctica" de cada tabla (mismas columnas, sin datos ni contraseñas)
@@ -98,6 +98,21 @@ python 00_dlc/00_diccionario_datos/scripts/diccionario.py <comando> --censos 02_
 
 Solo lectura. No modifica censos ni tableros, no se conecta a bases de datos, no guarda contraseñas ni datos y no
 crea tablas. Solo conoce las tablas que algún tablero censado usa.
+
+## Cambios en v2.4.2 (2026-11-23)
+
+- **Flujos de datos de Power BI** (`PowerPlatform.Dataflows`): se registran como conexión (por área de trabajo), con el
+  flujo y la entidad como ruta. Antes no aparecían.
+- **Código comentado:** una conexión dentro de `/* … */` o `//` ya no se toma como la fuente (en GC - Usados, `runt_final`
+  figuraba como Redshift y es Athena).
+- **Tablas de una consulta SQL con su base:** «lee fuera del catálogo `DBMLC_0190.dbo.Empresas`, …»: se ve que una tabla está
+  en otra base del mismo servidor. La ruta de la consulta dice en qué base corre.
+- **Consultas compartidas** del censo v2.3.11 (archivos por año, SQL): se leen de la sección 4; la tabla del tablero se
+  muestra como «VO (vía la consulta compartida «2025»)». Las que ninguna tabla carga no se registran.
+- Una conexión desactivada (código comentado, «Fuente desactivada» en el censo v2.3.11) no se registra como fuente activa: queda en los avisos con su servidor y base.
+- Un archivo se nombra con su hoja («Finandina.xlsx · BD2»).
+- Posible dato personal: agrega NIF, nombres de personas, sexo o género, placa o matrícula; no marca fechas ni ciudades.
+- Columnas combinadas o traídas de otra consulta al expandir una combinación se ignoran como columnas de la base.
 
 ## Cambios en v2.4.1 (2026-11-13)
 

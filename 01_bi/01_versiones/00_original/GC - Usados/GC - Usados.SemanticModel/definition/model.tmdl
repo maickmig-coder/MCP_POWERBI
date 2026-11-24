@@ -1,0 +1,71 @@
+model Model
+	culture: es-CO
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-CO
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["FECHA ACTUALIZACIÓN","vw_UnidadDeNegocio (2)","entregas_totales","Tipo","Consignados","FacturadosNoEntregadosVN_VO","_Medidas","Terceros Colombia","Terceros Perú","Terceros","runt_final","Inventarios_VN","spiga_InventarioVO","spiga_FacturadosNoEntregadosVO","Stock_VO","Inventario VO","CustodioCompras","spiga_Compras_SEL_StockVO","2024","2025","2026","VO","license_plates_view","buybags_view"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_59843563-01d2-4298-8339-7c76c71dab6e
+ref table 'FECHA ACTUALIZACIÓN'
+ref table LocalDateTable_2b5ce7f8-dd8a-423a-b1c8-f4090442f8b0
+ref table Calendario
+ref table 'vw_UnidadDeNegocio (2)'
+ref table entregas_totales
+ref table LocalDateTable_297d685a-3029-4779-ac84-f935fc11a3bd
+ref table LocalDateTable_88e658dd-ea51-409b-b97f-1fa708dec5f3
+ref table LocalDateTable_5506d67c-3620-498b-b6d1-ac540de0ce21
+ref table LocalDateTable_99149921-54f2-4f62-9041-9e79dca338c5
+ref table LocalDateTable_1997422b-301e-407c-b06e-a5969b431445
+ref table LocalDateTable_a7e944ca-bee1-43c3-a140-d475369f027d
+ref table LinkTable
+ref table LocalDateTable_1d34ebb3-e5df-46cf-a065-7ad89747cb22
+ref table Tipo
+ref table FacturadosNoEntregadosVN_VO
+ref table LocalDateTable_7713ebb4-2adf-4e60-a978-a98a05e700ad
+ref table LocalDateTable_1a6f0714-28d6-48cf-a1f7-08e767e2d422
+ref table LocalDateTable_67b2e102-bfb4-49a1-85ff-61fba9d9d389
+ref table LocalDateTable_4da35f37-b556-4017-adb3-82fd633cb2d4
+ref table LocalDateTable_f1c833da-827f-486c-b595-4623a7dd3eac
+ref table LocalDateTable_ea517c7a-50b7-48bc-9421-fc41f51f92bd
+ref table _Medidas
+ref table Terceros
+ref table runt_final
+ref table LocalDateTable_bac0e2b5-91dd-4334-9173-92ef06c1a6fc
+ref table Inventarios_VN
+ref table LocalDateTable_951461f7-24e2-4270-88ab-5e76994dd265
+ref table LocalDateTable_c719db26-a888-463b-ac8f-b42854648c6b
+ref table LocalDateTable_a877fcdc-95cd-4948-b112-1b892e631a9d
+ref table 'Inventario VO'
+ref table LocalDateTable_59b1ab63-a0e5-44fa-9eb7-70a253611d62
+ref table LocalDateTable_0bd017bb-958b-437d-a4e4-f1d8181af785
+ref table CustodioCompras
+ref table LocalDateTable_f16a6e6f-bb75-4c23-8207-9ffe5540fd9d
+ref table LocalDateTable_8866e266-07ef-4ea1-a59a-9b59a89873b4
+ref table LocalDateTable_504fdba9-182a-48ff-83b2-01fe8d3d91aa
+ref table LocalDateTable_aaa88875-d2ac-4fc2-a385-a65ebcc25743
+ref table spiga_Compras_SEL_StockVO
+ref table LocalDateTable_a879bf02-d46e-42c0-ad14-ca4fffe9b177
+ref table LocalDateTable_f91e47a0-6ec9-4757-8b8c-194a67c9ebb7
+ref table LocalDateTable_941c151a-9d7f-484f-b6bd-680e798f1d35
+ref table LocalDateTable_3b334399-f423-4340-963f-b627defa1ebf
+ref table Tercero
+ref table VO
+ref table LocalDateTable_71f2c9a5-7e05-4f6c-a48f-c1f2c23a8cfd
+ref table LocalDateTable_e27c67c8-303b-4b92-a7df-0540b05cd583
+ref table Stock_VO
+ref table LocalDateTable_8ca04138-3e89-48ea-a942-22f3410aeb84
+ref table LocalDateTable_6782c623-dedf-4a0d-a43e-56e8ba3d48df
+ref table license_plates_view
+ref table buybags_view
+
+ref role Todo
+
+ref cultureInfo es-CO
+

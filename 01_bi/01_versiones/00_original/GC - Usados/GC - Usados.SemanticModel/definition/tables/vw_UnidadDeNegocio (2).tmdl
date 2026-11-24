@@ -1,0 +1,220 @@
+table 'vw_UnidadDeNegocio (2)'
+	lineageTag: 7d78b547-e4b6-4f79-8dd7-240ca22e9bd9
+
+	column CodEmpresa
+		dataType: string
+		lineageTag: 1b7bde87-5908-493b-b80a-f116a89d56a7
+		summarizeBy: none
+		sourceColumn: CodEmpresa
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreEmpresa
+		dataType: string
+		lineageTag: e6af6ab3-71df-423d-86f8-dc7254bc2c83
+		summarizeBy: none
+		sourceColumn: NombreEmpresa
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodCentro
+		dataType: string
+		lineageTag: 551868fb-023a-43cc-82db-6a8f5fe23f60
+		summarizeBy: none
+		sourceColumn: CodCentro
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreCentro
+		dataType: string
+		lineageTag: c94735b0-3875-4a6a-9cf6-7f422b14a8ef
+		summarizeBy: none
+		sourceColumn: NombreCentro
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodSeccion
+		dataType: string
+		lineageTag: 5cd86dd3-07da-406a-827a-5816d9377eaa
+		summarizeBy: none
+		sourceColumn: CodSeccion
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreSeccion
+		dataType: string
+		lineageTag: 5f95aec9-4ec5-47cc-b34a-fa678aa63939
+		summarizeBy: none
+		sourceColumn: NombreSeccion
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodUnidadNegocio
+		dataType: string
+		lineageTag: f80b58f8-afae-4bfe-9808-c4f2c322bd8f
+		summarizeBy: none
+		sourceColumn: CodUnidadNegocio
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreUnidadNegocio
+		dataType: string
+		lineageTag: 5a08e417-6bee-45cc-82a5-9b5594e56c66
+		summarizeBy: none
+		sourceColumn: NombreUnidadNegocio
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreEmp-Centro
+		dataType: string
+		lineageTag: 3141a8ce-e325-4526-a400-94a4474fb8f7
+		summarizeBy: none
+		sourceColumn: NombreEmp-Centro
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreECSeccion
+		dataType: string
+		lineageTag: 9d03a048-768a-498f-ac2d-7024fe03defb
+		summarizeBy: none
+		sourceColumn: NombreECSeccion
+
+		annotation SummarizationSetBy = Automatic
+
+	column ECS
+		dataType: string
+		lineageTag: a3ea1a93-479b-4504-b3ce-b0de565a38f2
+		summarizeBy: none
+		sourceColumn: ECS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodMarca
+		dataType: string
+		lineageTag: a51e56b8-8c84-4644-b6e7-8f9402285845
+		summarizeBy: none
+		sourceColumn: CodMarca
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreMarca
+		dataType: string
+		lineageTag: 5c5f3be2-72b5-4802-98e6-0583c801ee83
+		summarizeBy: none
+		sourceColumn: NombreMarca
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreECUnidadNegocio
+		dataType: string
+		lineageTag: 27881aee-af87-4511-89a9-f7217b0cbe97
+		summarizeBy: none
+		sourceColumn: NombreECUnidadNegocio
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUnidadNegocio
+		dataType: string
+		lineageTag: b24d0580-2665-45fd-b8cb-45ade15ca18d
+		summarizeBy: none
+		sourceColumn: CUnidadNegocio
+
+		annotation SummarizationSetBy = Automatic
+
+	column NCCentro
+		dataType: string
+		lineageTag: e7c7ccc5-5f34-4ea0-8f42-69a1feefb4a3
+		summarizeBy: none
+		sourceColumn: NCCentro
+
+		annotation SummarizationSetBy = Automatic
+
+	column NCMarcas
+		dataType: string
+		lineageTag: 128658d2-1111-49fe-a9a2-9744b46bb50b
+		summarizeBy: none
+		sourceColumn: NCMarcas
+
+		annotation SummarizationSetBy = Automatic
+
+	column NCGerencias
+		dataType: string
+		lineageTag: 100a141c-168c-48d8-9146-4455778c0f0e
+		summarizeBy: none
+		sourceColumn: NCGerencias
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sigla
+		dataType: string
+		lineageTag: 301b7db0-23d4-4f12-b0b2-2bd8a9f23d5e
+		summarizeBy: none
+		sourceColumn: Sigla
+
+		annotation SummarizationSetBy = Automatic
+
+	column LlaveLim
+		dataType: string
+		lineageTag: 7247dc8c-5a92-4eb8-a0c8-e4f4d03e6652
+		summarizeBy: none
+		sourceColumn: LlaveLim
+
+		annotation SummarizationSetBy = Automatic
+
+	column MJ
+		dataType: string
+		lineageTag: c1e07042-8273-47a1-bd08-8fefce6a0502
+		summarizeBy: none
+		sourceColumn: MJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column Permisos_Marcas
+		dataType: string
+		lineageTag: 05b47d01-11bf-4ca1-b4b0-3997a4001a43
+		summarizeBy: none
+		sourceColumn: Permisos_Marcas
+
+		annotation SummarizationSetBy = Automatic
+
+	column EC-M =
+			
+			IF(
+			    [CodEmpresa] & [CodCentro] & "-" & [CodMarca] = [ECS],
+			    "SI",
+			    IF(
+			        [CodCentro] = "137",
+			        "SI",
+			            "NO"
+			        )
+			    )
+		lineageTag: 61f13fda-860d-4dfd-9e63-16bc48660a20
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Columna
+		type: calculated
+		lineageTag: 490d81e5-8028-4394-a4f1-e1a17acf5c7b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	partition 'vw_UnidadDeNegocio (2)' = m
+		mode: import
+		source =
+				let
+				    Origen = PowerPlatform.Dataflows(null),
+				    Workspaces = Origen{[Id="Workspaces"]}[Data],
+				    #"b2ee365d-2f16-431d-a22b-a3d39f915104" = Workspaces{[workspaceId="b2ee365d-2f16-431d-a22b-a3d39f915104"]}[Data],
+				    #"b6a86eb7-0a71-4ced-9fa8-c73e818d8701" = #"b2ee365d-2f16-431d-a22b-a3d39f915104"{[dataflowId="b6a86eb7-0a71-4ced-9fa8-c73e818d8701"]}[Data],
+				    vw_UnidadDeNegocio_ = #"b6a86eb7-0a71-4ced-9fa8-c73e818d8701"{[entity="vw_UnidadDeNegocio",version=""]}[Data]
+				in
+				    vw_UnidadDeNegocio_
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

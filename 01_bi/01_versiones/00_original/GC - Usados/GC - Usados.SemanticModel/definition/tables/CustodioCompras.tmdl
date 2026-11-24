@@ -1,0 +1,234 @@
+table CustodioCompras
+	lineageTag: 5f75fc7c-db84-4d85-95b2-d59a87db6d7f
+
+	column FechaAsiento
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 94e19fd5-5953-4ce9-8c95-c936ea92edfb
+		summarizeBy: none
+		sourceColumn: FechaAsiento
+
+		variation Variación
+			isDefault
+			relationship: 89544382-5a3a-44f8-ba7e-b7dccb1f2968
+			defaultHierarchy: LocalDateTable_f16a6e6f-bb75-4c23-8207-9ffe5540fd9d.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column fechadecorte
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d1c05705-3af6-4094-96c3-4ad50bcb0f74
+		summarizeBy: none
+		sourceColumn: fechadecorte
+
+		variation Variación
+			isDefault
+			relationship: 8f6ba89c-98dd-45dc-b83a-b6a002fbd903
+			defaultHierarchy: LocalDateTable_8866e266-07ef-4ea1-a59a-9b59a89873b4.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaAlta
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1acc7e39-4504-4cfc-a057-4d01d756baf5
+		summarizeBy: none
+		sourceColumn: FechaAlta
+
+		variation Variación
+			isDefault
+			relationship: 4dddee4d-d9df-4510-be66-e61fa865ef9c
+			defaultHierarchy: LocalDateTable_504fdba9-182a-48ff-83b2-01fe8d3d91aa.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdEmpresas
+		dataType: int64
+		formatString: 0
+		lineageTag: a868af2a-d1cc-40db-bcd2-ecf853c56e8e
+		summarizeBy: sum
+		sourceColumn: IdEmpresas
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdSecciones
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c7f70af-ab4f-48ff-8e09-ca16b06d6448
+		summarizeBy: sum
+		sourceColumn: IdSecciones
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombreempresa
+		dataType: string
+		lineageTag: 4706e413-0bfa-4669-9696-723251bd001b
+		summarizeBy: none
+		sourceColumn: nombreempresa
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdCentros
+		dataType: int64
+		formatString: 0
+		lineageTag: ce07a232-68f5-4945-b8ea-32ee666b2672
+		summarizeBy: sum
+		sourceColumn: IdCentros
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreCentro
+		dataType: string
+		lineageTag: 1d3640ed-b2e7-4238-9578-3835aa370233
+		summarizeBy: none
+		sourceColumn: NombreCentro
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdMarcas
+		dataType: int64
+		formatString: 0
+		lineageTag: a2b6aecf-bdfe-4dc5-a6b0-97b06c797898
+		summarizeBy: sum
+		sourceColumn: IdMarcas
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreMarca
+		dataType: string
+		lineageTag: 795a9a21-7dde-4583-b796-f504c6314fb0
+		summarizeBy: none
+		sourceColumn: NombreMarca
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdGamas
+		dataType: int64
+		formatString: 0
+		lineageTag: 336b9814-1d81-4d06-aa2e-ee98993d57a7
+		summarizeBy: sum
+		sourceColumn: IdGamas
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreGama
+		dataType: string
+		lineageTag: c84da02e-8270-4be8-ae0e-11a959a10535
+		summarizeBy: none
+		sourceColumn: NombreGama
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreModelo
+		dataType: string
+		lineageTag: 04097a52-47ac-43a9-98a9-56f86a2e1d8b
+		summarizeBy: none
+		sourceColumn: NombreModelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodModelo
+		dataType: string
+		lineageTag: b2ec93ec-a08c-4256-8110-bc0734d76448
+		summarizeBy: none
+		sourceColumn: CodModelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column vin
+		dataType: string
+		lineageTag: c252c370-92f4-40b9-bdef-0f3cf1e77b7c
+		summarizeBy: none
+		sourceColumn: vin
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrecioCompra
+		dataType: double
+		lineageTag: e031df29-5bf8-4a84-9bbb-14ad05d472b6
+		summarizeBy: sum
+		sourceColumn: PrecioCompra
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PrecioVenta
+		dataType: double
+		lineageTag: 3db6dd72-bc1a-4891-b098-375f7cc49590
+		summarizeBy: sum
+		sourceColumn: PrecioVenta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DescripcionEstadoCompra
+		dataType: string
+		lineageTag: a6260050-6da2-4e44-9e2d-593870f6dc27
+		summarizeBy: none
+		sourceColumn: DescripcionEstadoCompra
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConteoCustodio
+		dataType: int64
+		formatString: 0
+		lineageTag: a25622ff-2246-49ab-a3d9-46defe973ac7
+		summarizeBy: sum
+		sourceColumn: ConteoCustodio
+
+		annotation SummarizationSetBy = Automatic
+
+	column CaseUnidadNegocio
+		dataType: string
+		lineageTag: de39268c-125f-4b39-8e76-5766b6ebaa74
+		summarizeBy: none
+		sourceColumn: CaseUnidadNegocio
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inicio de Mes'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b78a4c65-71da-4c5c-9391-868580bce4fd
+		summarizeBy: none
+		sourceColumn: Inicio de Mes
+
+		variation Variación
+			isDefault
+			relationship: 853391b7-6232-46b1-9d2f-15cb10cbc8cf
+			defaultHierarchy: LocalDateTable_aaa88875-d2ac-4fc2-a385-a65ebcc25743.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Llave = DATE(YEAR([Inicio de Mes]),MONTH([Inicio de Mes]),DAY([Inicio de Mes]))&"|Nuevos|"&[NombreMarca]&"|"&[NombreGama]&"|"&[NombreCentro]&"|N/A|N/A|N/A"
+		lineageTag: 5ea2cb87-3228-4532-bfb4-650d7ebf07c9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CustodioCompras = m
+		mode: import
+		source =
+				let
+				    Origen = PowerPlatform.Dataflows(null),
+				    Workspaces = Origen{[Id="Workspaces"]}[Data],
+				    #"b2ee365d-2f16-431d-a22b-a3d39f915104" = Workspaces{[workspaceId="b2ee365d-2f16-431d-a22b-a3d39f915104"]}[Data],
+				    #"b8a56a41-261b-47ff-8085-1fc406ba92de" = #"b2ee365d-2f16-431d-a22b-a3d39f915104"{[dataflowId="b8a56a41-261b-47ff-8085-1fc406ba92de"]}[Data],
+				    Custodio_ = #"b8a56a41-261b-47ff-8085-1fc406ba92de"{[entity="Custodio",version=""]}[Data],
+				    #"Columna duplicada" = Table.DuplicateColumn(Custodio_, "fechadecorte", "fechadecorte - Copia"),
+				    #"Inicio del mes calculado" = Table.TransformColumns(#"Columna duplicada",{{"fechadecorte - Copia", Date.StartOfMonth, type datetime}}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Inicio del mes calculado",{{"fechadecorte - Copia", "Inicio de Mes"}}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columnas con nombre cambiado",{{"Inicio de Mes", type date}}),
+				    #"Filas filtradas" = Table.SelectRows(#"Tipo cambiado", each [Inicio de Mes] >= #date(2025, 1, 1))
+				in
+				    #"Filas filtradas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

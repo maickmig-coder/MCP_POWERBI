@@ -1,0 +1,35 @@
+table license_plates_view
+	lineageTag: 98202935-7907-4214-b891-e200ab4bc02f
+
+	column placa
+		dataType: string
+		lineageTag: 1df27b65-3263-4e64-b715-8ebf50f898a9
+		summarizeBy: none
+		sourceColumn: placa
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_de_compra
+		dataType: string
+		lineageTag: 4ed5a8f5-e0e2-44ca-a8d6-8e2484a4fcf7
+		summarizeBy: none
+		sourceColumn: tipo_de_compra
+
+		annotation SummarizationSetBy = Automatic
+
+	partition license_plates_view = m
+		mode: import
+		source =
+				let
+				    Origen = AmazonAthena.Databases("Athena_ODBC2", null, []),
+				    AwsDataCatalog_Database = Origen{[Name="AwsDataCatalog",Kind="Database"]}[Data],
+				    alaris_db_Schema = AwsDataCatalog_Database{[Name="alaris_db",Kind="Schema"]}[Data],
+				    purchase_transfer_view_Table = alaris_db_Schema{[Name="purchase_transfer_view",Kind="Table"]}[Data],
+				    #"Otras columnas quitadas" = Table.SelectColumns(purchase_transfer_view_Table,{"placa", "tipo_de_compra"})
+				in
+				    #"Otras columnas quitadas"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

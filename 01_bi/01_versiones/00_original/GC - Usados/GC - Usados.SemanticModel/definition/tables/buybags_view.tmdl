@@ -1,0 +1,36 @@
+table buybags_view
+	lineageTag: 9856d19b-d203-4517-a49e-ef3f9151f13e
+
+	column plate
+		dataType: string
+		lineageTag: 00ec3e14-e0a4-4f69-adb3-6e22021dd5cf
+		summarizeBy: none
+		sourceColumn: plate
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard
+		dataType: string
+		lineageTag: 7353cc48-6073-4eb8-8a18-677ece715409
+		summarizeBy: none
+		sourceColumn: standard
+
+		annotation SummarizationSetBy = Automatic
+
+	partition buybags_view = m
+		mode: import
+		source =
+				let
+				    Origen = AmazonAthena.Databases("Athena_ODBC2", null, []),
+				    AwsDataCatalog_Database = Origen{[Name="AwsDataCatalog",Kind="Database"]}[Data],
+				    batuu_backend_db_Schema = AwsDataCatalog_Database{[Name="batuu_backend_db",Kind="Schema"]}[Data],
+				    buybags_view_Table = batuu_backend_db_Schema{[Name="buybags_view",Kind="Table"]}[Data],
+				    #"Otras columnas quitadas" = Table.SelectColumns(buybags_view_Table,{"plate", "standard"}),
+				    #"Duplicados quitados" = Table.Distinct(#"Otras columnas quitadas", {"plate"})
+				in
+				    #"Duplicados quitados"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,33 @@
+table 'FECHA ACTUALIZACIÓN'
+	lineageTag: e5e36d45-7183-4cce-befb-354d979fc458
+
+	column Fecha
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 63db4261-4422-4d4c-906b-2b9a7f7c44ee
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		variation Variación
+			isDefault
+			relationship: 6186d2e2-8a84-4357-bd63-2a3b9e8c331f
+			defaultHierarchy: LocalDateTable_2b5ce7f8-dd8a-423a-b1c8-f4090442f8b0.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'FECHA ACTUALIZACIÓN' = m
+		mode: import
+		source =
+				let
+				    Origen = "",
+				    Personalizado1 = DateTimeZone.SwitchZone(DateTimeZone.LocalNow(),-5,0),
+				    #"Convertida en tabla" = #table(1, {{Personalizado1}}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Convertida en tabla",{{"Column1", type datetimezone}}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Tipo cambiado",{{"Column1", "Fecha"}})
+				in
+				    #"Columnas con nombre cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

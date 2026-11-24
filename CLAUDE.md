@@ -45,7 +45,7 @@ Rutas, versiones y puerta del censo de los tres procesos: `00_dlc\02_ai_dlc_bi\0
 filtros, bookmarks, reglas de negocio, hallazgos y candidatos a depuración. Un tablero a la vez.
 
 **Antes de censar:** leer el `README.md` de esa carpeta; es el documento rector y define el ritual vigente
-(versión 2.3.10, con su script `censo.py`). Guías de Kiro instaladas en `.kiro\steering\`; si se cambia una guía en
+(versión 2.3.12, con su script `censo.py`). Guías de Kiro instaladas en `.kiro\steering\`; si se cambia una guía en
 `00_dlc\01_ai-dlc-censo\kiro\`, volver a copiarla allí.
 
 Reglas que nunca cambian:
@@ -72,7 +72,7 @@ y no se puede censar (R54): primero se guarda como versión `NN_<proceso>_<ID>`.
 
 ## 2. Diccionario de datos — `00_dlc\00_diccionario_datos`
 
-**Qué es (v2.4.1):** un inventario armado con **todos** los censos: conexiones (tipo y servidor), tablas y columnas
+**Qué es (v2.4.2):** un inventario armado con **todos** los censos: conexiones (tipo y servidor), tablas y columnas
 (tipo real, nombre en cada tablero, posible dato personal) y qué tableros usan cada tabla con sus filtros de carga.
 La estructura real (columnas y tipos antes de los ajustes de cada tablero) sale del catálogo de Athena:
 `diccionario-datos.md` en la raíz del proyecto, copia del repositorio `nbp033-ingenieria-inversa-tableros`
@@ -111,27 +111,39 @@ Los disparadores y el menú completo están en el archivo importado a continuaci
 Creación (`00_dlc\02_ai_dlc_bi\01_Creacion\README.md`) y seguir su orden de lectura. Las reglas comunes están en
 `00_dlc\02_ai_dlc_bi\00_Base_Compartida\`.
 
-Reglas clave:
+Reglas clave (V11.1):
 - Solo para tableros nuevos. Si se parte de un tablero existente, detenerse: es Modificación o Depuración.
 - Pedir **dos correos**: quién trabaja y quién solicita / es dueño.
-- Crear el README del tablero en `02_censo\[Nombre BI]\README.md` y actualizar `02_censo\REGISTRO_CONTROL_TABLEROS.md`.
-- Construir **solo** en `01_bi\01_versiones\01_kiro\[Nombre BI]\`; al aprobarse, guardar la versión en
-  `01_versiones\00_original\[Nombre BI]\` y censarla (tipo `Inicial`).
-- **Fuentes:** únicamente desde el diccionario de datos (regla `00_Base_Compartida\16_diccionario_datos_y_simulacion.md`):
-  1. «consulta diccionario» (verifica que esté al día);
-  2. ubicar la fuente y decidir con la persona columnas (incluidos datos personales) y filtros de carga (nada se hereda en silencio);
-  3. construir en modo simulación: parámetro `ModoSimulacion` y consultas `Sim_` / `Real_` / `Src_`;
-  4. antes de liberar, `ModoSimulacion = false` y verificar el esquema real contra el diccionario.
-  Si la tabla solo está en el catálogo de Athena (ningún tablero la usa), se usa igual: estructura del catálogo y
-  conexión con el DSN de Athena conocido, verificada en el paso 4.
-  Si la fuente no está ni en el diccionario ni en el catálogo, pedir datos de conexión **sin contraseñas** (o el esquema) y declararla fuente nueva.
-- **Diseño corporativo V10** (`02_diseno_corporativo.md`): header `#323131`; **solo logo Nebula**;
-  segmentaciones **oscuras** (`#474747`, borde `#323131`, texto blanco, 69 × 135); botones con **radio 6 px**;
-  colores del tema en orden azul `#1A73E8`, violeta `#8943A7`, rojo `#AE0A33`, teal `#028AB0`, naranja `#E06806`; fuente Segoe UI.
-- Las **decisiones pendientes** del diseño (sección 4.17: px/pt, colores 6–8, color de advertencia, tono de KPI,
-  jerarquía de filtros fuera de Leads, radio de segmentaciones, tamaño de ícono) se **preguntan**; no se deciden solas.
-- KPIs y gráficos: preguntar si la persona los define o quiere propuestas; ninguna propuesta de IA se aplica sin aprobación.
-- No declarar un tablero listo con bloqueantes críticos o validaciones sin ejecutar.
+- Crear en `02_censo\[Nombre BI]\` el `README.md` y el `[Nombre BI] - levantamiento.md`; actualizar
+  `02_censo\REGISTRO_CONTROL_TABLEROS.md`. Al iniciar, regenerar la guía de filtros y formatos (`guia_creacion.py`).
+- Construir **solo** en `01_bi\01_versiones\01_kiro\[Nombre BI]\`. Informar el **avance en %** al cerrar cada fase
+  (5 · 20 · 35 · 55 · 80 · 90 · 95 · 100).
+- **Levantamiento en este orden:** preguntas del cliente → origen de los datos → KPIs (los da el analista o se
+  proponen desde las columnas de la fuente) → gráficos (el adecuado para cada pregunta, `18_kpis_y_graficos.md`) →
+  filtros (los da el analista; la IA propone los que existen en la fuente, con la guía como referencia).
+- **Fuentes** (`16_diccionario_datos_y_simulacion.md`): preguntar siempre «¿De dónde vamos a tomar los datos: Excel o
+  CSV, el DWH (Athena), una base SQL (p. ej. la de PSC) u otra?». Excel → camino sencillo (ruta acordada, parámetro
+  `RutaArchivo`, sin simulación). Athena/SQL → diccionario («consulta diccionario»), replicar la conexión si otro
+  tablero ya la usa, decidir columnas, datos personales y filtros de carga (nada se hereda en silencio; el SQL de otro
+  tablero no se copia con sus filtros), construir en simulación (`ModoSimulacion`, `Sim_` / `Real_` / `Src_`).
+  Fuente nueva → datos de conexión **sin contraseñas** o las columnas. La IA deja las consultas revisadas; **el
+  analista abre, ingresa credenciales, guarda la conexión, actualiza** y guarda en `01_kiro`.
+- **Diseño V10.2** (`02_diseno_corporativo.md`) y **posiciones exactas** (`17_diccionario_formatos.md`): header
+  `#323131` de 156 de alto; el separador va donde termina el título y «Última actualización» siempre pegada al
+  separador; **solo logo Nebula**, sin otros logos; segmentaciones **oscuras** (`#474747`, borde `#323131`, texto blanco), alto 69, **radio 6**, ancho que la
+  IA calcula por los caracteres del dato; botones radio 6; letras en pt con el número del diseño; tema
+  `Tema_1_BI_Nebula` con `good` `#4B8435` y `bad` `#B53737`; cuerpo según el tablero de referencia «Cotizaciones».
+- Solo siguen pendientes del diseño 4.17-2 (colores 6–8) y 4.17-3 (color de advertencia): se preguntan si el
+  tablero los necesita.
+- Ninguna propuesta de IA (KPI, gráfico, filtro) se aplica sin aprobación.
+- **Cierre:** confirmar con el analista el fin del desarrollo → revisión del analista → guardar `00_original` →
+  **censo `Inicial` obligatorio, sin opción de cancelarlo** → ofrecer validación con el dueño. La publicación la
+  hace el analista. No declarar listo con bloqueantes, validaciones sin ejecutar o sin censo.
+- Herramienta de modelado: servidor `powerbi-modeling` (`.mcp.json` para Claude Code, `.kiro\settings\mcp.json` para Kiro).
+
+Disparadores y menú de Creación (aplicarlos igual que Kiro):
+
+@00_dlc/02_ai_dlc_bi/01_Creacion/kiro/steering/disparadores-creacion.md
 
 ---
 

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 
-from censo_lectura import NO_USE_OPS, dax_refs, m_steps, sql_nativo
+from censo_lectura import AUTO_DATE, NO_USE_OPS, dax_refs, m_steps, referencias_m, sql_nativo
 
 DECORATIVOS = {"image", "shape", "basicShape", "textbox", "visualGroup", "pageNavigator", "bookmarkNavigator", "—"}
 BOTONES = {"actionButton"}
@@ -78,9 +78,17 @@ def analyze(inv: dict) -> dict:
 
     refs_of = {}
     rota_dax = []
+    # DAX no distingue mayúsculas: `entregas_totales[Cantidad]` es la columna `cantidad` (como lo resuelve Power BI)
+    cols_ci = {(t.lower(), c.lower()): (t, c) for t, c in cols}
+    meas_ci = {(t.lower(), m.lower()): (t, m) for t, m in meas}
+    meas_name_ci = {m.lower(): m for m in meas_by_name}
     for kind, host, name, expr in dax_objs:
         out = []
         for tbl, ref in dax_refs(expr):
+            if tbl and (tbl, ref) not in cols and (tbl, ref) not in meas:
+                tbl, ref = cols_ci.get((tbl.lower(), ref.lower())) or meas_ci.get((tbl.lower(), ref.lower())) or (tbl, ref)
+            elif not tbl and ref not in meas_by_name and (host, ref) not in cols:
+                ref = meas_name_ci.get(ref.lower()) or (cols_ci.get((host.lower(), ref.lower())) or (None, ref))[1]
             if tbl:
                 if (tbl, ref) in meas and (tbl, ref) not in cols:
                     out.append(("measure", tbl, ref))
@@ -204,13 +212,53 @@ def analyze(inv: dict) -> dict:
                 n = sum(1 for st in steps if st["op"] not in NO_USE_OPS and not st["op"].startswith("Origen")
                         and names & set(st["afecta"]))
                 use[("col", tt, c)]["PQ"] += n
+    uso_union = defaultdict(list)  # (tabla, columna) -> [consulta que la usa al combinarse]
+    for q in consultas:
+        derecha_de = {}
+        for st in q["pasos"]:
+            u = st.get("union") or {}
+            if st["op"] == "Combinación" and u.get("tabla") in tablas:
+                derecha_de[u.get("nueva")] = u["tabla"]
+                for k in u["llaves_derecha"]:
+                    uso_union[(u["tabla"], k)].append(f"{q['tabla']} (paso {st['idx']} «{st['paso']}»)")
+            elif st["op"] == "Expansión" and u.get("columna") in derecha_de:
+                for k in u["originales"]:
+                    uso_union[(derecha_de[u["columna"]], k)].append(f"{q['tabla']} (paso {st['idx']} «{st['paso']}»)")
+    for (t, c), quien in uso_union.items():
+        for (tt, cc), col in cols.items():
+            if tt == t and not col["calculada"] and c in {cc, origin_name.get((tt, cc)), col.get("source_column")}:
+                use[("col", tt, cc)]["PQ"] += len(quien)
     tables_with_m = {q["tabla"] for q in consultas}
+
+    # ---------------------------------------------------------------- consultas compartidas (expressions.tmdl)
+    # Consultas sin tabla propia que otras consultas usan (o nadie usa): archivos por año, tablas escritas a mano, SQL.
+    exprs = [e for e in inv.get("parametros", []) if not e.get("es_parametro")]
+    nombres = [e["nombre"] for e in exprs]
+    compartidas = []
+    for e in exprs:
+        compartidas.append({"tabla": e["nombre"], "particion": e["nombre"], "modo": "—", "pasos": m_steps(e["expr"]),
+                            "codigo": e["expr"], "ruta": e["ruta"], "compartida": True, "usada_por": []})
+    for q in consultas + compartidas:
+        q["referencias"] = referencias_m(q["codigo"], [x for x in nombres if x != q["tabla"]])
+        for n in q["referencias"]:
+            next(c for c in compartidas if c["tabla"] == n)["usada_por"].append(q["tabla"])
+    cambio = True
+    while cambio:  # una compartida que solo usa otra compartida sin uso tampoco se usa
+        cambio = False
+        for c in compartidas:
+            tablas_finales = sorted({u for u in c["usada_por"] if u in tablas} |
+                                    {x for u in c["usada_por"] for cc in compartidas if cc["tabla"] == u
+                                     for x in cc.get("tablas_finales", [])})
+            if tablas_finales != c.get("tablas_finales"):
+                c["tablas_finales"] = tablas_finales
+                cambio = True
     has_roles = bool(inv.get("roles"))
 
     # ---------------------------------------------------------------- consumo transitivo
     consumed = set()
     for (kind, t, n), cnt in use.items():
-        if kind in ("col", "measure") and (cnt["V"] + cnt["F"] + cnt["BK"] > 0 or (kind == "col" and cnt["M"] > 0)):
+        if kind in ("col", "measure") and (cnt["V"] + cnt["F"] + cnt["BK"] > 0 or
+                                           (kind == "col" and cnt["M"] > 0 and not t.startswith(AUTO_DATE))):
             consumed.add((kind, t, n))
     changed = True
     while changed:
@@ -253,6 +301,9 @@ def analyze(inv: dict) -> dict:
                 nota = "Uso indirecto vía " + ", ".join(sorted({(f"tabla calculada {x[2]}" if x[0] == "table" else x[2]) for x in via_dax}))
         elif tecnico:
             estado = "Uso técnico"
+            quien = uso_union.get((t, c)) or uso_union.get((t, origin_name.get((t, c))))
+            if quien:
+                nota = "La usa la carga de " + "; ".join(sorted(set(quien))) + " al combinar consultas (4)"
         elif u["D"]:
             estado = "Uso desconocido"
             nota = "Solo la referencian objetos DAX sin consumo: " + ", ".join(sorted({x[2] for x in consumers[("col", t, c)]}))
@@ -364,4 +415,5 @@ def analyze(inv: dict) -> dict:
                 phantom_pages[dest]["botones"].append(v["visual_id"])
     return {"cols": cols, "meas": meas, "col_rows": col_rows, "meas_rows": meas_rows, "visual_info": visual_info,
             "consultas": consultas, "broken_bindings": broken_bindings, "orphan_formats": orphan_formats, "by_vid": by_vid, "rota_dax": rota_dax, "phantom_pages": dict(phantom_pages),
-            "native_sql": native_sql, "has_roles": has_roles, "refs_of": refs_of, "use": use, "consumers": consumers}
+            "native_sql": native_sql, "has_roles": has_roles, "refs_of": refs_of, "use": use, "consumers": consumers,
+            "compartidas": compartidas, "uso_union": dict(uso_union)}

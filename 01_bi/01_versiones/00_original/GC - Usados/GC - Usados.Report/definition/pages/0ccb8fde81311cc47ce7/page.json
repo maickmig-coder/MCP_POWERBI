@@ -1,0 +1,205 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "0ccb8fde81311cc47ce7",
+  "displayName": "Análisis de Mercado - Finandina A",
+  "displayOption": "FitToPage",
+  "height": 1200,
+  "width": 1300,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "27b4a276de5d81a7b29a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "LinkTable"
+              }
+            },
+            "Property": "Tipo"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "l",
+              "Entity": "LinkTable",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "l"
+                          }
+                        },
+                        "Property": "Tipo"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Usados'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F6F6F5'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "12D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "613665f3cc26fe25f601",
+      "target": "e052eee231e0ef2820d9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "613665f3cc26fe25f601",
+      "target": "445ddb3149f7a21a790b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "613665f3cc26fe25f601",
+      "target": "b2582d517cda79ef43f3",
+      "type": "DataFilter"
+    },
+    {
+      "source": "613665f3cc26fe25f601",
+      "target": "191c2a35324a817aacfd",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e052eee231e0ef2820d9",
+      "target": "613665f3cc26fe25f601",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e052eee231e0ef2820d9",
+      "target": "b2582d517cda79ef43f3",
+      "type": "DataFilter"
+    },
+    {
+      "source": "e052eee231e0ef2820d9",
+      "target": "191c2a35324a817aacfd",
+      "type": "DataFilter"
+    },
+    {
+      "source": "445ddb3149f7a21a790b",
+      "target": "191c2a35324a817aacfd",
+      "type": "DataFilter"
+    },
+    {
+      "source": "445ddb3149f7a21a790b",
+      "target": "613665f3cc26fe25f601",
+      "type": "DataFilter"
+    },
+    {
+      "source": "445ddb3149f7a21a790b",
+      "target": "e052eee231e0ef2820d9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d694802594a5a09b14b3",
+      "target": "b2582d517cda79ef43f3",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d694802594a5a09b14b3",
+      "target": "445ddb3149f7a21a790b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d694802594a5a09b14b3",
+      "target": "e052eee231e0ef2820d9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "d694802594a5a09b14b3",
+      "target": "613665f3cc26fe25f601",
+      "type": "DataFilter"
+    },
+    {
+      "source": "191c2a35324a817aacfd",
+      "target": "b2582d517cda79ef43f3",
+      "type": "DataFilter"
+    },
+    {
+      "source": "191c2a35324a817aacfd",
+      "target": "445ddb3149f7a21a790b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "191c2a35324a817aacfd",
+      "target": "613665f3cc26fe25f601",
+      "type": "DataFilter"
+    },
+    {
+      "source": "191c2a35324a817aacfd",
+      "target": "e052eee231e0ef2820d9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b2582d517cda79ef43f3",
+      "target": "191c2a35324a817aacfd",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b2582d517cda79ef43f3",
+      "target": "445ddb3149f7a21a790b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b2582d517cda79ef43f3",
+      "target": "e052eee231e0ef2820d9",
+      "type": "DataFilter"
+    },
+    {
+      "source": "b2582d517cda79ef43f3",
+      "target": "613665f3cc26fe25f601",
+      "type": "DataFilter"
+    }
+  ]
+}

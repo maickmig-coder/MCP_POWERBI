@@ -1,74 +1,67 @@
 # FLUJO OPERATIVO — CREACIÓN
 
 ```text
-Solicitud de BI nuevo
-        ↓
-Confirmar que es creación (no modificación ni depuración)
-        ↓
-Confirmar nombre exacto y los dos correos obligatorios
-        ↓
-Crear README histórico y actualizar registro central
-        ↓
-Crear carpeta de trabajo en 01_kiro
-        ↓
-Levantar contexto, finalidad, público, alcance y criterios de aceptación
-        ↓
-Validar que el diccionario de datos está vigente (si no, detener fuentes y solicitarlo)
-        ↓
-Buscar la fuente pedida en el diccionario de datos (tablas de los tableros + catálogo de Athena)
-   ├── Encontrada → presentar ficha; decidir columnas (incluidos datos personales) y filtros de carga
-   ├── Solo en el catálogo → igual, sin filtros de otros BI; conexión con el DSN de Athena conocido
-   ├── Ambigua → mostrar opciones y pedir elección
-   └── No encontrada → solicitar datos no secretos de conexión o esquema (fuente nueva)
-        ↓
-Preparar fuentes en modo simulación (ModoSimulacion · Sim_ / Real_ / Src_)
-        ↓
-Definir fuentes, reglas de negocio y seguridad
-        ↓
-Preguntar: ¿usuario define KPIs o desea propuestas de IA?
-        ↓
-Aprobar definiciones de KPI y fórmulas
-        ↓
-Preguntar: ¿usuario define gráficos o desea propuestas de IA?
-        ↓
-Aprobar páginas, visuales, filtros, navegación e interacciones
-        ↓
-Diseñar modelo semántico, relaciones, calendario, transformaciones y DAX
-        ↓
-Confirmar diseño y alcance antes de construir
-        ↓
-Implementar exclusivamente en la copia Kiro
-        ↓
-Cambiar a conexión real (ModoSimulacion = false) y verificar esquema contra el diccionario
-        ↓
-Validar fuentes, modelo, cifras, seguridad, visuales y actualización
-        ↓
-Ejecutar pruebas de aceptación y revisar integridad/rendimiento
-        ↓
-¿Hay bloqueantes o diferencias críticas?
-   ├── Sí → registrar alerta, bloquear entrega y corregir/aprobar plan
-   └── No → documentar evidencia y decisiones
-        ↓
-Preparar versión/referencia candidata y obtener aceptación
-        ↓
-Guardar versión base en 01_versiones\00_original y censarla (Inicial)
-        ↓
-Actualizar README, registro central y documentación
-        ↓
-Confirmar cierre: Listo para entrega
+FASE 1 · INICIO ............................................................. 5 %
+  Solicitud de BI nuevo → ¿es nuevo? (si parte de uno existente: reclasificar)
+  Nombre exacto + correo de quien diseña + correo del dueño
+  Crear README, levantamiento y fila en el registro central (02_censo)
+  Crear carpeta de trabajo 01_kiro\[BI]
+  Actualizar la guía de filtros y formatos (guia_creacion.py)
+
+FASE 2 · LEVANTAMIENTO ..................................................... 20 %
+  ¿Qué quiere saber el cliente? → preguntas P1, P2…
+  ¿De dónde vienen los datos? (Excel/CSV · DWH Athena · SQL de PSC u otra · otra)
+  ¿KPIs definidos o propuestos desde la base? → aprobar
+  ¿Gráficos definidos o propuestos según cada pregunta? → revisar que sean los adecuados → aprobar
+  Filtros: los da el analista; la IA propone los que existen en la fuente (guía §3) → aprobar
+  Alcance, criterios de aceptación, reglas de negocio
+
+FASE 3 · FUENTES ........................................................... 35 %
+  Excel/CSV ── ruta acordada → encabezados y tipos → parámetro RutaArchivo
+  Athena/SQL ─ diccionario vigente → buscar fuente (tableros + catálogo)
+               ├── Conexión ya usada en otro tablero → replicarla igual
+               ├── Consulta SQL de otro tablero → usar tabla original o quitar sus filtros con decisión
+               ├── Ambigua → mostrar opciones
+               └── No encontrada → fuente nueva (datos no secretos o columnas)
+             → columnas, datos personales y filtros de carga con el analista
+             → modo simulación (ModoSimulacion · Sim_ / Real_ / Src_)
+  Consultas escritas y revisadas por la IA
+
+FASE 4 · MODELO ............................................................ 55 %
+  Tablas, relaciones, calendario, Fecha De Actualización, medidas aprobadas
+
+FASE 5 · PÁGINAS ........................................................... 80 %
+  Header (17 §2) · segmentaciones con ancho calculado (17 §4) · KPIs y gráficos (17 §3, 18)
+
+FASE 6 · VALIDACIÓN TÉCNICA ................................................ 90 %
+  Checklist integral · sin referencias rotas · UTF-8 sin BOM
+  Confirmar con el analista: «¿Damos por terminado el desarrollo para revisarlo juntos?»
+
+FASE 7 · REVISIÓN DEL ANALISTA ............................................. 95 %
+  El analista abre en Power BI Desktop, ingresa credenciales, guarda la conexión,
+  (ModoSimulacion = false si aplica), actualiza y guarda en 01_kiro
+  Verificar esquema real · conciliar cifras · ajustes · aprobación
+
+FASE 8 · VERSIÓN Y CENSO (OBLIGATORIO, NO SE CANCELA) ..................... 100 %
+  Guardar 01_versiones\00_original\[BI]
+  Censo Inicial con el DLC del censo → actualiza el diccionario
+  Ofrecer validación del censo con el dueño
+  README y registro central al 100 % · publicación: la hace el analista
 ```
 
 ## Secuencia obligatoria
 
 1. **Clasificación:** si el BI ya existe y el trabajo lo altera o depura, no continuar como creación.
-2. **Trazabilidad:** solicitar únicamente el correo de quien trabaja/modifica y el correo de quien solicita/es dueño para el control de personas.
-3. **Rutas:** README y trazabilidad en `MCP_POWERBI\02_censo\[Nombre exacto BI]\`; desarrollo en `MCP_POWERBI\01_bi\01_versiones\01_kiro\[Nombre exacto BI]\`.
-4. **CENSO:** marcar `No aplica` el censo del BI nuevo. Si se descubre que se parte de un BI existente, reclasificar la solicitud antes de intervenir.
-5. **Diccionario de datos:** obtener conexiones y esquemas solo del diccionario vigente y construir en modo simulación (`16_diccionario_datos_y_simulacion.md`). No liberar sin verificar la conexión real; no crear objetos en la base de datos; no editar el diccionario.
-6. **Aprobaciones:** no convertir propuestas de IA en requisitos ni construir KPIs/visuales de negocio pendientes de aprobación.
-7. **Validación:** registrar pruebas realizadas y evidencia. No declarar que una prueba pasó si no fue ejecutada.
-8. **Liberación:** no sobrescribir versiones aprobadas; registrar la versión liberada y conservar reversibilidad.
+2. **Trazabilidad:** solo los dos correos; README, levantamiento y registro central en `02_censo`.
+3. **Avance:** informar el porcentaje al cerrar cada fase y cuando la persona lo pregunte; nunca subirlo por estimación.
+4. **Preguntas antes que gráficos:** ningún KPI ni gráfico sin una pregunta del cliente que responda (`18_kpis_y_graficos.md`).
+5. **Origen de los datos:** preguntarlo siempre; Excel por el camino sencillo, Athena/SQL por el diccionario (`16_diccionario_datos_y_simulacion.md`). No crear objetos en la base de datos; no editar el diccionario.
+6. **Conexión:** la IA deja las consultas revisadas; el analista abre, ingresa credenciales, actualiza y guarda. Sin su confirmación la conexión no está verificada.
+7. **Formatos:** posiciones y tamaños de `17_diccionario_formatos.md`; la IA calcula el ancho de cada segmentación.
+8. **Aprobaciones:** no convertir propuestas de IA en requisitos ni construir lo pendiente.
+9. **Validación:** registrar pruebas y evidencia. No declarar que una prueba pasó si no fue ejecutada.
+10. **Cierre:** versión `00_original` + censo `Inicial` obligatorios; sin censo el tablero queda en 95 % «Pendiente de censo».
 
 ## Cierre
 
-El estado `Listo para entrega` solo se permite cuando los criterios de aceptación están satisfechos, las validaciones aplicables se ejecutaron, los bloqueantes están cerrados, la versión entregada está identificada y la documentación quedó actualizada. Los controles no aplicables se justifican.
+`Listo para entrega` (100 %) solo cuando los criterios de aceptación están satisfechos, el analista verificó la conexión y aprobó, la versión `00_original` está guardada, el censo `Inicial` quedó registrado y el README y el registro central están al día. Los controles no aplicables se justifican.

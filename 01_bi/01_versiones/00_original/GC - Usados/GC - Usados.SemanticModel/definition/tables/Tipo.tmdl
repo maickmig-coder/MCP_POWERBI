@@ -1,0 +1,30 @@
+table Tipo
+	isHidden
+	lineageTag: 4db95f66-3cac-4116-bb6e-d10645307b69
+
+	column Origen
+		dataType: string
+		isHidden
+		lineageTag: 3e20ea0a-e2c8-4f48-8c7b-d8d93815edbf
+		summarizeBy: none
+		sourceColumn: Origen
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tipo = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45W8itNLcsvVorViVYKLU5MATFjAQ==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Origen = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Origen", type text}})
+				in
+				    #"Tipo cambiado"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

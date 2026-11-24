@@ -1,0 +1,246 @@
+expression Consignados =
+		let
+		    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("zZtNT9tAEIb/SpQzUrP+zhFFVEICCbVwohzcgNpIbYziwO+vTStS2Tv7zju7ByRCAEWPxutnZndnzf39cuU+DV/ZKiuWZ8v2dVE1w3s+vC73r0/7Y3vYdYubQ/e864a/FdXwbdP27W13GH93w+uubx+7fvlw9peVaVl5DVm5Oq41ZBVqVglZpZZVrSCr0rJKfI21Oi58Hxt1XHi81mpWDlleVzfdvt/92LfbXbcfMTZLJxSHg/EKOsXgsfa6yWO8Wk4xzmYkPcJeF6fB4PTwajjBNDYBp8FgzLt7N7fn4yBkUmnDg5wpURlG5VoUUSTjoyrTjVWljarQW4lQhJkIRdRHhMI1wKfoVHSTnBMIHh+fljTEJyQN8alIj4lPQjoSn350JD7xJpDMpNwEgrPpXbbN+dXVxcLlo+qusBeNjAISDibiFYl5ZWJelZhXJ+Y1iXnrxDxZ6Elu4KlUVtleSeNRssD2qhqPkrW1V9h4lCwrjZI9pVGnCf7LxfXl3fXCNfkbrBGsd8RuSMvE+ud0mHi3VbBMYievDhPvEiqWiZE1HSZeATQ0Ey8I1jQzUng6fYKqR6xxU9CCfkeselPQglJHrINT0IIm22u1goazbG7vWyPHNaWQEWJX9Nv+Y7wHUglcGi7H83wCSKK3pkXiajzPLIBUVLl5fkWHOU8yFCa+QfNUi7/0ecJF3/Rg1iWYM2JoQccTzBkxtKDZCeaMGFpQ5wRzhkzDfYugwhMaccSx/blrl/9Okby9U+I4DrEU3eFcHRcesUIdF2EtjAuPfaWOC19jrWYRq3XIwk6sE46911V7wzlAwWPk9ZPOPq+ZdCxeJ+1N5wCFqJxRsXgNtFfKAAVXov8Pgbftr934qdJJFuMHDTKG57gHF3B8eF9dUPHh8SsZnuJBjYq6Xu7wOMX9aKj4iNMTVXzEwfKURx/JiCbb16mAhEdLtJeuHqK39rVpdEyiq/YKC0h4DhP9tPcvtt3v50Pbj5/KxRM+vZ4aHB6xnMERm6k00ZVpcRWDwzWxZnBYuYbBEY9EpIlO1NjeDIgmifLamwDRJFFZe4GNJomi2jf90SRRT/t53ueXp0O76I+Pw8+V9IAkXkpkFI9oyap4xPZKxcNlrKR4ihZnxQHxFdcUEC/eG4pHHNqpeMSSYcazF9t4lOyxvdzGo2R77QU3HiUbay+58SjZU3vR/fryve2PYyPCZb76nROOIlZFrGcRS/HPAIWWVRBFFrEaYhkL4yJKK4yL6BFAFtFhhSx4H91Ky8J9rhMLpRCs8ieUq8ccyTJfRHpKTFPxRAk93i9THv4A", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"fecha " = _t, Centro = _t, #"Id Centro" = _t, Descripcion = _t, Cantidad = _t, empresa = _t, #"Id Empresa" = _t, Tipo = _t]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"fecha ", type date}, {"Centro", type text}, {"Id Centro", type text}, {"Descripcion", type text}, {"Cantidad", Int64.Type}}),
+		    #"Columna duplicada" = Table.DuplicateColumn(#"Tipo cambiado", "Tipo", "Tipo - Copia"),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columna duplicada",{{"Tipo - Copia", "Marca"}}),
+		    #"Filas filtradas" = Table.SelectRows(#"Columnas con nombre cambiado", each ([Descripcion] = "Consignacion")),
+		    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Filas filtradas",{{"fecha ", "FechaDeCorte"}, {"Centro", "NombreCentro"}, {"Id Centro", "IdCentros"}, {"Descripcion", "DescripcionCompraTipos"}, {"Id Empresa", "IdEmpresas"}, {"empresa", "NombreEmpresa"}, {"Marca", "NombreMarca"}}),
+		    #"Columna duplicada1" = Table.DuplicateColumn(#"Columnas con nombre cambiado1", "NombreMarca", "NombreMarca - Copia"),
+		    #"Columnas con nombre cambiado2" = Table.RenameColumns(#"Columna duplicada1",{{"NombreMarca - Copia", "CaseUnidadNegocio"}, {"Tipo", "Tabla"}}),
+		    #"Valor reemplazado" = Table.ReplaceValue(#"Columnas con nombre cambiado2","Usados","VO",Replacer.ReplaceText,{"Tabla"})
+		in
+		    #"Valor reemplazado"
+	lineageTag: 6de6d82f-3c68-45d4-bce7-0044223b9951
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'Terceros Colombia' =
+		let
+		    Origen = Sql.Database("USCVMCPSCB-10\PSCNOMINABD3", "PSCService_DB", [Query="SELECT#(lf)    'CO' AS Pais,#(lf)    st.Apellido1,  #(lf)    st.Apellido2, #(lf)    st.NifCif AS CodigoEmpleado,#(lf)    st.NifCif AS Documento,#(lf)    st.Nombre AS Nombres,#(lf)    st.Sexo AS Genero,#(lf)    stc.Email AS Email_Corporativo#(lf)FROM PSCService_DB.dbo.spiga_terceros st#(lf)LEFT JOIN PSCService_DB.dbo.spiga_tercerosCorreos stc#(lf)    ON st.PkTerceros = stc.PkFkTerceros;"]),
+		    #"Columna combinada insertada" = Table.AddColumn(Origen, "Combinada", each Text.Combine({[Nombres], " ", [Apellido1]," ", Text.Trim([Apellido2])}), type text),
+		    #"Valor reemplazado" = Table.ReplaceValue(#"Columna combinada insertada","  "," ",Replacer.ReplaceText,{"Combinada"}),
+		    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado","  "," ",Replacer.ReplaceText,{"Combinada"}),
+		    #"Texto recortado" = Table.TransformColumns(#"Valor reemplazado1",{{"Combinada", Text.Trim, type text}}),
+		    #"Filas filtradas" = Table.SelectRows(#"Texto recortado", each [Documento] <> null and [Documento] <> ""),
+		    #"Filas filtradas2" = Table.SelectRows(#"Filas filtradas", each [Combinada] <> null and [Combinada] <> ""),
+		    #"Filas filtradas1" = Table.SelectRows(#"Filas filtradas2", each [Email_Corporativo] <> null and [Email_Corporativo] <> ""),
+		    #"Filas filtradas3" = Table.SelectRows(#"Filas filtradas1", each [CodigoEmpleado] <> null and [CodigoEmpleado] <> ""),
+		    #"Filas filtradas4" = Table.SelectRows(#"Filas filtradas3", each [Email_Corporativo] <> null and [Email_Corporativo] <> ""),
+		    #"Texto recortado1" = Table.TransformColumns(#"Filas filtradas4",{{"Email_Corporativo", Text.Trim, type text}}),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Texto recortado1",{{"CodigoEmpleado", type text}}),
+		    Columnas = Table.SelectColumns(#"Tipo cambiado",{"CodigoEmpleado","Documento","Combinada","Email_Corporativo","Genero"}),
+		    #"Texto en mayúsculas" = Table.TransformColumns(Columnas,{{"Combinada", Text.Upper, type text}}),
+		#"Tildes reemplazadas" =
+		List.Accumulate(
+		    {
+		        {"Á","A"},
+		        {"É","E"},
+		        {"Í","I"},
+		        {"Ó","O"},
+		        {"Ú","U"}
+		    },
+		    #"Texto en mayúsculas",
+		    (state, current) =>
+		        Table.ReplaceValue(
+		            state,
+		            current{0},
+		            current{1},
+		            Replacer.ReplaceText,
+		            {"Combinada"}
+		        )
+		),
+		    #"Dividir columna por delimitador" = Table.SplitColumn(#"Tildes reemplazadas" , "Email_Corporativo", Splitter.SplitTextByDelimiter("@", QuoteStyle.Csv), {"Email_Corporativo.1", "Email_Corporativo.2"}),
+		    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Dividir columna por delimitador",{{"Email_Corporativo.1", type text}, {"Email_Corporativo.2", type text}}),
+		    #"Valor reemplazado2" = Table.ReplaceValue(#"Tipo cambiado1",".","",Replacer.ReplaceText,{"Email_Corporativo.1"}),
+		    #"Personalizada agregada" = Table.AddColumn(#"Valor reemplazado2", "Email_Corporativo", each [Email_Corporativo.1]&"@"&[Email_Corporativo.2]),
+		    #"Columnas quitadas" = Table.RemoveColumns(#"Personalizada agregada",{"Email_Corporativo.1", "Email_Corporativo.2"}),
+		    Personalizado1 = Table.AddColumn(#"Columnas quitadas", "ll", each Text.Combine({[CodigoEmpleado]," ", [Documento]," ",
+		[Combinada], " ", Text.Trim([Email_Corporativo])}), type text),
+		    #"Duplicados quitados" = Table.Distinct(Personalizado1, {"ll"}),
+		    #"Filas filtradas5" = Table.SelectRows(#"Duplicados quitados", each [CodigoEmpleado] <> null and [CodigoEmpleado] <> ""),
+		    #"Filas filtradas6" = Table.SelectRows(#"Filas filtradas5", each [Documento] <> null and [Documento] <> ""),
+		    #"Filas filtradas7" = Table.SelectRows(#"Filas filtradas6", each [Combinada] <> null and [Combinada] <> ""),
+		    #"Filas filtradas8" = Table.SelectRows(#"Filas filtradas7", each [Email_Corporativo] <> null and [Email_Corporativo] <> ""),
+		    #"Columna duplicada" = Table.DuplicateColumn(#"Filas filtradas8", "Combinada", "Combinada - Copia"),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columna duplicada",{{"Combinada - Copia", "Nombre"}}),
+		    #"Personalizada agregada1" = Table.AddColumn(#"Columnas con nombre cambiado", "Pais", each "Colombia")
+		in
+		    #"Personalizada agregada1"
+	lineageTag: 1460f878-00a4-4264-b997-0cfd0f5994c7
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 'Terceros Perú' =
+		let
+		    Origen = Sql.Database("USCVMCPSCB-10\PSCNOMINABD3", "PSCService_DB", [Query="SELECT#(lf)    'PE' AS Pais,#(lf)    stp.Apellido1,  #(lf)    stp.Apellido2, #(lf)CONCAT('P_', stp.NifCif) AS CodigoEmpleado,#(lf)CONCAT('P_', stp.NifCif) AS Documento,#(lf)    stp.Nombre AS Nombres,#(lf)    stcp.Email AS Email_Corporativo#(lf)FROM PSCService_DB.dbo.spiga_Terceros_Peru stp#(lf)LEFT JOIN PSCService_DB.dbo.spiga_tercerosCorreos_Peru stcp#(lf)    ON stp.PkTerceros = stcp.PkFkTerceros;"]),
+		    #"Columna combinada insertada" = Table.AddColumn(Origen, "Combinada", each Text.Combine({[Nombres], " ", [Apellido1]," ", Text.Trim([Apellido2])}), type text),
+		    #"Valor reemplazado" = Table.ReplaceValue(#"Columna combinada insertada","  "," ",Replacer.ReplaceText,{"Combinada"}),
+		    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado","  "," ",Replacer.ReplaceText,{"Combinada"}),
+		    #"Texto recortado" = Table.TransformColumns(#"Valor reemplazado1",{{"Combinada", Text.Trim, type text}}),
+		    #"Filas filtradas" = Table.SelectRows(#"Texto recortado", each [Documento] <> null and [Documento] <> ""),
+		    #"Filas filtradas2" = Table.SelectRows(#"Filas filtradas", each [Combinada] <> null and [Combinada] <> ""),
+		    #"Filas filtradas1" = Table.SelectRows(#"Filas filtradas2", each [Email_Corporativo] <> null and [Email_Corporativo] <> ""),
+		    #"Filas filtradas3" = Table.SelectRows(#"Filas filtradas1", each [CodigoEmpleado] <> null and [CodigoEmpleado] <> ""),
+		    #"Filas filtradas4" = Table.SelectRows(#"Filas filtradas3", each [Email_Corporativo] <> null and [Email_Corporativo] <> ""),
+		    #"Texto recortado1" = Table.TransformColumns(#"Filas filtradas4",{{"Email_Corporativo", Text.Trim, type text}}),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Texto recortado1",{{"CodigoEmpleado", type text}}),
+		    Columnas = Table.SelectColumns(#"Tipo cambiado",{"CodigoEmpleado","Documento","Combinada","Email_Corporativo"}),
+		    #"Texto en mayúsculas" = Table.TransformColumns(Columnas,{{"Combinada", Text.Upper, type text}}),
+		#"Tildes reemplazadas" =
+		List.Accumulate(
+		    {
+		        {"Á","A"},
+		        {"É","E"},
+		        {"Í","I"},
+		        {"Ó","O"},
+		        {"Ú","U"}
+		    },
+		    #"Texto en mayúsculas",
+		    (state, current) =>
+		        Table.ReplaceValue(
+		            state,
+		            current{0},
+		            current{1},
+		            Replacer.ReplaceText,
+		            {"Combinada"}
+		        )
+		),
+		    #"Dividir columna por delimitador" = Table.SplitColumn(#"Tildes reemplazadas" , "Email_Corporativo", Splitter.SplitTextByDelimiter("@", QuoteStyle.Csv), {"Email_Corporativo.1", "Email_Corporativo.2"}),
+		    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Dividir columna por delimitador",{{"Email_Corporativo.1", type text}, {"Email_Corporativo.2", type text}}),
+		    #"Valor reemplazado2" = Table.ReplaceValue(#"Tipo cambiado1",".","",Replacer.ReplaceText,{"Email_Corporativo.1"}),
+		    #"Personalizada agregada" = Table.AddColumn(#"Valor reemplazado2", "Email_Corporativo", each [Email_Corporativo.1]&"@"&[Email_Corporativo.2]),
+		    #"Columnas quitadas" = Table.RemoveColumns(#"Personalizada agregada",{"Email_Corporativo.1", "Email_Corporativo.2"}),
+		    Personalizado1 = Table.AddColumn(#"Columnas quitadas", "ll", each Text.Combine({[CodigoEmpleado]," ", [Documento]," ",
+		[Combinada], " ", Text.Trim([Email_Corporativo])}), type text),
+		    #"Duplicados quitados" = Table.Distinct(Personalizado1, {"ll"}),
+		    #"Filas filtradas5" = Table.SelectRows(#"Duplicados quitados", each [CodigoEmpleado] <> null and [CodigoEmpleado] <> ""),
+		    #"Filas filtradas6" = Table.SelectRows(#"Filas filtradas5", each [Documento] <> null and [Documento] <> ""),
+		    #"Filas filtradas7" = Table.SelectRows(#"Filas filtradas6", each [Combinada] <> null and [Combinada] <> ""),
+		    #"Filas filtradas8" = Table.SelectRows(#"Filas filtradas7", each [Email_Corporativo] <> null and [Email_Corporativo] <> ""),
+		    #"Columna duplicada" = Table.DuplicateColumn(#"Filas filtradas8", "Combinada", "Combinada - Copia"),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columna duplicada",{{"Combinada - Copia", "Nombre"}}),
+		    #"Personalizada agregada1" = Table.AddColumn(#"Columnas con nombre cambiado", "Pais", each "Perú")
+		in
+		    #"Personalizada agregada1"
+	lineageTag: 5c41685f-9147-4ec2-9874-a7953db92927
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression spiga_InventarioVO =
+		let
+		    Origen = PowerPlatform.Dataflows(null),
+		    Workspaces = Origen{[Id="Workspaces"]}[Data],
+		    #"b2ee365d-2f16-431d-a22b-a3d39f915104" = Workspaces{[workspaceId="b2ee365d-2f16-431d-a22b-a3d39f915104"]}[Data],
+		    #"b8a56a41-261b-47ff-8085-1fc406ba92de" = #"b2ee365d-2f16-431d-a22b-a3d39f915104"{[dataflowId="b8a56a41-261b-47ff-8085-1fc406ba92de"]}[Data],
+		    Inventario_VO_ = #"b8a56a41-261b-47ff-8085-1fc406ba92de"{[entity="Inventario_VO",version=""]}[Data],
+		    #"Columnas reordenadas" = Table.ReorderColumns(Inventario_VO_,{"Ano_Periodo", "Mes_Periodo", "FechaDeCorte", "IdEmpresas", "IdCentros", "IdSecciones", "NombreEmpresa", "NombreCentro", "NombreCentro_UDN", "CodCentro_UDN", "IdMarcas", "IdGamas", "NombreMarca", "NombreGama", "vin", "DescripcionCompraEstados", "Llave", "ECS", "CaseUnidadNegocio", "UsoDestino", "valorCompra", "NombreModelo", "UltimaUbicacionVN", "UbicacionVNFechaInventario", "FechaFactura", "Dias", "Edad", "pacto", "NuevaUbicacionReserva"}),
+		    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columnas reordenadas",{{"vin", "VIN"}}),
+		    #"Columnas reordenadas1" = Table.ReorderColumns(#"Columnas con nombre cambiado",{"Ano_Periodo", "Mes_Periodo", "FechaDeCorte", "VIN", "NombreEmpresa", "IdEmpresas", "IdCentros", "IdSecciones", "NombreCentro", "NombreCentro_UDN", "CodCentro_UDN", "IdMarcas", "IdGamas", "NombreMarca", "NombreGama", "DescripcionCompraEstados", "Llave", "ECS", "CaseUnidadNegocio", "UsoDestino", "valorCompra", "NombreModelo", "UltimaUbicacionVN", "UbicacionVNFechaInventario", "FechaFactura", "Dias", "Edad", "pacto", "NuevaUbicacionReserva"}),
+		    #"Columnas quitadas" = Table.RemoveColumns(#"Columnas reordenadas1",{"NombreCentro"}),
+		    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Columnas quitadas",{{"NombreCentro_UDN", "NombreCentro"}}),
+		    #"Columnas reordenadas2" = Table.ReorderColumns(#"Columnas con nombre cambiado1",{"Ano_Periodo", "Mes_Periodo", "FechaDeCorte", "VIN", "NombreEmpresa", "IdEmpresas", "IdCentros", "CodCentro_UDN", "IdSecciones", "NombreCentro", "NombreModelo", "IdMarcas", "IdGamas", "NombreMarca", "NombreGama", "DescripcionCompraEstados", "Llave", "ECS", "CaseUnidadNegocio", "UsoDestino", "valorCompra", "UltimaUbicacionVN", "UbicacionVNFechaInventario", "FechaFactura", "Dias", "Edad", "pacto", "NuevaUbicacionReserva"}),
+		    #"Columnas quitadas1" = Table.RemoveColumns(#"Columnas reordenadas2",{"IdCentros"}),
+		    #"Columnas con nombre cambiado2" = Table.RenameColumns(#"Columnas quitadas1",{{"CodCentro_UDN", "IdCentros"}}),
+		    #"Columnas reordenadas3" = Table.ReorderColumns(#"Columnas con nombre cambiado2",{"Ano_Periodo", "Mes_Periodo", "FechaDeCorte", "VIN", "NombreEmpresa", "IdEmpresas", "IdCentros", "IdSecciones", "NombreCentro", "NombreModelo", "valorCompra", "IdGamas", "NombreMarca", "IdMarcas", "NombreGama", "DescripcionCompraEstados", "Llave", "ECS", "CaseUnidadNegocio", "UsoDestino", "UltimaUbicacionVN", "UbicacionVNFechaInventario", "FechaFactura", "Dias", "Edad", "pacto", "NuevaUbicacionReserva"}),
+		    #"Columnas quitadas2" = Table.RemoveColumns(#"Columnas reordenadas3",{"Llave", "ECS", "UsoDestino", "UltimaUbicacionVN", "UbicacionVNFechaInventario", "NuevaUbicacionReserva"}),
+		    #"Columnas reordenadas4" = Table.ReorderColumns(#"Columnas quitadas2",{"Ano_Periodo", "Mes_Periodo", "FechaDeCorte", "VIN", "NombreEmpresa", "IdEmpresas", "IdCentros", "IdSecciones", "NombreCentro", "NombreModelo", "valorCompra", "IdGamas", "CaseUnidadNegocio", "NombreMarca", "IdMarcas", "NombreGama", "DescripcionCompraEstados", "FechaFactura", "Dias", "Edad", "pacto"}),
+		    #"Columnas quitadas3" = Table.RemoveColumns(#"Columnas reordenadas4",{"NombreMarca"}),
+		    #"Columnas con nombre cambiado3" = Table.RenameColumns(#"Columnas quitadas3",{{"CaseUnidadNegocio", "NombreMarca"}}),
+		    #"Personalizada agregada" = Table.AddColumn(#"Columnas con nombre cambiado3", "Facturado", each "Inventario VO"),
+		    #"Columnas con nombre cambiado4" = Table.RenameColumns(#"Personalizada agregada",{{"valorCompra", "TotalVenta"}}),
+		    #"Columnas quitadas4" = Table.RemoveColumns(#"Columnas con nombre cambiado4",{"DescripcionCompraEstados"}),
+		    #"Final del mes calculado" = Table.TransformColumns(#"Columnas quitadas4",{{"FechaDeCorte", Date.EndOfMonth, type datetime}}),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Final del mes calculado",{{"FechaDeCorte", type date}})
+		
+		in
+		    #"Tipo cambiado"
+	lineageTag: dbadc198-26a9-446e-a77f-1ec557d63120
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression spiga_FacturadosNoEntregadosVO =
+		let
+		    Origen = Sql.Databases("USCVMCPSCB-10\PSCNOMINABD3"),
+		    PSCService_DB = Origen{[Name="PSCService_DB"]}[Data],
+		    dbo_spiga_FacturadosNoEntregadosVO = PSCService_DB{[Schema="dbo",Item="spiga_FacturadosNoEntregadosVO"]}[Data],
+		    #"Otras columnas quitadas" = Table.SelectColumns(dbo_spiga_FacturadosNoEntregadosVO,{"Ano_Periodo", "Mes_Periodo", "FechaDeCorte", "IdEmpresas", "IdCentros", "FacturaCompra", "VIN", "NombreMarca", "IdGamas", "NombreGama", "NombreModelo", "DescripcionCompraTipos", "NombreCentro", "IdSecciones", "DiasAntiguedadStock", "TotalVenta", "FechaFacturaCompra"}),
+		    #"Columnas reordenadas" = Table.ReorderColumns(#"Otras columnas quitadas",{"Ano_Periodo", "Mes_Periodo", "FechaDeCorte", "IdEmpresas", "VIN", "NombreMarca", "NombreGama", "NombreCentro", "DiasAntiguedadStock", "FacturaCompra", "FechaFacturaCompra"}),
+		    #"Personalizada agregada" = Table.AddColumn(#"Columnas reordenadas", "Personalizado", each Sql.Database("USCVMCPSCB-10\PSCNOMINABD3", "PSCService_DB", [Query="SELECT Ano_Periodo, Mes_Periodo, VIN, IdGamas, NombreCentro, Descripcioncompratipos, TotalVenta,NombreMarca, NombreGama, IdEmpresas,IdSecciones, IdCentros, Datefromparts(year(FechaDeCorte),month(FechaDeCorte),day(FechaDeCorte)) FechaDeCorte,#(lf)FechaFacturaCompra,
+		DATEDIFF(d,FechaFacturaCompra,GETDATE()) AS Dias,#(lf)Edad = CASE#(lf)#(tab)WHEN DATEDIFF(d,FechaFacturaCompra,GETDATE()) > 90 THEN '>90'#(lf)#(lf)#(tab)#(tab)WHEN DATEDIFF(d,FechaFacturaCompra,GETDATE()) > 60 THEN '61-90'#(lf)#(lf)#(tab)#(tab)#(tab)WHEN DATEDIFF(d,FechaFacturaCompra,GETDATE()) > 60 THEN '61-90'#(lf)#(lf)#(tab)#(tab)#(tab)#(tab)WHEN DATEDIFF(d,FechaFacturaCompra,GETDATE()) > 30 THEN '31-60'#(lf)#(tab)#(tab)#(tab)#(tab)WHEN DATEDIFF(d,FechaFacturaCompra,GETDATE()) >= 0 THEN '0-30'#(lf)#(tab)#(tab)#(tab)#(tab)ELSE '<0'#(lf)END #(lf)FROM [PSCService_DB].[dbo].[spiga_FacturadosNoEntregadosVO]"])),
+		    Personalizado = #"Personalizada agregada"{0}[Personalizado],
+		    #"Literal insertado" = Table.AddColumn(Personalizado, "Facturado", each "No Facturado VO", type text),
+		    #"Valor reemplazado" = Table.ReplaceValue(#"Literal insertado","No Facturado VO","Facturados No Entregados VO",Replacer.ReplaceText,{"Facturado"}),
+		    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado","Clientes Externos","Consigna",Replacer.ReplaceText,{"Descripcioncompratipos"}),
+		    #"Filas filtradas" = Table.SelectRows(#"Valor reemplazado1", each not Text.StartsWith([Descripcioncompratipos], "Consi")),
+		    #"Filas filtradas1" = Table.SelectRows(#"Filas filtradas", each not Text.Contains([Descripcioncompratipos], "Fuera")),
+		    #"Filas filtradas2" = Table.SelectRows(#"Filas filtradas1", each Text.StartsWith([NombreCentro], "VO")),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Filas filtradas2",{{"FechaDeCorte", type date}}),
+		    #"Final del mes calculado" = Table.TransformColumns(#"Tipo cambiado",{{"FechaDeCorte", Date.EndOfMonth, type date}})
+		in
+		    #"Final del mes calculado"
+	lineageTag: eaf3ff4a-19d7-4c46-abdc-cc8a59530737
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 2025 =
+		let
+		    Origen = SharePoint.Files("https://casatoro2.sharepoint.com/sites/BellpiData/", [ApiVersion = 15]),
+		    #"Filas filtradas" = Table.SelectRows(Origen, each Text.Contains([Name], "Finandina")),
+		    #"Finandina xlsx_https://casatoro2 sharepoint com/sites/BellpiData/Documentos compartidos/Fuentes de datos/" = #"Filas filtradas"{[Name="Finandina.xlsx",#"Folder Path"="https://casatoro2.sharepoint.com/sites/BellpiData/Documentos compartidos/Fuentes de datos/"]}[Content],
+		    #"Libro de Excel importado" = Excel.Workbook(#"Finandina xlsx_https://casatoro2 sharepoint com/sites/BellpiData/Documentos compartidos/Fuentes de datos/"),
+		    BD2_Sheet = #"Libro de Excel importado"{[Item="BD2",Kind="Sheet"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(BD2_Sheet, [PromoteAllScalars=true]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"CONSECUTIVO", Int64.Type}, {"AÑO MI", Int64.Type}, {"MES MI", Int64.Type}, {"DIA MI", Int64.Type}, {"TRIMESTRE", type text}, {"CLASE", type text}, {"CARROCERIA", type text}, {"MARCA", type text}, {"MARCA SIMPLE", type text}, {"LINEA", type any}, {"MODELO", Int64.Type}, {"SERVICIO", type text}, {"ORIGEN", type text}, {"COLOR", type text}, {"SEGMENTO", type text}, {"CILINDRAJE", Int64.Type}, {"CANTIDAD EJES", Int64.Type}, {"PUERTAS", Int64.Type}, {"PASAJEROS SENTADOS", Int64.Type}, {"CAPACIDAD CARGA", Int64.Type}, {"DEPARTAMENTO", type text}, {"MUNICIPIO", type text}, {"REGIONAL", type text}, {"MES", type text}, {"FECHA", type date}, {"ENTIDAD", type text}, {"FINANCIACIÓN", type text}, {"FECHA FINAL", type date}, {"ENTIDAD  2", type text}, {"ESTADO VEHICULO", type text}, {"TIPO CREDITO", type text}, {"GMICA", type text}, {"CIUDAD RESIDENCIA DEL PROPIETARIO", type text}, {"COMBUSTIBLE ", type text}, {"RAZON SOCIAL", type text}, {"FINANCIACIÓN1", type text}, {"REGIONAL ANGELA DUQUE", type text}, {"MERCADO OBJETIVO ANGELA DUQUE ", type text}, {"MERCADO OBJ", type text}, {"Tipo", Int64.Type}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: 64865e77-1b91-4177-8a46-1f868a0cb21f
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 2026 =
+		let
+		    Origen = SharePoint.Files("https://casatoro2.sharepoint.com/sites/BellpiData/", [ApiVersion = 15]),
+		    #"Filas filtradas" = Table.SelectRows(Origen, each Text.Contains([Name], "Finandina")),
+		    #"Finandina xlsx_https://casatoro2 sharepoint com/sites/BellpiData/Documentos compartidos/Fuentes de datos/" = #"Filas filtradas"{[Name="Finandina.xlsx",#"Folder Path"="https://casatoro2.sharepoint.com/sites/BellpiData/Documentos compartidos/Fuentes de datos/"]}[Content],
+		    #"Libro de Excel importado" = Excel.Workbook(#"Finandina xlsx_https://casatoro2 sharepoint com/sites/BellpiData/Documentos compartidos/Fuentes de datos/"),
+		    BD3_Sheet = #"Libro de Excel importado"{[Item="BD3",Kind="Sheet"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(BD3_Sheet, [PromoteAllScalars=true]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"CONSECUTIVO", Int64.Type}, {"AÑO MI", Int64.Type}, {"MES MI", Int64.Type}, {"DIA MI", Int64.Type}, {"TRIMESTRE", type text}, {"CLASE", type text}, {"CARROCERIA", type text}, {"MARCA", type text}, {"MARCA SIMPLE", type text}, {"LINEA", type any}, {"MODELO", Int64.Type}, {"SERVICIO", type text}, {"ORIGEN", type any}, {"COLOR", type text}, {"SEGMENTO", type text}, {"CILINDRAJE", Int64.Type}, {"CANTIDAD EJES", Int64.Type}, {"PUERTAS", Int64.Type}, {"PASAJEROS SENTADOS", Int64.Type}, {"CAPACIDAD CARGA", Int64.Type}, {"DEPARTAMENTO", type text}, {"MUNICIPIO", type text}, {"REGIONAL", type text}, {"MES", type text}, {"FECHA", type date}, {"ENTIDAD", type text}, {"FINANCIACIÓN", type text}, {"FECHA FINAL", type date}, {"ENTIDAD  2", type text}, {"ESTADO VEHICULO", type text}, {"TIPO CREDITO", type text}, {"GMICA", type text}, {"CIUDAD RESIDENCIA DEL PROPIETARIO", type any}, {"COMBUSTIBLE ", type text}, {"RAZON SOCIAL", type text}, {"FINANCIACIÓN1", type text}, {"REGIONAL ANGELA DUQUE", type text}, {"MERCADO OBJETIVO ANGELA DUQUE ", type text}, {"MERCADO OBJ", type text}, {"Tipo", Int64.Type}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: 2b366c0b-b22a-46ac-b4a6-3533f1928300
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
+expression 2024 =
+		let
+		    Origen = SharePoint.Files("https://casatoro2.sharepoint.com/sites/BellpiData/", [ApiVersion = 15]),
+		    #"Filas filtradas" = Table.SelectRows(Origen, each Text.Contains([Name], "Finandina")),
+		    #"Finandina xlsx_https://casatoro2 sharepoint com/sites/BellpiData/Documentos compartidos/Fuentes de datos/" = #"Filas filtradas"{[Name="Finandina.xlsx",#"Folder Path"="https://casatoro2.sharepoint.com/sites/BellpiData/Documentos compartidos/Fuentes de datos/"]}[Content],
+		    #"Libro de Excel importado" = Excel.Workbook(#"Finandina xlsx_https://casatoro2 sharepoint com/sites/BellpiData/Documentos compartidos/Fuentes de datos/"),
+		    BD1_Sheet = #"Libro de Excel importado"{[Item="BD1",Kind="Sheet"]}[Data],
+		    #"Encabezados promovidos" = Table.PromoteHeaders(BD1_Sheet, [PromoteAllScalars=true]),
+		    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"CONSECUTIVO", Int64.Type}, {"AÑO MI", Int64.Type}, {"MES MI", Int64.Type}, {"DIA MI", Int64.Type}, {"TRIMESTRE", type text}, {"CLASE", type text}, {"CARROCERIA", type text}, {"MARCA", type text}, {"MARCA SIMPLE", type text}, {"LINEA", type any}, {"MODELO", Int64.Type}, {"SERVICIO", type text}, {"ORIGEN", type any}, {"COLOR", type text}, {"SEGMENTO", type text}, {"CILINDRAJE", Int64.Type}, {"CANTIDAD EJES", Int64.Type}, {"PUERTAS", Int64.Type}, {"PASAJEROS SENTADOS", Int64.Type}, {"CAPACIDAD CARGA", Int64.Type}, {"DEPARTAMENTO", type text}, {"MUNICIPIO", type text}, {"REGIONAL", type text}, {"MES", type text}, {"FECHA", type date}, {"ENTIDAD", type text}, {"FINANCIACIÓN", type text}, {"FECHA FINAL", type date}, {"ENTIDAD  2", type text}, {"ESTADO VEHICULO", type text}, {"TIPO CREDITO", type text}, {"GMICA", type text}, {"CIUDAD RESIDENCIA DEL PROPIETARIO", type any}, {"COMBUSTIBLE ", type text}, {"RAZON SOCIAL", type text}, {"FINANCIACIÓN1", type text}, {"REGIONAL ANGELA DUQUE", type text}, {"MERCADO OBJETIVO ANGELA DUQUE ", type text}, {"MERCADO OBJ", type text}, {"Tipo", Int64.Type}})
+		in
+		    #"Tipo cambiado"
+	lineageTag: 6701bc77-ff37-43bb-8471-09021fe2cec7
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

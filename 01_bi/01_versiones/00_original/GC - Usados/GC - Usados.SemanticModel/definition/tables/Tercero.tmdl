@@ -1,0 +1,171 @@
+table Tercero
+	lineageTag: cafb4511-f5e3-43b8-90e2-98026116e14f
+
+	column Llave
+		lineageTag: d8347241-7960-46ba-9e87-c0aa4980df20
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Llave]
+
+		annotation SummarizationSetBy = Automatic
+
+	column P1 = FIND("|",[Llave])
+		formatString: 0
+		lineageTag: f5365693-8d77-44da-9bd3-3b7b150536f7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column T = LEN([Llave])
+		formatString: 0
+		lineageTag: 91a3f89f-4f1d-48cc-ad59-1e3d6b29521a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sexo =
+			
+			var Genero =COALESCE(
+			    LOOKUPVALUE(Terceros[Genero],Terceros[NifCif],Tercero[Nit]),
+			If([Tercero]<>BLANK(),CALCULATE(MAX(Terceros[Genero]),FILTER(Terceros,UPPER(Terceros[Combinada])=UPPER([tercero])))),
+			CALCULATE(MAX(Terceros[Genero]),FILTER(Terceros,Terceros[PkTerceros]=Tercero[nit])),
+			"N/A")
+			RETURN IF(Genero = "H"||Genero = "M"||Genero = "F",Genero,"N/A")
+		lineageTag: bd96aac2-76a3-411d-bf15-cdcf08ecd3a9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Genero = IF([Sexo]="H","Hombre",IF([Sexo]="M"||[Sexo]="F","Mujer","N/A"))
+		lineageTag: c3d0cdb4-25e0-4225-a455-1717666c4202
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Entregas =
+			
+			CALCULATE(SUM(entregas_totales[cantidad]),FILTER(entregas_totales,[Llave Tercero]='Tercero'[Llave]))
+			----CALCULATE(SUM(FacturadosNoEntregadosVN_VO[cantidad]),FILTER(FacturadosNoEntregadosVN_VO,[Llave Tercero]='Tercero'[Llave]))
+		formatString: 0
+		lineageTag: 4996f246-6f35-49a0-b2ba-cd8ac7cfef4a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recurrencia =
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Entregas]) , "N/A",
+			    [Entregas] =1 , "Sin recurrencia (1 Entrega)",
+			    [Entregas] <= 3, "Poco recurrente (2-3 Entregas)",
+			 --- [Entregas] <= 20, "Ocasional (11-20 Entregas)",
+			    [Entregas] <= 5, "Recurrente (4-5 Entregas)",
+			    [Entregas] > 5, "Muy recurrente (Más de 5 Entregas)"
+			)
+		lineageTag: 0b87414d-1f11-4d93-b966-711a46a72d76
+		summarizeBy: none
+		sortByColumn: 'Orden Recurrencia'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orden Recurrencia' =
+			
+			SWITCH(
+			    TRUE(),
+			    ISBLANK([Entregas]) , "a",
+			    [Entregas] =1 , "b",
+			    [Entregas] <= 3, "c",
+			 --- [Entregas] <= 20, "Ocasional (11-20 Entregas)",
+			    [Entregas] <= 5, "d",
+			    [Entregas] > 5, "e"
+			)
+		lineageTag: 12a15833-b055-4a37-bc13-8d90151573df
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Días Entre Visitas' =
+			
+			VAR MinEntregas = CALCULATE(min(entregas_totales[fechaentregacliente]),FILTER(entregas_totales,[Llave Tercero]='Tercero'[Llave]))
+			VAR MaxEntregas = CALCULATE(max(entregas_totales[fechaentregacliente]),FILTER(entregas_totales,[Llave Tercero]='Tercero'[Llave]))
+			---VAR MinFact = CALCULATE(min(FacturadosNoEntregadosVN_VO[Fecha nueva]),FILTER(FacturadosNoEntregadosVN_VO,[Llave Tercero]='Tercero'[Llave]))
+			---VAR MaxFact = CALCULATE(max(FacturadosNoEntregadosVN_VO[Fecha nueva]),FILTER(FacturadosNoEntregadosVN_VO,[Llave Tercero]='Tercero'[Llave]))
+			VAR minm = MinEntregas --- COALESCE(MIN(MinEntregas,MinFact),MinEntregas,MinFact)
+			VAR maxm = MaxEntregas---COALESCE(MAX(MaxEntregas,MaxFact),MaxEntregas,MaxFact)
+			RETURN IF([Recurrencia]="Sin recurrencia (1 Entrega)",BLANK(),DATEDIFF(MinM,maxm,DAY))
+		formatString: 0
+		lineageTag: f067327b-e2c7-4b57-9576-91eb0fb980ac
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Promedio Días' = [Días Entre Visitas]/[Visitas]
+		formatString: 0
+		lineageTag: 7c188026-4436-4fc8-ab21-ea11c0a05b36
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Nit = MID([Llave],1,[P1]-1)
+		lineageTag: 46b02ab4-f144-4865-8b7c-ae4dc30e0d70
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tercero = MID([Llave],[P1]+1,[T]-1)
+		lineageTag: b0901ef8-d185-440a-848a-60fbeef01287
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Última Visita a Hoy' =
+			
+			VAR MaxEntregas = CALCULATE(max(entregas_totales[fechaentregacliente]),FILTER(entregas_totales,[Llave Tercero]='Tercero'[Llave]))
+			---VAR MaxFact = CALCULATE(max(FacturadosNoEntregadosVN_VO[Fecha nueva]),FILTER(FacturadosNoEntregadosVN_VO,[Llave Tercero]='Tercero'[Llave]))
+			VAR maxm = MaxEntregas ----COALESCE(MAX(MaxEntregas,MaxFact),MaxEntregas,MaxFact)
+			RETURN DATEDIFF(maxm,TODAY(),MONTH)
+		formatString: 0
+		lineageTag: d6dfbb98-65d4-4d26-a4b1-9d6955030b05
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Visitas =
+			
+			CALCULATE(DISTINCTCOUNTNOBLANK(entregas_totales[fechaentregacliente]),FILTER(entregas_totales,[Llave Tercero]='Tercero'[Llave]))
+		formatString: #,0
+		lineageTag: 130d22b1-4f16-4680-9bc8-21bcf83e383d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Clases =
+			
+			var Genero =COALESCE(
+			    LOOKUPVALUE(Terceros[FkTerceroClases],Terceros[NifCif],Tercero[Nit]),
+			If([Tercero]<>BLANK(),CALCULATE(MAX(Terceros[FkTerceroClases]),FILTER(Terceros,UPPER(Terceros[Combinada])=UPPER([tercero])))),
+			CALCULATE(MAX(Terceros[FkTerceroClases]),FILTER(Terceros,Terceros[PkTerceros]=Tercero[nit])),
+			"N/A")
+			RETURN COALESCE(Genero ,"N/A")
+		lineageTag: c55af552-7049-4c85-9d7a-2d3f6a3ade3f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tipo Tercero' = IF([Clases]="2","Empresa",IF([Clases]="1","Persona",[Clases]))
+		lineageTag: e43d1be6-d9b7-4899-90ea-b02785f66716
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tercero = calculated
+		mode: import
+		source =
+				DISTINCT(SELECTCOLUMNS(entregas_totales,"Llave",[Llave Tercero]))
+				----,SELECTCOLUMNS(FacturadosNoEntregadosVN_VO,"Llave",[Llave Tercero])))
+
+	annotation PBI_Id = 412dfb3ba3fc4718bbd5e764b7430efe
+

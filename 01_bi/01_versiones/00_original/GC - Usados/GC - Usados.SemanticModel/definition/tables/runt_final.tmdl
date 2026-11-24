@@ -1,0 +1,622 @@
+table runt_final
+	lineageTag: 16bc42c6-e56b-4e92-b2e1-9c584f28987c
+
+	column CONSECUTIVO
+		dataType: int64
+		formatString: 0
+		lineageTag: 94464ec0-1871-4c60-a410-4fc53a1963b2
+		summarizeBy: sum
+		sourceColumn: CONSECUTIVO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AÑO MI'
+		dataType: int64
+		formatString: 0
+		lineageTag: 38b9609c-13ec-44f5-8faf-01dbe654c991
+		summarizeBy: sum
+		sourceColumn: AÑO MI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MES MI'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5264f3fb-afc7-4bde-9f98-2b6757d6ba98
+		summarizeBy: sum
+		sourceColumn: MES MI
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASE
+		dataType: string
+		lineageTag: dbf1a8f1-a477-4673-8d7e-ec34531a1b5f
+		summarizeBy: none
+		sourceColumn: CLASE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CARROCERIA
+		dataType: string
+		lineageTag: b7c6ea79-2f3a-4019-8968-a05974f66cf5
+		summarizeBy: none
+		sourceColumn: CARROCERIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column MARCA
+		dataType: string
+		lineageTag: 0c955f75-881d-4e77-b85b-aa8e569e0044
+		summarizeBy: none
+		sourceColumn: MARCA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MARCA OTRAS'
+		dataType: string
+		lineageTag: bfbd413f-b408-44b1-8591-7aff1a48a0b9
+		summarizeBy: none
+		sourceColumn: MARCA OTRAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column LINEA
+		dataType: string
+		lineageTag: a3b1c319-aff8-4e53-ab69-756c2458bd07
+		summarizeBy: none
+		sourceColumn: LINEA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'LINEA CONSOLIDAD'
+		dataType: string
+		lineageTag: 5a0cc6b1-d40a-4e05-ab33-f66e71768e85
+		summarizeBy: none
+		sourceColumn: LINEA CONSOLIDAD
+
+		annotation SummarizationSetBy = Automatic
+
+	column MODELO
+		dataType: int64
+		formatString: 0
+		lineageTag: 1dda95ac-ef5f-4147-8835-1c2dec899b61
+		summarizeBy: sum
+		sourceColumn: MODELO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SERVICIO
+		dataType: string
+		lineageTag: f57846ad-ab83-4f09-ad0a-ef5b1038111b
+		summarizeBy: none
+		sourceColumn: SERVICIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column NACIONAL/IMPORTADO
+		dataType: string
+		lineageTag: 05013dfd-1e6f-41f4-98e7-7369f49824d5
+		summarizeBy: none
+		sourceColumn: NACIONAL/IMPORTADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column COLOR
+		dataType: string
+		lineageTag: 185e5174-1b9a-4a86-ac2f-ae4a86f48f5e
+		summarizeBy: none
+		sourceColumn: COLOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEGMENTO
+		dataType: string
+		lineageTag: cc4525fa-16ba-47b2-bb91-0016f5c72ba8
+		summarizeBy: none
+		sourceColumn: SEGMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUB-SEGMENTOS
+		dataType: string
+		lineageTag: c95a417a-38d7-4144-891f-067bea7550d4
+		summarizeBy: none
+		sourceColumn: SUB-SEGMENTOS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CILINDRAJE
+		dataType: string
+		lineageTag: 42b6d160-ddbe-4c6d-b064-5a3341b36ffb
+		summarizeBy: none
+		sourceColumn: CILINDRAJE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CANTIDAD EJES'
+		dataType: string
+		lineageTag: c11d78cf-8457-484a-87d4-b81a4a0d304c
+		summarizeBy: none
+		sourceColumn: CANTIDAD EJES
+
+		annotation SummarizationSetBy = Automatic
+
+	column PUERTAS
+		dataType: string
+		lineageTag: 91c1eb7d-d41c-4d66-830a-59cea4318481
+		summarizeBy: none
+		sourceColumn: PUERTAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PASAJEROS SENTADOS'
+		dataType: string
+		lineageTag: 949a1382-45eb-432a-82c3-b0137da97945
+		summarizeBy: none
+		sourceColumn: PASAJEROS SENTADOS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CAPACIDAD CARGA'
+		dataType: string
+		lineageTag: 89aba06d-eb84-4f84-9f55-5ac0c1f33693
+		summarizeBy: none
+		sourceColumn: CAPACIDAD CARGA
+
+		annotation SummarizationSetBy = Automatic
+
+	column PESO
+		dataType: string
+		lineageTag: c87bf2ed-5ad4-4d6b-8d4d-ba0af70f3b88
+		summarizeBy: none
+		sourceColumn: PESO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DEPARTAMENTO
+		dataType: string
+		lineageTag: d443506a-7208-4a5d-9b2f-d61f8f937f8f
+		summarizeBy: none
+		sourceColumn: DEPARTAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGION
+		dataType: string
+		lineageTag: 4b0a6446-ee7e-487e-975d-fc5c91510dbd
+		summarizeBy: none
+		sourceColumn: REGION
+
+		annotation SummarizationSetBy = Automatic
+
+	column MINICIPIO/CIUDAD
+		dataType: string
+		lineageTag: d0d540e4-1273-4154-9f68-6a474269063d
+		summarizeBy: none
+		sourceColumn: MINICIPIO/CIUDAD
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMBUSTIBLE
+		dataType: string
+		lineageTag: f5724905-0a52-40c5-91bd-db3cbe0a6aaf
+		summarizeBy: none
+		sourceColumn: COMBUSTIBLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'COMBUST NEV'
+		dataType: string
+		lineageTag: 391ab985-39ac-447b-b168-22ba51909eeb
+		summarizeBy: none
+		sourceColumn: COMBUST NEV
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO MATRICULA'
+		dataType: string
+		lineageTag: 77e8a81d-9478-409a-bc05-ed69a631bf3a
+		summarizeBy: none
+		sourceColumn: TIPO MATRICULA
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRENDA(SI/NO)
+		dataType: string
+		lineageTag: 65524af9-39a6-4ac8-85cb-62a9db9b512f
+		summarizeBy: none
+		sourceColumn: PRENDA(SI/NO)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NOMBRE ENTIDAD PRENDA'
+		dataType: string
+		lineageTag: 2c67b17c-40e6-4a3f-8491-8ccf6e35018b
+		summarizeBy: none
+		sourceColumn: NOMBRE ENTIDAD PRENDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CIUDAD RESIDENCIA PROPIETARIO'
+		dataType: string
+		lineageTag: e8af6e62-e8ac-41ad-9841-a0856b755369
+		summarizeBy: none
+		sourceColumn: CIUDAD RESIDENCIA PROPIETARIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MODALIDAD TRANSPORTE'
+		dataType: string
+		lineageTag: 52128a2b-73f2-4c90-a879-7ae3a5b4e382
+		summarizeBy: none
+		sourceColumn: MODALIDAD TRANSPORTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column A/C
+		dataType: string
+		lineageTag: cb8d502b-ab55-4275-a0c0-133257c1cfd4
+		summarizeBy: none
+		sourceColumn: A/C
+
+		annotation SummarizationSetBy = Automatic
+
+	column AIRBAGS
+		dataType: string
+		lineageTag: 54d60b62-c24d-433c-b31e-f03b302955ed
+		summarizeBy: none
+		sourceColumn: AIRBAGS
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRANSMISION
+		dataType: string
+		lineageTag: 642de9ca-aeb1-4438-8e17-0e3de508bd98
+		summarizeBy: none
+		sourceColumn: TRANSMISION
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NIVEL EMISIONES'
+		dataType: string
+		lineageTag: 5e254406-2d7c-4695-a14f-da1aa84910cc
+		summarizeBy: none
+		sourceColumn: NIVEL EMISIONES
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO ASPIRACION'
+		dataType: string
+		lineageTag: eea13c3a-ff2b-41fe-8381-2f895085e3b1
+		summarizeBy: none
+		sourceColumn: TIPO ASPIRACION
+
+		annotation SummarizationSetBy = Automatic
+
+	column APOYACABEZAS
+		dataType: string
+		lineageTag: de327f8c-e422-4efe-8e86-82260c6e9a24
+		summarizeBy: none
+		sourceColumn: APOYACABEZAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO FRENO'
+		dataType: string
+		lineageTag: 84244707-9f44-453d-baf8-87c1c73de03e
+		summarizeBy: none
+		sourceColumn: TIPO FRENO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO TRACCION'
+		dataType: string
+		lineageTag: 3d963094-5517-441c-9233-b5bfe6d1f816
+		summarizeBy: none
+		sourceColumn: TIPO TRACCION
+
+		annotation SummarizationSetBy = Automatic
+
+	column LEASING
+		dataType: string
+		lineageTag: 64d7dc2e-d24e-4d3d-a795-54ea7b104c5c
+		summarizeBy: none
+		sourceColumn: LEASING
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NOMBRE ENTIDAD LEASING'
+		dataType: string
+		lineageTag: c89acf44-46f0-421f-a5f8-05ffb3621436
+		summarizeBy: none
+		sourceColumn: NOMBRE ENTIDAD LEASING
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NIT LEASING'
+		dataType: string
+		lineageTag: e723620b-347a-435e-bfb4-97d5d7b2d9df
+		summarizeBy: none
+		sourceColumn: NIT LEASING
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACREEDOR
+		dataType: string
+		lineageTag: bdebe3dc-a91d-4723-aa10-185edd922bbf
+		summarizeBy: none
+		sourceColumn: ACREEDOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NOMBRE ASEGURADORA'
+		dataType: string
+		lineageTag: 3bef00d7-538d-4250-bf3a-faea56649cf2
+		summarizeBy: none
+		sourceColumn: NOMBRE ASEGURADORA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CLARABOYA SUNROOF'
+		dataType: string
+		lineageTag: 6ff3ca41-f494-4c25-85e2-ad9d25ce1533
+		summarizeBy: none
+		sourceColumn: CLARABOYA SUNROOF
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'IDENTIFICADOR COMBUSTIBLE'
+		dataType: string
+		lineageTag: 8132d302-8d25-4ab7-89c6-78f9a3c7d64a
+		summarizeBy: none
+		sourceColumn: IDENTIFICADOR COMBUSTIBLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column #Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d30f1ca1-759b-49dd-9dfa-6b413dd27730
+		summarizeBy: none
+		sourceColumn: #Fecha
+
+		variation Variación
+			isDefault
+			relationship: 2607fa37-2663-4447-a3e3-08a01ac635a1
+			defaultHierarchy: LocalDateTable_bac0e2b5-91dd-4334-9173-92ef06c1a6fc.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Origen
+		dataType: string
+		lineageTag: 4e066011-fef2-4f53-a0aa-78cdf4145044
+		summarizeBy: none
+		sourceColumn: Origen
+
+		annotation SummarizationSetBy = Automatic
+
+	column BYD_Rel
+		dataType: string
+		lineageTag: c2d34110-1820-4bb8-92cf-24abab2334b6
+		summarizeBy: none
+		sourceColumn: BYD_Rel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cantidad
+		dataType: int64
+		formatString: 0
+		lineageTag: 899c74fe-2311-4236-9804-56b66d493ee2
+		summarizeBy: sum
+		sourceColumn: Cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONCATENADO
+		dataType: string
+		lineageTag: 634fdad6-63cf-42c9-9af8-2373a7e67f76
+		summarizeBy: none
+		sourceColumn: CONCATENADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONCATENADO2
+		dataType: string
+		lineageTag: 27b1d106-1dc9-4469-bcb0-c72022b104c9
+		summarizeBy: none
+		sourceColumn: CONCATENADO2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Representante / Importador VC'
+		dataType: string
+		lineageTag: 399de0f0-342d-4215-8e77-fe0e80da6d12
+		summarizeBy: none
+		sourceColumn: Representante / Importador VC
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Representante / Importador NEV'
+		dataType: string
+		lineageTag: 91264ce3-d6cf-4b51-a6fb-b4fcc161ae42
+		summarizeBy: none
+		sourceColumn: Representante / Importador NEV
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SEGMENTO TAMAÑO'
+		dataType: string
+		lineageTag: e1ed569a-cf70-45c2-9fed-0379eb03cf8a
+		summarizeBy: none
+		sourceColumn: SEGMENTO TAMAÑO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CruceTamaño
+		dataType: string
+		lineageTag: 9e916191-bc25-470a-b37b-3f3e8e0ba74b
+		summarizeBy: none
+		sourceColumn: CruceTamaño
+
+		annotation SummarizationSetBy = Automatic
+
+	column LLAVEPAIS
+		dataType: string
+		lineageTag: 6d41679d-9ae7-44f0-a2a1-726a993c5b9f
+		summarizeBy: none
+		sourceColumn: LLAVEPAIS
+
+		annotation SummarizationSetBy = Automatic
+
+	column llave_mt
+		dataType: string
+		lineageTag: df096110-f657-4a8f-8b25-1f3832674a72
+		summarizeBy: none
+		sourceColumn: llave_mt
+
+		annotation SummarizationSetBy = Automatic
+
+	column minitrucks
+		dataType: string
+		lineageTag: 70188889-e989-4df0-bf8c-a0e3db7685b7
+		summarizeBy: none
+		sourceColumn: minitrucks
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_segmento_vhc
+		dataType: string
+		lineageTag: 507317ce-f9bd-47c4-ae7b-fc3dbd155175
+		summarizeBy: none
+		sourceColumn: sub_segmento_vhc
+
+		annotation SummarizationSetBy = Automatic
+
+	column segmento_vhc
+		dataType: string
+		lineageTag: 6c7690d6-a1dc-4388-9cf2-e3113be12760
+		summarizeBy: none
+		sourceColumn: segmento_vhc
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_sub_segmento_vhc
+		dataType: string
+		lineageTag: cf53c543-34d9-44ea-8a3d-2f82e50a9ad7
+		summarizeBy: none
+		sourceColumn: sub_sub_segmento_vhc
+
+		annotation SummarizationSetBy = Automatic
+
+	column filtro_carroceria
+		dataType: string
+		lineageTag: f4c5c287-1875-4c49-b1f6-0404918013ed
+		summarizeBy: none
+		sourceColumn: filtro_carroceria
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_segmento_vhc_2
+		dataType: string
+		lineageTag: b51f4c0e-ea94-420e-b3ea-f2464eac7289
+		summarizeBy: none
+		sourceColumn: sub_segmento_vhc_2
+
+		annotation SummarizationSetBy = Automatic
+
+	column Llave = DATE(YEAR([#Fecha]),MONTH([#Fecha]),DAY([#Fecha]))&"|Nuevos|"&[MARCA OTRAS]&"|N/A|N/A"&"|"&[COMBUSTIBLE]&"|"&[SEGMENTO]&"|"&[DEPARTAMENTO]
+		lineageTag: 3bd9ac55-4884-4af5-b2ef-af5a92f397d6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column LlaveUsados = DATE(YEAR([#Fecha]),MONTH([#Fecha]),DAY([#Fecha]))&"|Usados|"&[MARCA OTRAS]&"|"&[LINEA CONSOLIDAD]&"|N/A"
+		lineageTag: 762a4568-2638-4134-82ed-1939d180e0c7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Llave Runt' = DATE(YEAR([#Fecha]),MONTH([#Fecha]),DAY([#Fecha]))&"|Nuevos|"&UPPER([MARCA OTRAS])
+		lineageTag: 47c3f39a-d2ed-4ced-9524-6db38ab00bc9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition runt_final = m
+		mode: import
+		source =
+				/*let
+				    Origen = AmazonRedshift.Database("nebula-ds-redshift-cluster01.ci4nlgkja79o.us-west-2.redshift.amazonaws.com","runt"),
+				    public = Origen{[Name="public"]}[Data],
+				    runt_final1 = public{[Name="runt_final"]}[Data],*/
+				let
+				    Origen = AmazonAthena.Databases("Athena_ODBC2", null, []),
+				    AwsDataCatalog_Database = Origen{[Name="AwsDataCatalog",Kind="Database"]}[Data],
+				    runt_Schema = AwsDataCatalog_Database{[Name="runt",Kind="Schema"]}[Data],
+				    runt_final_Table = runt_Schema{[Name="runt_final",Kind="Table"]}[Data],
+				    #"Filas filtradas" = Table.SelectRows(runt_final_Table, each [anio_mi] >= 2025),
+				
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Filas filtradas",null,"Sin Identificar",Replacer.ReplaceValue,{"puertas"}),
+				    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado",null,"Sin Identificar",Replacer.ReplaceValue,{"pasajeros_sentados"}),
+				    #"Valor reemplazado2" = Table.ReplaceValue(#"Valor reemplazado1",null,"Sin Identificar",Replacer.ReplaceValue,{"capacidad_carga"}),
+				    #"Valor reemplazado3" = Table.ReplaceValue(#"Valor reemplazado2",null,"Sin Identificar",Replacer.ReplaceValue,{"peso"}),
+				    #"Valor reemplazado4" = Table.ReplaceValue(#"Valor reemplazado3",".0","",Replacer.ReplaceText,{"airbags"}),
+				    #"Valor reemplazado5" = Table.ReplaceValue(#"Valor reemplazado4",null,"Sin Identificar",Replacer.ReplaceValue,{"transmision"}),
+				    #"Valor reemplazado6" = Table.ReplaceValue(#"Valor reemplazado5",null,"Sin Identificar",Replacer.ReplaceValue,{"nivel_emisiones"}),
+				    #"Valor reemplazado7" = Table.ReplaceValue(#"Valor reemplazado6",null,"Sin Identificar",Replacer.ReplaceValue,{"tipo_aspiracion"}),
+				    #"Valor reemplazado8" = Table.ReplaceValue(#"Valor reemplazado7",".0","",Replacer.ReplaceText,{"apoyacabezas"}),
+				    #"Valor reemplazado9" = Table.ReplaceValue(#"Valor reemplazado8",null,"Sin Identificar",Replacer.ReplaceValue,{"apoyacabezas"}),
+				    #"Valor reemplazado10" = Table.ReplaceValue(#"Valor reemplazado9",null,"Sin Identificar",Replacer.ReplaceValue,{"tipo_freno"}),
+				    #"Valor reemplazado11" = Table.ReplaceValue(#"Valor reemplazado10",null,"Sin Identificar",Replacer.ReplaceValue,{"tipo_traccion"}),
+				    #"Valor reemplazado12" = Table.ReplaceValue(#"Valor reemplazado11",".0","",Replacer.ReplaceText,{"identificador_combustible"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Valor reemplazado12",{{"cantidad", Int64.Type}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"origen"}),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columnas quitadas",{{"consecutivo", "CONSECUTIVO"}, {"anio_mi", "AÑO MI"}, {"mes_mi", "MES MI"}, {"clase", "CLASE"}, {"carroceria", "CARROCERIA"}, {"marca", "MARCA"}, {"marca_otras", "MARCA OTRAS"}, {"linea", "LINEA"}, {"linea_consolidada", "LINEA CONSOLIDAD"}, {"modelo", "MODELO"}, {"servicio", "SERVICIO"}, {"nacional_importado", "NACIONAL/IMPORTADO"}, {"color", "COLOR"}, {"segmento", "SEGMENTO"}, {"sub_segmentos", "SUB-SEGMENTOS"}, {"cilindraje", "CILINDRAJE"}, {"cantidad_ejes", "CANTIDAD EJES"}, {"puertas", "PUERTAS"}, {"pasajeros_sentados", "PASAJEROS SENTADOS"}, {"capacidad_carga", "CAPACIDAD CARGA"}, {"peso", "PESO"}, {"departamento", "DEPARTAMENTO"}, {"region", "REGION"}, {"municipio_ciudad", "MINICIPIO/CIUDAD"}, {"combustible", "COMBUSTIBLE"}, {"combust_nev", "COMBUST NEV"}, {"tipo_matricula", "TIPO MATRICULA"}, {"prenda_si_no", "PRENDA(SI/NO)"}, {"nombre_entidad_prenda", "NOMBRE ENTIDAD PRENDA"}, {"ciudad_residencia_propietario", "CIUDAD RESIDENCIA PROPIETARIO"}, {"modalidad_transporte", "MODALIDAD TRANSPORTE"}, {"a_c", "A/C"}, {"airbags", "AIRBAGS"}, {"transmision", "TRANSMISION"}, {"nivel_emisiones", "NIVEL EMISIONES"}, {"tipo_aspiracion", "TIPO ASPIRACION"}, {"apoyacabezas", "APOYACABEZAS"}, {"tipo_freno", "TIPO FRENO"}, {"tipo_traccion", "TIPO TRACCION"}, {"leasing", "LEASING"}, {"nombre_entidad_leasing", "NOMBRE ENTIDAD LEASING"}, {"nit_leasing", "NIT LEASING"}, {"acreedor", "ACREEDOR"}, {"nombre_aseguradora", "NOMBRE ASEGURADORA"}, {"claraboya_sunroof", "CLARABOYA SUNROOF"}, {"identificador_combustible", "IDENTIFICADOR COMBUSTIBLE"}, {"fecha", "#Fecha"}, {"iso_ue", "Origen"}, {"byd_rel", "BYD_Rel"}, {"cantidad", "Cantidad"}, {"concatenado", "CONCATENADO"}, {"concatenado2", "CONCATENADO2"}, {"representante_importador_vc", "Representante / Importador VC"}, {"representante_importador_nev", "Representante / Importador NEV"}, {"seg_tamanio", "SEGMENTO TAMAÑO"}, {"llavepais", "LLAVEPAIS"}, {"crucetamanio", "CruceTamaño"}}),
+				    #"Poner En Mayúsculas Cada Palabra" = Table.TransformColumns(#"Columnas con nombre cambiado",{{"CLASE", Text.Proper, type text}, {"CARROCERIA", Text.Proper, type text}, {"MARCA", Text.Proper, type text}, {"MARCA OTRAS", Text.Proper, type text}, {"LINEA", Text.Proper, type text}, {"LINEA CONSOLIDAD", Text.Proper, type text}, {"SERVICIO", Text.Proper, type text}, {"NACIONAL/IMPORTADO", Text.Proper, type text}, {"COLOR", Text.Proper, type text}, {"SEGMENTO", Text.Proper, type text}, {"SUB-SEGMENTOS", Text.Proper, type text}, {"DEPARTAMENTO", Text.Proper, type text}, {"REGION", Text.Proper, type text}, {"MINICIPIO/CIUDAD", Text.Proper, type text}, {"COMBUSTIBLE", Text.Proper, type text}, {"COMBUST NEV", Text.Proper, type text}, {"TIPO MATRICULA", Text.Proper, type text}, {"NOMBRE ENTIDAD PRENDA", Text.Proper, type text}, {"CIUDAD RESIDENCIA PROPIETARIO", Text.Proper, type text}, {"MODALIDAD TRANSPORTE", Text.Proper, type text}, {"TRANSMISION", Text.Proper, type text}, {"NIVEL EMISIONES", Text.Proper, type text}, {"TIPO ASPIRACION", Text.Proper, type text}, {"TIPO FRENO", Text.Proper, type text}, {"NOMBRE ENTIDAD LEASING", Text.Proper, type text}, {"NOMBRE ASEGURADORA", Text.Proper, type text}}),
+				    #"Columnas quitadas1" = Table.RemoveColumns(#"Poner En Mayúsculas Cada Palabra",{"segmento_x", "segmento_e", "body_style"}),
+				    #"Valor reemplazado13" = Table.ReplaceValue(#"Columnas quitadas1",null,"Sin Identificar",Replacer.ReplaceValue,{"CLASE"}),
+				    #"Valor reemplazado14" = Table.ReplaceValue(#"Valor reemplazado13",null,"Sin Identificar",Replacer.ReplaceValue,{"CARROCERIA"}),
+				    #"Valor reemplazado15" = Table.ReplaceValue(#"Valor reemplazado14",null,"Sin Identificar",Replacer.ReplaceValue,{"MARCA"}),
+				    #"Valor reemplazado16" = Table.ReplaceValue(#"Valor reemplazado15",null,"Sin Identificar",Replacer.ReplaceValue,{"MARCA OTRAS"}),
+				    #"Valor reemplazado17" = Table.ReplaceValue(#"Valor reemplazado16",null,"Sin Identificar",Replacer.ReplaceValue,{"LINEA"}),
+				    #"Valor reemplazado18" = Table.ReplaceValue(#"Valor reemplazado17",null,"Sin Identificar",Replacer.ReplaceValue,{"LINEA CONSOLIDAD"}),
+				    #"Valor reemplazado19" = Table.ReplaceValue(#"Valor reemplazado18",null,"Sin Identificar",Replacer.ReplaceValue,{"SERVICIO"}),
+				    #"Valor reemplazado20" = Table.ReplaceValue(#"Valor reemplazado19",null,"Sin Identificar",Replacer.ReplaceValue,{"NACIONAL/IMPORTADO"}),
+				    #"Valor reemplazado21" = Table.ReplaceValue(#"Valor reemplazado20",null,"Sin Identificar",Replacer.ReplaceValue,{"COLOR"}),
+				    #"Valor reemplazado22" = Table.ReplaceValue(#"Valor reemplazado21",null,"Sin Identificar",Replacer.ReplaceValue,{"SEGMENTO"}),
+				    #"Valor reemplazado23" = Table.ReplaceValue(#"Valor reemplazado22",null,"Sin Identificar",Replacer.ReplaceValue,{"SUB-SEGMENTOS"}),
+				    #"Valor reemplazado24" = Table.ReplaceValue(#"Valor reemplazado23",null,"Sin Identificar",Replacer.ReplaceValue,{"CILINDRAJE"}),
+				    #"Valor reemplazado25" = Table.ReplaceValue(#"Valor reemplazado24",null,"Sin Identificar",Replacer.ReplaceValue,{"CANTIDAD EJES"}),
+				    #"Valor reemplazado26" = Table.ReplaceValue(#"Valor reemplazado25",null,"Sin Identificar",Replacer.ReplaceValue,{"PUERTAS"}),
+				    #"Valor reemplazado27" = Table.ReplaceValue(#"Valor reemplazado26",null,"Sin Identificar",Replacer.ReplaceValue,{"PASAJEROS SENTADOS"}),
+				    #"Valor reemplazado28" = Table.ReplaceValue(#"Valor reemplazado27",null,"Sin Identificar",Replacer.ReplaceValue,{"CAPACIDAD CARGA"}),
+				    #"Valor reemplazado29" = Table.ReplaceValue(#"Valor reemplazado28",null,"Sin Identificar",Replacer.ReplaceValue,{"PESO"}),
+				    #"Valor reemplazado30" = Table.ReplaceValue(#"Valor reemplazado29",null,"Sin Identificar",Replacer.ReplaceValue,{"DEPARTAMENTO"}),
+				    #"Valor reemplazado31" = Table.ReplaceValue(#"Valor reemplazado30",null,"Sin Identificar",Replacer.ReplaceValue,{"REGION"}),
+				    #"Valor reemplazado32" = Table.ReplaceValue(#"Valor reemplazado31",null,"Sin Identificar",Replacer.ReplaceValue,{"MINICIPIO/CIUDAD"}),
+				    #"Valor reemplazado33" = Table.ReplaceValue(#"Valor reemplazado32",null,"Sin Identificar",Replacer.ReplaceValue,{"COMBUSTIBLE"}),
+				    #"Valor reemplazado34" = Table.ReplaceValue(#"Valor reemplazado33",null,"Sin Identificar",Replacer.ReplaceValue,{"COMBUST NEV"}),
+				    #"Valor reemplazado35" = Table.ReplaceValue(#"Valor reemplazado34",null,"Sin Identificar",Replacer.ReplaceValue,{"TIPO MATRICULA"}),
+				    #"Valor reemplazado36" = Table.ReplaceValue(#"Valor reemplazado35",null,"Sin Identificar",Replacer.ReplaceValue,{"PRENDA(SI/NO)"}),
+				    #"Valor reemplazado37" = Table.ReplaceValue(#"Valor reemplazado36",null,"Sin Identificar",Replacer.ReplaceValue,{"TRANSMISION"}),
+				    #"Valor reemplazado38" = Table.ReplaceValue(#"Valor reemplazado37",null,"Sin Identificar",Replacer.ReplaceValue,{"NIVEL EMISIONES"}),
+				    #"Valor reemplazado39" = Table.ReplaceValue(#"Valor reemplazado38",null,"Sin Identificar",Replacer.ReplaceValue,{"TIPO ASPIRACION"}),
+				    #"Valor reemplazado40" = Table.ReplaceValue(#"Valor reemplazado39",null,"Sin Identificar",Replacer.ReplaceValue,{"APOYACABEZAS"}),
+				    #"Valor reemplazado41" = Table.ReplaceValue(#"Valor reemplazado40",null,"Sin Identificar",Replacer.ReplaceValue,{"TIPO FRENO"}),
+				    #"Valor reemplazado42" = Table.ReplaceValue(#"Valor reemplazado41",null,"Sin Identificar",Replacer.ReplaceValue,{"TIPO TRACCION"}),
+				    #"Valor reemplazado43" = Table.ReplaceValue(#"Valor reemplazado42",null,"Sin Identificar",Replacer.ReplaceValue,{"LEASING"}),
+				    #"Valor reemplazado44" = Table.ReplaceValue(#"Valor reemplazado43",null,"Sin Identificar",Replacer.ReplaceValue,{"Origen"}),
+				    #"Valor reemplazado45" = Table.ReplaceValue(#"Valor reemplazado44",null,"Sin Identificar",Replacer.ReplaceValue,{"Representante / Importador VC"}),
+				    #"Valor reemplazado46" = Table.ReplaceValue(#"Valor reemplazado45",null,"Sin Identificar",Replacer.ReplaceValue,{"Representante / Importador NEV"}),
+				    #"Valor reemplazado47" = Table.ReplaceValue(#"Valor reemplazado46",null,"Sin Identificar",Replacer.ReplaceValue,{"SEGMENTO TAMAÑO"}),
+				    #"Columna duplicada" = Table.DuplicateColumn(#"Valor reemplazado47", "sub_segmento_vhc", "sub_segmento_vhc_2"),
+				    #"Poner En Mayúsculas Cada Palabra1" = Table.TransformColumns(#"Columna duplicada",{{"sub_segmento_vhc", Text.Proper, type text}, {"segmento_vhc", Text.Proper, type text}, {"sub_sub_segmento_vhc", Text.Proper, type text}, {"filtro_carroceria", Text.Proper, type text}, {"sub_segmento_vhc_2", Text.Proper, type text}})
+				in
+				    #"Poner En Mayúsculas Cada Palabra1"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,373 @@
+table FacturadosNoEntregadosVN_VO
+	lineageTag: acb332b4-6eaa-4fc1-b55a-909a50eb2538
+
+	column IdEmpresas
+		dataType: string
+		lineageTag: e3a1bb91-ed32-47dc-b91f-de8f36346d21
+		summarizeBy: none
+		sourceColumn: IdEmpresas
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreEmpresa
+		dataType: string
+		lineageTag: d9244c9b-9b21-4f37-ba62-fd5d4da81249
+		summarizeBy: none
+		sourceColumn: NombreEmpresa
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdCentros
+		dataType: string
+		lineageTag: fff76a3a-2694-47f6-9a4c-7d1acd814bf4
+		summarizeBy: none
+		sourceColumn: IdCentros
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreCentro
+		dataType: string
+		lineageTag: a74b3972-ed59-475d-9049-3d34145e2c4b
+		summarizeBy: none
+		sourceColumn: NombreCentro
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreMarca
+		dataType: string
+		lineageTag: d52f075a-d4fb-4ecd-beea-780de54b3f3e
+		summarizeBy: none
+		sourceColumn: NombreMarca
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdGamas
+		dataType: int64
+		formatString: 0
+		lineageTag: 409341d3-5748-431b-b9c4-a5ba38f5bc74
+		summarizeBy: sum
+		sourceColumn: IdGamas
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreGama
+		dataType: string
+		lineageTag: 45386c4a-5903-436b-9727-d37f52fa4409
+		summarizeBy: none
+		sourceColumn: NombreGama
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaDeCorte
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: afc4b941-5cf8-44ba-9583-f27564830a70
+		summarizeBy: none
+		sourceColumn: FechaDeCorte
+
+		variation Variación
+			isDefault
+			relationship: aa375254-037f-4503-a7aa-8d8066739384
+			defaultHierarchy: LocalDateTable_7713ebb4-2adf-4e60-a978-a98a05e700ad.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FechaFacturaPrincipal
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9e877cb4-34d2-467c-af51-5223344c034d
+		summarizeBy: none
+		sourceColumn: FechaFacturaPrincipal
+
+		variation Variación
+			isDefault
+			relationship: 05ab4cff-9fd3-4271-bed1-e46270754e02
+			defaultHierarchy: LocalDateTable_1a6f0714-28d6-48cf-a1f7-08e767e2d422.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaVenta
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1237f41c-4891-4071-b26b-66c4bcfb4f9c
+		summarizeBy: none
+		sourceColumn: FechaVenta
+
+		variation Variación
+			isDefault
+			relationship: 24c1c6aa-cf6b-4811-8217-b96cef939785
+			defaultHierarchy: LocalDateTable_67b2e102-bfb4-49a1-85ff-61fba9d9d389.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DescripcionCompraEstados
+		dataType: string
+		lineageTag: 4d2fbb59-2246-4d25-903e-1755ae96e4f3
+		summarizeBy: none
+		sourceColumn: DescripcionCompraEstados
+
+		annotation SummarizationSetBy = Automatic
+
+	column DescripcionCompraTipos
+		dataType: string
+		lineageTag: a09b821e-179c-405a-ac7f-f10dd0e6e349
+		summarizeBy: none
+		sourceColumn: DescripcionCompraTipos
+
+		annotation SummarizationSetBy = Automatic
+
+	column NifCifPrincipal
+		dataType: string
+		lineageTag: 15b930b3-ace4-4c6d-a4cb-25b637d65841
+		summarizeBy: none
+		sourceColumn: NifCifPrincipal
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreTerceroPrincipal
+		dataType: string
+		lineageTag: 28b5b948-b885-44e0-a0b6-c6172b979583
+		summarizeBy: none
+		sourceColumn: NombreTerceroPrincipal
+
+		annotation SummarizationSetBy = Automatic
+
+	column NifCifVendedor
+		dataType: string
+		lineageTag: a52a9715-9ec2-4379-a27e-425b7ef4fc6a
+		summarizeBy: none
+		sourceColumn: NifCifVendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreVendedor
+		dataType: string
+		lineageTag: 34b6bd7c-3921-46a9-a287-7247d81c1e55
+		summarizeBy: none
+		sourceColumn: NombreVendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column VIN
+		dataType: string
+		lineageTag: 8c9972a6-b0bd-4626-8267-158186196a2d
+		summarizeBy: none
+		sourceColumn: VIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column tabla
+		dataType: string
+		lineageTag: 0bbb7675-0652-4a79-9882-2b5113b31c5e
+		summarizeBy: none
+		sourceColumn: tabla
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaEntregaCliente
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d80475ba-b1a7-48e2-9ba9-bed60ebc2a94
+		summarizeBy: none
+		sourceColumn: FechaEntregaCliente
+
+		variation Variación
+			isDefault
+			relationship: 0fa4ac41-34c2-4648-b77f-1052ec5b7e2a
+			defaultHierarchy: LocalDateTable_4da35f37-b556-4017-adb3-82fd633cb2d4.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column CaseUnidadNegocio
+		dataType: string
+		lineageTag: 8c99341f-2885-43c1-859a-af95fac299bf
+		summarizeBy: none
+		sourceColumn: CaseUnidadNegocio
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalVenta
+		dataType: double
+		lineageTag: c69c8d5a-a6a7-419e-ae96-349026327751
+		summarizeBy: sum
+		sourceColumn: TotalVenta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NombreModelo
+		dataType: string
+		lineageTag: 1a34f55f-2679-4e87-8a68-fb5206d1476b
+		summarizeBy: none
+		sourceColumn: NombreModelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column estadoentrega
+		dataType: string
+		lineageTag: c0ee659a-e551-471b-a0a4-1cc73c4255df
+		summarizeBy: none
+		sourceColumn: estadoentrega
+
+		annotation SummarizationSetBy = Automatic
+
+	column Omitir
+		dataType: string
+		lineageTag: 4883536d-6553-492a-b952-66c478db34ed
+		summarizeBy: none
+		sourceColumn: Omitir
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cantidad
+		dataType: int64
+		formatString: 0
+		lineageTag: e9ad9a4c-217a-44c1-8f8a-0702d126a00b
+		summarizeBy: sum
+		sourceColumn: Cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tabla 2'
+		dataType: string
+		lineageTag: 3d11d317-1481-4edd-9848-4424a118ca9e
+		summarizeBy: none
+		sourceColumn: Tabla
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fecha nueva'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e85a4e38-f521-41fa-a4d4-62d4c662ceba
+		summarizeBy: none
+		sourceColumn: Fecha nueva
+
+		variation Variación
+			isDefault
+			relationship: 1669474f-8fc0-4a72-8245-04b6db4818c8
+			defaultHierarchy: LocalDateTable_f1c833da-827f-486c-b595-4623a7dd3eac.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Inicio De Mes'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: dd1f7a6a-ebdc-4781-8c1c-5e472a7bd8a4
+		summarizeBy: none
+		sourceColumn: Inicio De Mes
+
+		variation Variación
+			isDefault
+			relationship: 236bb271-fc40-4618-ab24-f4dc416adc67
+			defaultHierarchy: LocalDateTable_ea517c7a-50b7-48bc-9421-fc41f51f92bd.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Llave = DATE(YEAR([Fecha nueva]),MONTH([Fecha nueva]),DAY([Fecha nueva]))&"|"&[tipo]&"|"&[NombreMarca]&"|"&[NombreGama]&"|"&[NombreCentro]&"|N/A|N/A|N/A"
+		lineageTag: 97f73119-3892-43d3-8ced-db62bddbd62b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo = if(FacturadosNoEntregadosVN_VO[tabla]="VN","Nuevos","Usados")
+		lineageTag: dc2bdf2b-959f-418d-9383-3da7bd37a0dd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'vin Consignación' =
+			var _1 = IF(LEFT(FacturadosNoEntregadosVN_VO[DescripcionCompraTipos],8)="Consigna",FacturadosNoEntregadosVN_VO[vin],BLANK())
+			RETURN IF(LEFT(FacturadosNoEntregadosVN_VO[Si y No Consignación],5)="Consi",FacturadosNoEntregadosVN_VO[vin],_1)
+		lineageTag: f2bbdc90-76a0-4f58-822b-82bf4731101d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Si y No Consignación' =
+			var _1 = IF(LEFT(FacturadosNoEntregadosVN_VO[DescripcionCompraTipos],10)="Consignaci","Consignación","Inventario Propio")
+			var _2 = IF(LEFT(FacturadosNoEntregadosVN_VO[DescripcionCompraTipos],5)="Fuera","Consignación",_1)
+			RETURN IF(FacturadosNoEntregadosVN_VO[ID centro nuevo]="1234","Consignación",_2)
+		lineageTag: 5b6e4361-7324-4af6-af2b-be9e230f7ff2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ID centro nuevo' =
+			VAR _1 = IF(LEFT(FacturadosNoEntregadosVN_VO[DescripcionCompraTipos],5)="Fuera","1234",FacturadosNoEntregadosVN_VO[IdCentros])
+			var _2=  IF(LEFT(FacturadosNoEntregadosVN_VO[DescripcionCompraTipos],18)="Consignación Fuera","1234",_1)
+			return IF(FacturadosNoEntregadosVN_VO[IdCentros]="63","1234",_2)
+		lineageTag: f78533b5-1f5e-4944-997d-16bbce9be3d2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Genero =
+			COALESCE(
+			    LOOKUPVALUE(Terceros[Genero],Terceros[NifCif],'FacturadosNoEntregadosVN_VO'[NifCifPrincipal]),
+			If([NombreTerceroPrincipal]<>BLANK(),CALCULATE(MAX(Terceros[Genero]),FILTER(Terceros,Terceros[Combinada]='FacturadosNoEntregadosVN_VO'[NombreTerceroPrincipal]))),
+			"N/A")
+		lineageTag: 50537990-214d-4243-947b-f211e2e04b69
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Llave Tercero' = [NifCifPrincipal]&"|"&[NombreTerceroPrincipal]&"|"&[Genero]
+		lineageTag: 23488a88-f03d-44ae-b90d-98fa1b93142c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FacturadosNoEntregadosVN_VO = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("USCVMCPSCB-10\PSCNOMINABD3", "pscservice_db", [Query="WITH Facturados AS (#(lf)#(lf)    SELECT DISTINCT#(lf)        a.IdEmpresas,#(lf)        a.IdCentros,#(lf)        a.NombreCentro,#(lf)        a.FechaDeCorte,#(lf)a. FechaFacturaPrincipal,#(lf)        a.FechaVenta,#(lf)        a.DescripcionCompraEstados,#(lf)        a.DescripcionCompraTipos,#(lf)        a.NifCifPrincipal,#(lf)        a.NombreTerceroPrincipal,#(lf)        a.NifCifVendedor,#(lf)        a.NombreVendedor,#(lf)        a.VIN,#(lf)        a.Matricula,#(lf)        a.NombreMarca,#(lf)        a.IdGamas,#(lf)        a.NombreGama,#(lf)        CASE #(lf)            WHEN a.NombreGama = 'IMPLEMENTO' THEN 'Implementos y Aditamentos'#(lf)            WHEN a.NombreGama = 'ADITAMENTOS' THEN 'Implementos y Aditamentos'#(lf)            WHEN a.NombreGama = 'COSECHADORA COMBINADA'#(lf)                 AND a.NombreModelo IN ('C230 RICE','S430 RICE')#(lf)                THEN 'Implementos y Aditamentos'#(lf)            ELSE e.NombreEmpresa #(lf)        END AS NombreEmpresa,#(lf)        'VO' AS tabla,#(lf)        b.FechaEntregaCliente,#(lf)        CASE #(lf)            WHEN a.IdEmpresas = 24 THEN 'Bellpi'#(lf)            ELSE 'Usados' #(lf)        END AS CaseUnidadNegocio,#(lf)        a.TotalVenta,#(lf)        a.NombreModelo#(lf)    FROM pscservice_db.dbo.spiga_FacturadosNoEntregadosVO a#(lf)    LEFT JOIN DBMLC_0190.dbo.Empresas e #(lf)        ON e.CodigoEmpresa = a.IdEmpresas#(lf)    LEFT JOIN PSCService_DB.dbo.spiga_VehiculosEntregados b #(lf)        ON a.NombreTerceroPrincipal = b.NombreTercero#(lf)       AND a.VIN = b.VIN#(lf)       AND b.Tipo = 'Usados'#(lf)    WHERE YEAR(a.FechaDeCorte) >= 2021#(lf)      AND b.FechaEntregaCliente IS NULL#(lf)#(lf)    UNION ALL#(lf)#(lf)    SELECT DISTINCT#(lf)        a.IdEmpresas,#(lf)        a.IdCentros,#(lf)        a.NombreCentro,#(lf)        a.FechaDeCorte,#(lf)a. FechaFacturaPrincipal,#(lf)        a.FechaVenta,#(lf)        a.DescripcionCompraEstados,#(lf)        a.DescripcionCompraTipos,#(lf)        a.NifCifPrincipal,#(lf)        a.NombreTerceroPrincipal,#(lf)        a.NifCifVendedor,#(lf)        a.NombreVendedor,#(lf)        a.VIN,#(lf)        a.Matricula,#(lf)        a.NombreMarca,#(lf)        a.IdGamas,#(lf)        a.NombreGama,#(lf)        CASE #(lf)            WHEN a.NombreGama = 'IMPLEMENTO' THEN 'Implementos y Aditamentos'#(lf)            WHEN a.NombreGama = 'ADITAMENTOS' THEN 'Implementos y Aditamentos'#(lf)            WHEN a.NombreGama = 'COSECHADORA COMBINADA'#(lf)                 AND a.NombreModelo IN ('C230 RICE','S430 RICE')#(lf)                THEN 'Implementos y Aditamentos'#(lf)            ELSE e.NombreEmpresa #(lf)        END AS NombreEmpresa,#(lf)        'VN' AS tabla,#(lf)        b.FechaEntregaCliente,#(lf)        CASE #(lf)            WHEN a.NombreMarca = 'BYD' THEN 'BYD'#(lf)            WHEN a.NombreMarca = 'Seat' THEN 'Seat'#(lf)            WHEN a.NombreMarca = 'Cupra' THEN 'Cupra'#(lf)            WHEN a.NombreMarca = 'Ford' THEN 'Ford'#(lf)            WHEN a.NombreMarca = 'Forland' THEN 'Forland'#(lf)            WHEN a.NombreMarca IN ('Freightliner','FUSO') THEN 'Daimler VC'#(lf)            WHEN a.NombreMarca = 'Hamm' THEN 'Wirtgen'#(lf)            WHEN a.NombreMarca IN ('Implementos','John Deere Agrícola','John Deere Golf & Turf') THEN 'JD Agricola'#(lf)            WHEN a.NombreMarca = 'John Deere Construccion' THEN 'JD Construccion'#(lf)            WHEN a.NombreMarca = 'Mazda' THEN 'Mazda'#(lf)            WHEN a.NombreMarca IN ('Mercedes Trucks') THEN 'Daimler VC'#(lf)            WHEN a.NombreMarca = 'Mercedes Vans'#(lf)                 AND LEFT(a.NombreCentro,5) = 'DAI.V'#(lf)                THEN 'Daimler PC'#(lf)            WHEN a.NombreMarca = 'Mercedes Vans'#(lf)                 AND LEFT(a.NombreCentro,5) = 'DAI.C'#(lf)                THEN 'Daimler VC'#(lf)            WHEN a.NombreMarca = 'Mercedes-Benz' THEN 'Daimler PC'#(lf)            WHEN a.NombreMarca IN ('Mitsubishi','MITSUBISHI-FUSO') THEN 'Mitsubishi'#(lf)            WHEN a.NombreMarca = 'Renault' THEN 'Renault'#(lf)            WHEN a.NombreMarca = 'Volkswagen' THEN 'Volkswagen'#(lf)            WHEN a.NombreMarca = 'Volkswagen Comerciales' THEN 'Vw Comerciales'#(lf)            WHEN a.NombreMarca = 'WIRTGEN' THEN 'Wirtgen'#(lf)            ELSE a.NombreMarca #(lf)        END AS CaseUnidadNegocio,#(lf)        a.TotalVenta,#(lf)        a.NombreModelo#(lf)    FROM pscservice_db.dbo.spiga_FacturadosNoEntregadosVN a#(lf)    LEFT JOIN DBMLC_0190.dbo.Empresas e #(lf)        ON e.CodigoEmpresa = a.IdEmpresas#(lf)    LEFT JOIN PSCService_DB.dbo.spiga_VehiculosEntregados b #(lf)        ON a.NombreTerceroPrincipal = b.NombreTercero#(lf)       AND a.VIN = b.VIN#(lf)       AND b.Tipo = 'Nuevos'#(lf)    WHERE YEAR(a.FechaDeCorte) >= 2021#(lf)      AND b.FechaEntregaCliente IS NULL#(lf)),#(lf)#(lf)final AS (#(lf)#(lf)    SELECT DISTINCT#(lf)        IdEmpresas,#(lf)        NombreEmpresa,#(lf)        IdCentros,#(lf)        NombreCentro,#(lf)        NombreMarca,#(lf)        IdGamas,#(lf)#(lf)        CASE #(lf)            WHEN NombreMarca = 'Forland'#(lf)                THEN NombreModelo#(lf)            ELSE NombreGama#(lf)        END AS NombreGama,#(lf)#(lf)        FechaDeCorte,#(lf)FechaFacturaPrincipal,#(lf)        FechaVenta,#(lf)        DescripcionCompraEstados,#(lf)        DescripcionCompraTipos,#(lf)#(lf)        NifCifPrincipal,#(lf)        NombreTerceroPrincipal,#(lf)#(lf)        NifCifVendedor,#(lf)        NombreVendedor,#(lf)#(lf)        VIN,#(lf)        Matricula,#(lf)        tabla,#(lf)        FechaEntregaCliente,#(lf)#(lf)        CASE #(lf)            WHEN NombreCentro LIKE '%Mayorista%'#(lf)                 AND NombreMarca = 'Mitsubishi'#(lf)                THEN 'Mit Mayorista'#(lf)#(lf)            WHEN NombreCentro LIKE '%Mayorista%'#(lf)                 AND NombreMarca = 'BYD'#(lf)                THEN 'BYD Mayorista'#(lf)#(lf)            ELSE CaseUnidadNegocio#(lf)        END AS CaseUnidadNegocio,#(lf)#(lf)        TotalVenta,#(lf)        NombreModelo#(lf)#(lf)    FROM Facturados#(lf)),#(lf)#(lf)EntregaAgregada AS (#(lf)#(lf)    SELECT #(lf)        VIN,#(lf)        MAX(FechaEntregaCliente) AS maxFechaEntrega#(lf)    FROM PSCService_DB.dbo.spiga_VehiculosEntregados#(lf)    GROUP BY VIN#(lf))#(lf)#(lf)SELECT #(lf)    f.*,#(lf)#(lf)    CASE #(lf)        WHEN ea.maxFechaEntrega IS NOT NULL#(lf)         AND f.FechaVenta IS NOT NULL#(lf)         AND ea.maxFechaEntrega > f.FechaVenta#(lf)            THEN 'entregado'#(lf)        ELSE 'no entregado'#(lf)    END AS estadoentrega#(lf)#(lf)FROM final f#(lf)#(lf)LEFT JOIN EntregaAgregada ea #(lf)    ON f.VIN = ea.VIN;#(lf)"]),
+				    #"Columna duplicada" = Table.DuplicateColumn(Origen, "NombreVendedor", "NombreVendedor - Copia"),
+				    #"Columna duplicada1" = Table.DuplicateColumn(#"Columna duplicada", "DescripcionCompraTipos", "DescripcionCompraTipos - Copia"),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columna duplicada1",{{"FechaDeCorte", type date}}),
+				    #"Filas filtradas" = Table.SelectRows(#"Tipo cambiado", each [FechaDeCorte] >= #date(2024, 1, 1)),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Filas filtradas",{"Matricula"}),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Columnas quitadas",{{"IdGamas", Int64.Type}}),
+				    #"Consulta anexada" = Table.Combine({#"Tipo cambiado1", Consignados}),
+				    #"Tipo cambiado2" = Table.TransformColumnTypes(#"Consulta anexada",{{"FechaVenta", type date}}),
+				    #"Poner En Mayúsculas Cada Palabra" = Table.TransformColumns(#"Tipo cambiado2",{{"NombreTerceroPrincipal", Text.Proper, type text}}),
+				    #"Columna duplicada2" = Table.DuplicateColumn(#"Poner En Mayúsculas Cada Palabra", "FechaVenta", "FechaDeCorte - Copia"),
+				    #"Columnas combinadas" = Table.CombineColumns(Table.TransformColumnTypes(#"Columna duplicada2", {{"FechaDeCorte - Copia", type text}}, "es-CO"),{"FechaDeCorte - Copia", "NombreVendedor - Copia", "DescripcionCompraTipos - Copia"},Combiner.CombineTextByDelimiter("", QuoteStyle.None),"Omitir"),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Columnas combinadas","Clientes Externos","Consigna",Replacer.ReplaceText,{"DescripcionCompraTipos"}),
+				    #"Columna condicional agregada" = Table.AddColumn(#"Valor reemplazado", "Personalizado", each if [tabla] <> "VN" then [FechaVenta] else [FechaDeCorte]),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columna condicional agregada",{{"Personalizado", "Fecha nueva"}}),
+				    #"Tipo cambiado3" = Table.TransformColumnTypes(#"Columnas con nombre cambiado",{{"Fecha nueva", type date}}),
+				    #"Columna duplicada3" = Table.DuplicateColumn(#"Tipo cambiado3", "Fecha nueva", "Fecha nueva - Copia"),
+				    #"Inicio del mes calculado" = Table.TransformColumns(#"Columna duplicada3",{{"Fecha nueva - Copia", Date.StartOfMonth, type date}}),
+				    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Inicio del mes calculado",{{"Fecha nueva - Copia", "Inicio De Mes"}}),
+				    #"Poner En Mayúsculas Cada Palabra1" = Table.TransformColumns(#"Columnas con nombre cambiado1",{{"NombreModelo", Text.Proper, type text}, {"NombreGama", Text.Proper, type text}}),
+				    #"Filas filtradas1" = Table.SelectRows(#"Poner En Mayúsculas Cada Palabra1", each [Fecha nueva] <> null and [Fecha nueva] <> ""),
+				    #"Texto en mayúsculas" = Table.TransformColumns(#"Filas filtradas1",{{"NombreVendedor", Text.Upper, type text}}),
+				    #"Valor reemplazado1" = Table.ReplaceValue(
+				    Table.ReplaceValue(
+				        Table.ReplaceValue(
+				            Table.ReplaceValue(
+				                Table.ReplaceValue(#"Texto en mayúsculas","Á","A",Replacer.ReplaceText,{"NombreVendedor"}),
+				            "É","E",Replacer.ReplaceText,{"NombreVendedor"}),
+				        "Í","I",Replacer.ReplaceText,{"NombreVendedor"}),
+				    "Ó","O",Replacer.ReplaceText,{"NombreVendedor"}),
+				"Ú","U",Replacer.ReplaceText,{"NombreVendedor"}),
+				    #"Valor reemplazado2" = Table.ReplaceValue(#"Valor reemplazado1","  "," ",Replacer.ReplaceText,{"NombreVendedor"}),
+				    #"Poner En Mayúsculas Cada Palabra2" = Table.TransformColumns(#"Valor reemplazado2",{{"NombreVendedor", Text.Proper, type text}})
+				in
+				    #"Poner En Mayúsculas Cada Palabra2"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

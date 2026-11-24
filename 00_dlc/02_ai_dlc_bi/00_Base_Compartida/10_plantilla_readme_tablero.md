@@ -12,6 +12,8 @@
 | Correo de quien solicita/es dueño | [correo] |
 | Fecha de inicio | [AAAA-MM-DD] |
 | Estado actual | [Estado] |
+| Avance (Creación) | [5 / 20 / 35 / 55 / 80 / 90 / 95 / 100 %] — fase [1–8] (`01_Creacion/01_Reglas_del_Proceso/03_creacion.md`, sección 11) |
+| Levantamiento (Creación) | `02_censo\[Nombre exacto BI]\[Nombre exacto BI] - levantamiento.md` |
 | Versión/referencia | [Versión] |
 | CENSO de partida | [No aplica (creación nueva) / census_id con `vigencia` = VIGENTE y APTO] |
 | Censo de cierre | [census_id del censo de la versión entregada / Pendiente] |

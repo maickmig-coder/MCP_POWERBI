@@ -1,6 +1,6 @@
 # Diccionario de datos — Fuentes de los tableros
 
-> diccionario_id: 20261120T144231-diccionario · generado 2026-11-20T14:42:31-05:00 por miguel.b@nebula.com.co · versión 2.4.1
+> diccionario_id: 20261124T082827-diccionario · generado 2026-11-24T08:28:27-05:00 por miguel.b@nebula.com.co · versión 2.4.2
 >
 > Censos usados: GC - Flotillas (20261113T213106-gc-flotillas), GC - Leads MG (20261120T143932-gc-leads-mg)
 
@@ -19,8 +19,8 @@ La estructura es la **real de la base**, antes de cualquier ajuste de un tablero
 | Tabla | Conexión | Ruta | Columnas | Estructura tomada de | Tableros que la usan |
 |---|---|---|---:|---|---|
 | **entregas_totales** | `amazon_athena:Athena_ODBC2` | AwsDataCatalog / bi_materialized_data / entregas_totales | 47 | Catálogo Athena (diccionario-datos.md) | GC - Flotillas |
-| **Consulta Orbi leads 7251fe** | `amazon_athena:Athena_ODBC2` | Consulta nativa | 48 | Consulta SQL: columnas del censo; lee del catálogo tatooine_prod_core.materialized_leads_tracking | GC - Leads MG |
-| **Consulta Atom c1cfb0** | `amazon_athena:Athena_ODBC2` | Consulta nativa | 27 | Consulta SQL: columnas del censo; lee del catálogo atom_leads.leads, atom_leads.nebula_tiempos_de_agentes | GC - Leads MG |
+| **Consulta Orbi leads 7251fe** | `amazon_athena:Athena_ODBC2` | Consulta nativa: lee tatooine_prod_core.materialized_leads_tracking | 48 | Consulta SQL: columnas del censo; lee del catálogo tatooine_prod_core.materialized_leads_tracking | GC - Leads MG |
+| **Consulta Atom c1cfb0** | `amazon_athena:Athena_ODBC2` | Consulta nativa: lee atom_leads.leads, atom_leads.nebula_tiempos_de_agentes | 27 | Consulta SQL: columnas del censo; lee del catálogo atom_leads.leads, atom_leads.nebula_tiempos_de_agentes | GC - Leads MG |
 
 ## 3. Columnas por tabla
 
@@ -47,7 +47,7 @@ Referencia: `amazon_athena:Athena_ODBC2/AwsDataCatalog/bi_materialized_data/entr
 | `añomodelo` | string | AñoModelo (GC - Flotillas) | — |
 | `modelo` | string | Modelo (GC - Flotillas) | — |
 | `cedulavendedor` | string | CedulaVendedor (GC - Flotillas) | Sí (por el nombre) |
-| `nombrevendedor` | string | NombreVendedor (GC - Flotillas) | — |
+| `nombrevendedor` | string | NombreVendedor (GC - Flotillas) | Sí (por el nombre) |
 | `nit` | string | Nit (GC - Flotillas, lo cambia a int64) | Sí (por el nombre) |
 | `nombretercero` | string | NombreTercero (GC - Flotillas) | Sí (por el nombre) |
 | `cantidad` | int | Cantidad (GC - Flotillas) | — |
@@ -69,7 +69,7 @@ Referencia: `amazon_athena:Athena_ODBC2/AwsDataCatalog/bi_materialized_data/entr
 | `codunidadnegocio` | int | codunidadnegocio (GC - Flotillas) | — |
 | `nombreunidadnegocio` | string | nombreunidadnegocio (GC - Flotillas) | — |
 | `tipocliente` | string | tipocliente (GC - Flotillas) | — |
-| `nombrevendedorhomologado` | string | nombrevendedorhomologado (GC - Flotillas) | — |
+| `nombrevendedorhomologado` | string | nombrevendedorhomologado (GC - Flotillas) | Sí (por el nombre) |
 | `clase` | string | clase (GC - Flotillas) | — |
 | `color` | string | color (GC - Flotillas) | — |
 | `esultimamodificacion` | int | esultimamodificacion (GC - Flotillas) | — |
@@ -180,17 +180,17 @@ where upper(brand_name) like '%MG%'
 | `brand_name` | string | brand_name (GC - Leads MG) | — |
 | `wholesaler` | smallint | wholesaler (GC - Leads MG) | — |
 | `adviser_id` | bigint | adviser_id (GC - Leads MG) | — |
-| `adviser_name` | string | adviser_name (GC - Leads MG) | — |
+| `adviser_name` | string | adviser_name (GC - Leads MG) | Sí (por el nombre) |
 | `adviser_email` | string | adviser_email (GC - Leads MG) | Sí (por el nombre) |
-| `adviser_document_type` | string | adviser_document_type (GC - Leads MG) | — |
-| `adviser_document_number` | string | adviser_document_number (GC - Leads MG) | — |
+| `adviser_document_type` | string | adviser_document_type (GC - Leads MG) | Sí (por el nombre) |
+| `adviser_document_number` | string | adviser_document_number (GC - Leads MG) | Sí (por el nombre) |
 | `concessionaire_id` | bigint | concessionaire_id (GC - Leads MG) | — |
 | `concessionaire_names` | string | concessionaire_names (GC - Leads MG) | — |
 | `client_name` | string | client_name (GC - Leads MG) | — |
 | `client_phone` | string | client_phone (GC - Leads MG) | — |
 | `client_email` | string | client_email (GC - Leads MG) | Sí (por el nombre) |
-| `client_document_type_name` | string | client_document_type_name (GC - Leads MG) | — |
-| `client_document_number` | string | client_document_number (GC - Leads MG) | — |
+| `client_document_type_name` | string | client_document_type_name (GC - Leads MG) | Sí (por el nombre) |
+| `client_document_number` | string | client_document_number (GC - Leads MG) | Sí (por el nombre) |
 | `model_id` | bigint | model_id (GC - Leads MG) | — |
 | `model_name` | string | model_name (GC - Leads MG) | — |
 | `model_year` | string | model_year (GC - Leads MG) | — |
@@ -320,7 +320,7 @@ where not brand_name is null
 | `medium_value` | Calculada o renombrada en el SQL (en el tablero: string) | medium_value (GC - Leads MG) | — |
 | `category_name` | Calculada o renombrada en el SQL (en el tablero: string) | category_name (GC - Leads MG) | — |
 | `brand_name` | Calculada o renombrada en el SQL (en el tablero: string) | brand_name (GC - Leads MG) | — |
-| `adviser_name` | Calculada o renombrada en el SQL (en el tablero: string) | adviser_name (GC - Leads MG) | — |
+| `adviser_name` | Calculada o renombrada en el SQL (en el tablero: string) | adviser_name (GC - Leads MG) | Sí (por el nombre) |
 | `adviser_email` | Calculada o renombrada en el SQL (en el tablero: string) | adviser_email (GC - Leads MG) | Sí (por el nombre) |
 | `client_name` | Calculada o renombrada en el SQL (en el tablero: string) | client_name (GC - Leads MG) | — |
 | `client_phone` | Calculada o renombrada en el SQL (en el tablero: string) | client_phone (GC - Leads MG) | — |

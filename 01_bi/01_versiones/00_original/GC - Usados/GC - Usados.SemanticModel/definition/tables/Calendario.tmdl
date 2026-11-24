@@ -1,0 +1,94 @@
+table Calendario
+	lineageTag: 239f980c-b23e-4821-8d07-ebb562b345b9
+
+	column Fecha
+		formatString: Short Date
+		lineageTag: 922026f1-c663-4124-849c-7d75f3b33795
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		variation Variación
+			isDefault
+			relationship: a919ad89-ffab-4465-ad79-9be3697add6f
+			defaultHierarchy: LocalDateTable_1d34ebb3-e5df-46cf-a065-7ad89747cb22.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Día = DAY(Calendario[Fecha])
+		formatString: 0
+		lineageTag: 65d40740-4f8a-4c99-944d-954f33c92d06
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Día habil' = WEEKDAY(Calendario[Fecha],2)
+		formatString: 0
+		lineageTag: b42b3fd8-983a-4585-8534-8cf6bc650c4c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes = MONTH(Calendario[Fecha])
+		formatString: 0
+		lineageTag: 6f587159-44ec-4755-bd99-977aa1bdbe75
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mes nombre' =
+			SWITCH(TRUE(),
+			Calendario[Mes]=1,"Enero",
+			Calendario[Mes]=2,"Febrero",
+			Calendario[Mes]=3,"Marzo",
+			Calendario[Mes]=4,"Abril",
+			Calendario[Mes]=5,"Mayo",
+			Calendario[Mes]=6,"Junio",
+			Calendario[Mes]=7,"Julio",
+			Calendario[Mes]=8,"Agosto",
+			Calendario[Mes]=9,"Septiembre",
+			Calendario[Mes]=10,"Octubre",
+			Calendario[Mes]=11,"Noviembre",
+			Calendario[Mes]=12,"Diciembre")
+		lineageTag: f61b725a-0d1d-4251-982a-2bb16d524781
+		summarizeBy: none
+		sortByColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Año = YEAR(Calendario[Fecha])
+		formatString: 0
+		lineageTag: a2327e2e-0fb3-4491-af64-a228b96afd65
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Día Semana' = ```
+			UPPER(LEFT(FORMAT([Fecha], "dddd"), 1)) & LOWER(MID(FORMAT([Fecha], "dddd"), 2, LEN(FORMAT([Fecha], "dddd"))))
+			
+			```
+		lineageTag: f8add281-e53c-4eb3-908a-e44d61b05776
+		summarizeBy: none
+		sortByColumn: '# Día Semana'
+
+		annotation SummarizationSetBy = Automatic
+
+	column '# Día Semana' = WEEKDAY([Fecha],2)
+		formatString: 0
+		lineageTag: 40e161a0-59ae-40ed-9f94-cd0319798fb4
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column '# Día - Día Semana' = [Día]&" - "&[Día Semana]
+		lineageTag: 1dc1751a-fa69-4b8b-b700-b37a6d0208a1
+		summarizeBy: none
+		sortByColumn: Día
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = calculated
+		mode: import
+		source = CALENDAR(MIN(LinkTable[Fecha]),MAX(LinkTable[Fecha]))
+
+	annotation PBI_Id = 4b23a977156a4790b1d1e0a756270f52
+

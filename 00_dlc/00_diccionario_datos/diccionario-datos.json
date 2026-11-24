@@ -1,7 +1,7 @@
 {
-  "diccionario_id": "20261120T144231-diccionario",
-  "generado": "2026-11-20T14:42:31-05:00",
-  "version": "2.4.1",
+  "diccionario_id": "20261124T082827-diccionario",
+  "generado": "2026-11-24T08:28:27-05:00",
+  "version": "2.4.2",
   "ejecutor": "miguel.b@nebula.com.co",
   "censos": [
     {
@@ -92,6 +92,7 @@
       ],
       "sql": null,
       "origen_nativo": null,
+      "base": null,
       "nombre": "entregas_totales",
       "columnas": {
         "fechadecorte": {
@@ -411,7 +412,7 @@
             "GC - Flotillas": "NombreVendedor"
           },
           "quitada_en": [],
-          "pii": false,
+          "pii": true,
           "tipo_real": "string",
           "en_catalogo": true,
           "tipo": "string",
@@ -808,7 +809,7 @@
             "GC - Flotillas": "nombrevendedorhomologado"
           },
           "quitada_en": [],
-          "pii": false,
+          "pii": true,
           "tipo_real": "string",
           "en_catalogo": true,
           "tipo": "string",
@@ -982,6 +983,7 @@
       ],
       "sql": "select distinct\nlead_id\n,campaing_name\n,medium_value\n,category_name\n,brand_name\n,adviser_name\n,adviser_email\n,client_name\n,client_phone\n,client_email\n,created_at\n,updated_at\n,lead_created_at\n,management_time\n,nombre_origen\n,grupo\n,atencion\n,primer_usuario\n,primer_grupo\n,tipificacion\n,atendido\n,ultima_actualizacion\n,fecha_asignacion\n,asignado\n,canal\n,fh_primer_mensaje_agente\n,fh_asignacion_primera\nfrom\n(select\n lead_id\n,upper(nombre_campania) as campaing_name\n,case when trim(split_part(canal, '-', 1))='WA' then 'Whatsapp'  \n      when trim(split_part(canal, '-', 1))='IG' then 'Redes Sociales'\n      when trim(split_part(canal, '-', 1))='FB' then 'Redes Sociales'\n      end as medium_value\n,case when lower(customtipodenegocio)='taller' then 'Posventa' when trim(customtipodenegocio) = '' then 'Sin definir' else customtipodenegocio end as category_name\n,case when canal2 <> '' then 'MG' else null end as brand_name\n,b.agente as adviser_name\n,b.email_agente as adviser_email\n,nombre_cliente as client_name\n,telefono as client_phone\n,correo as client_email\n,b.fh_asignacion as created_at\n,b.ultima_actualizacion2 as updated_at\n,fecha_inicio_conversacion as lead_created_at\n,b.tiempo_de_atencion as management_time\n,nombre_origen\n,b.grupo\n,b.atencion\n,primer_usuario\n,primer_grupo\n,tipificacion\n,atendido\n,ultima_actualizacion\n,fecha_asignacion\n,asignado\n,canal\n,b.fh_primer_mensaje_agente\n,b.fh_asignacion_primera\nfrom atom_leads.leads\n\n-- Canal MG\nleft join\n(select distinct\ncanal as canal2\nfrom atom_leads.leads\nwhere (upper(nombre_campania) like '%MG%' or upper(grupo) like '%MG%') and (lower(canal) like '%MG%' or lower(canal) like '%+%')\n) m\non canal2 = canal\n\n--Ultima Gestion\nleft join\n(select distinct\n*\nfrom\n(select distinct\n LAST_VALUE(grupo)                  OVER (PARTITION BY lead_id ORDER BY fh_asignacion asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as grupo\n,LAST_VALUE(agente)                 OVER (PARTITION BY lead_id ORDER BY fh_asignacion asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as agente\n,LAST_VALUE(email_agente)           OVER (PARTITION BY lead_id ORDER BY fh_asignacion asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as email_agente\n,LAST_VALUE(fh_asignacion)          OVER (PARTITION BY lead_id ORDER BY fh_asignacion asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as fh_asignacion\n,LAST_VALUE(fh_asignacion)          OVER (PARTITION BY lead_id ORDER BY fh_asignacion desc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as fh_asignacion_primera\n,LAST_VALUE(channel_name)           OVER (PARTITION BY lead_id ORDER BY fh_asignacion asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as channel_name\n,LAST_VALUE(tiempo_de_atencion)     OVER (PARTITION BY lead_id ORDER BY fh_asignacion asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as tiempo_de_atencion\n,LAST_VALUE(ultima_actualizacion)   OVER (PARTITION BY lead_id ORDER BY fh_asignacion asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as ultima_actualizacion2\n,LAST_VALUE(atencion)               OVER (PARTITION BY lead_id ORDER BY fh_asignacion asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as atencion\n,LAST_VALUE(categoria_atencion)     OVER (PARTITION BY lead_id ORDER BY fh_asignacion asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as categoria_atencion\n,LAST_VALUE(fh_primer_mensaje_agente)     OVER (PARTITION BY lead_id ORDER BY fh_primer_mensaje_agente desc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as fh_primer_mensaje_agente\n,lead_id as lead_id2\nfrom atom_leads.nebula_tiempos_de_agentes)a)b\non lead_id2 = lead_id\n)a\nwhere not brand_name is null",
       "origen_nativo": "AmazonAthena.Databases(\"Athena_ODBC2\", null, []){[Kind=\"Database\"]}[Data]",
+      "base": null,
       "nombre": "Consulta Atom c1cfb0",
       "columnas": {
         "lead_id": {
@@ -1090,7 +1092,7 @@
             "GC - Leads MG": "adviser_name"
           },
           "quitada_en": [],
-          "pii": false,
+          "pii": true,
           "calculada_sql": true,
           "tipo": "string",
           "tipo_real": null,
@@ -1538,6 +1540,7 @@
       ],
       "sql": "select distinct\n*\nfrom\n(select distinct\n LAST_VALUE(id)                        OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as id\n,LAST_VALUE(clasification_id)          OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as clasification_id\n,LAST_VALUE(clasification_name)        OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as clasification_name\n,LAST_VALUE(action_id)                 OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as action_id\n,LAST_VALUE(action_name)               OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as action_name\n,LAST_VALUE(status_id)                 OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as status_id\n,LAST_VALUE(status_name)               OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as status_name\n,LAST_VALUE(campaing_id)               OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as campaing_id\n,LAST_VALUE(campaing_name)             OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as campaing_name\n,LAST_VALUE(channel_id)                OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as channel_id\n,LAST_VALUE(channel_value)             OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as channel_value\n,LAST_VALUE(medium_id)                 OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as medium_id\n,LAST_VALUE(medium_value)              OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as medium_value\n,LAST_VALUE(category_id)               OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as category_id\n,LAST_VALUE(category_name)             OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as category_name\n,LAST_VALUE(country_name)              OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as country_name\n,LAST_VALUE(company_id)                OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as company_id\n,LAST_VALUE(company_name)              OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as company_name\n,LAST_VALUE(brand_id)                  OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as brand_id\n,LAST_VALUE(brand_name)                OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as brand_name\n,LAST_VALUE(wholesaler)                OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as wholesaler\n,LAST_VALUE(adviser_id)                OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as adviser_id\n,LAST_VALUE(adviser_name)              OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as adviser_name\n,LAST_VALUE(adviser_email)             OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as adviser_email\n,LAST_VALUE(adviser_document_type)     OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as adviser_document_type\n,LAST_VALUE(adviser_document_number)   OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as adviser_document_number\n,LAST_VALUE(concessionaire_id)         OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as concessionaire_id\n,LAST_VALUE(concessionaire_names)      OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as concessionaire_names\n,LAST_VALUE(client_name)               OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as client_name\n,LAST_VALUE(client_phone)              OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as client_phone\n,LAST_VALUE(client_email)              OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as client_email\n,LAST_VALUE(client_document_type_name) OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as client_document_type_name\n,LAST_VALUE(client_document_number)    OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as client_document_number\n,LAST_VALUE(model_id)                  OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as model_id\n,LAST_VALUE(model_name)                OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as model_name\n,LAST_VALUE(model_year)                OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as model_year\n,LAST_VALUE(license_plate)             OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as license_plate\n,LAST_VALUE(created_at)                OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as created_at\n,LAST_VALUE(updated_at)                OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as updated_at\n,LAST_VALUE(lead_created_at)           OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as lead_created_at\n,LAST_VALUE(management_time)           OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as management_time\n,LAST_VALUE(adviser_business_type_id)  OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as adviser_business_type_id\n,LAST_VALUE(adviser_business_type)     OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as adviser_business_type\n,lead_id\nfrom tatooine_prod_core.materialized_leads_tracking)a\n\nleft join\n(SELECT\n    lead_id as lead_id2,\n    MIN(lead_created_at) AS fecha_llegada,\n    MIN(CASE WHEN status_id <> 1 THEN created_at END) AS fecha_primera_gestion,\n    date_diff(\n        'second',\n        MIN(lead_created_at),\n        MIN(CASE WHEN status_id <> 1 THEN created_at END)\n    ) AS segundos_hasta_gestion\nFROM tatooine_prod_core.materialized_leads_tracking\nGROUP BY lead_id)k\non lead_id2 = lead_id\n\nwhere upper(brand_name) like '%MG%'",
       "origen_nativo": "AmazonAthena.Databases(\"Athena_ODBC2\", null, []){[Kind=\"Database\"]}[Data]",
+      "base": null,
       "nombre": "Consulta Orbi leads 7251fe",
       "columnas": {
         "id": {
@@ -1969,7 +1972,7 @@
             "GC - Leads MG": "adviser_name"
           },
           "quitada_en": [],
-          "pii": false,
+          "pii": true,
           "tabla_catalogo": "tatooine_prod_core.materialized_leads_tracking",
           "tipo_real": "string",
           "en_catalogo": true,
@@ -2007,7 +2010,7 @@
             "GC - Leads MG": "adviser_document_type"
           },
           "quitada_en": [],
-          "pii": false,
+          "pii": true,
           "tabla_catalogo": "tatooine_prod_core.materialized_leads_tracking",
           "tipo_real": "string",
           "en_catalogo": true,
@@ -2026,7 +2029,7 @@
             "GC - Leads MG": "adviser_document_number"
           },
           "quitada_en": [],
-          "pii": false,
+          "pii": true,
           "tabla_catalogo": "tatooine_prod_core.materialized_leads_tracking",
           "tipo_real": "string",
           "en_catalogo": true,
@@ -2140,7 +2143,7 @@
             "GC - Leads MG": "client_document_type_name"
           },
           "quitada_en": [],
-          "pii": false,
+          "pii": true,
           "tabla_catalogo": "tatooine_prod_core.materialized_leads_tracking",
           "tipo_real": "string",
           "en_catalogo": true,
@@ -2159,7 +2162,7 @@
             "GC - Leads MG": "client_document_number"
           },
           "quitada_en": [],
-          "pii": false,
+          "pii": true,
           "tabla_catalogo": "tatooine_prod_core.materialized_leads_tracking",
           "tipo_real": "string",
           "en_catalogo": true,

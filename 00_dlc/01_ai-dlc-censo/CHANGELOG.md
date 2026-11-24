@@ -1,5 +1,67 @@
 # CHANGELOG — AI-DLC-CENSO
 
+## v2.3.12 — 2026-11-24
+
+Revisión automática de la carga. En el censo de GC - Usados hecho por Kiro con v2.3.11 se escaparon cuatro asuntos que
+estaban en el código: la tarjeta «Facturados No Entregados» suma `Cantidad`, que solo traen las filas anexadas de la tabla
+escrita a mano `Consignados`, y esas filas pueden quedar fuera por un filtro posterior (la IA lo atribuyó al SQL); `Stock_VO`
+y `spiga_Compras_SEL_StockVO` leen la misma fuente; `Terceros` carga datos personales que no se usan; en `Stock_VO`, la
+columna «NombreMarca» es en realidad la unidad de negocio.
+
+- **R68 (nueva):** `borrador` registra filas `H-A` al final de la sección 16 para (1) filas anexadas: columnas que no
+  traen y que usan los pasos siguientes, filtro posterior que puede dejarlas fuera, columnas del modelo que solo traen ellas
+  y medidas que las usan (Riesgo, «Fuentes», `Inferido`, `Alta` si el filtro descarta vacíos y una medida las usa);
+  (2) tablas que leen la misma fuente; (3) datos personales cargados por tabla, con los que no se usan; (4) una columna
+  quitada cuyo nombre toma después otra columna.
+- Las filas `H-A` pueden tener certeza `Inferido` (la de filas anexadas: no se ejecuta el modelo).
+- Marcadores de la IA reforzados: 5.1 (tabla puente, misma fuente, filas anexadas), 10 (seguir cada columna de la medida
+  hasta su origen), 15 (servidor y base de cada fuente, tablas anexadas, conexiones desactivadas) y 16 (revisar las filas
+  R68; hasta cuándo llegan las tablas escritas a mano con fechas).
+- Posible dato personal: una columna que empieza por «tipo» (por ejemplo «TIPO MATRICULA») no se marca.
+- Reglas, criterios, checklist, README y guía de Kiro al día; guías reinstaladas.
+
+Efecto en censos existentes: el de GC - Usados se elimina para rehacerlo con Kiro y el diccionario se regenera sin él; los
+de GC - Flotillas y GC - Leads MG siguen válidos y, al repetirlos, ganan la fila de datos personales.
+
+## v2.3.11 — 2026-11-23
+
+Fuentes bien detectadas. En la revisión del censo de GC - Usados: `runt_final` figuraba como fuente Redshift (la conexión
+Redshift estaba comentada; la activa es Athena) y no se comparaba con el catálogo; `DBMLC_0190.dbo.Empresas` aparecía como
+`dbo.empresas`, sin decir que está en otra base del servidor `USCVMCPSCB-10\PSCNOMINABD3`; las seis tablas de flujos de datos
+de Power BI no decían de qué flujo y entidad salen; `VO` decía solo «Table.Combine» (viene del Excel `Finandina.xlsx` de
+SharePoint, hojas BD2 y BD3); la tabla escrita a mano `Consignados` no estaba en 3.3; dos columnas que usa la carga de
+`entregas_totales` figuraban como candidatas a depuración, y once alertas «referencia que no existe» eran falsas.
+
+- **R61 precisada — cada fuente con su ubicación:** 3.1 tiene la columna «Servidor, base o archivo» (servidor y base, DSN,
+  área de trabajo/flujo/entidad, sitio/archivo/hoja). Cada tabla que lee un SQL se nombra con su base (`DBMLC_0190.dbo.Empresas`,
+  «otra base del mismo servidor»). El código comentado se ignora en todo el análisis (censo y diccionario).
+- **Consultas compartidas** (`expressions.tmdl`, sin tabla propia): se listan en 3.1 después de las tablas, con la tabla
+  que las carga o «sin uso»; su código va en la sección 4 después del de las tablas; sus tablas embebidas van en 3.3; los
+  filtros de las que se usan son reglas de carga (14); las que nadie carga son candidatas «Consulta compartida» (17.2) y
+  una fila `H-A` las resume. «Parámetros M» lista solo los parámetros de verdad.
+- **Flujos de datos y SQL Server fuera del catálogo:** 3.2 lo dice y propone el posible equivalente en Athena por nombre,
+  con cuántas columnas del tablero coinciden; un vacío `H-A` resume los flujos de datos. Un archivo Excel o CSV lista las
+  columnas que fija su cambio de tipo.
+- **Columnas usadas al combinar consultas:** una columna que otra consulta usa como llave o expande
+  (`Table.NestedJoin` + `Table.ExpandTableColumn`) queda «Uso técnico» (PQ) con nota; antes figuraba como candidata. Las
+  columnas expandidas o combinadas se marcan «Se crea en Power Query» en 3.2.
+- **DAX sin distinguir mayúsculas:** `entregas_totales[Cantidad]` es la columna `cantidad`, como en Power BI; un comentario
+  `/*` sin cierre llega hasta el final de la expresión. Desaparecen las alertas falsas de «referencia que no existe».
+- **Tabla puente:** fila `H-A` (Riesgo, Media) cuando una tabla sin columnas en uso conecta otras por relaciones, al menos
+  una en ambos sentidos; sus candidatas de 17.2 lo dicen en la nota.
+- **Código desactivado (comentado), sin perderlo de vista:** no se toma como fuente activa, pero cada conexión comentada va al final de 3.1 como «Fuente desactivada (código comentado)» y la nueva sección **3.5** inventaría todo el código comentado de Power Query y DAX (en GC - Usados: la conexión Redshift de `runt_final`, el filtro «Usados» de `entregas_totales`, dos uniones de `LinkTable` y fórmulas DAX de medidas y de `Tercero`); dos filas `H-A` lo resumen.
+- Tablas de fecha automáticas: sus jerarquías propias no cuentan como uso del tablero («Uso técnico»).
+- Tabla de pasos de la sección 4: el nombre del paso anterior ya no aparece como columna («Elimina: Filas filtradas…»), un
+  paso comentado no se pega al nombre del siguiente, los filtros listan solo las columnas que evalúan y la combinación y la
+  expansión muestran sus llaves y columnas nuevas.
+- Posible dato personal (regla del diccionario): agrega NIF, nombres de personas (clientes, vendedores, asesores,
+  analistas), sexo o género, placa o matrícula; no marca fechas ni ciudades.
+- Diccionario de datos v2.4.2 (mismos cambios del lado del diccionario: flujos de datos, SharePoint, código comentado,
+  tablas SQL con su base, consultas compartidas).
+
+Efecto en censos existentes: los de GC - Flotillas y GC - Leads MG siguen válidos; al repetirlos, 3.1 gana la columna
+«Servidor, base o archivo». El de GC - Usados se elimina para rehacerlo con Kiro con este ritual; el diccionario se regenera sin él.
+
 ## v2.3.10 — 2026-11-13
 
 Condiciones del SQL que no filtran como parecen. En el SQL de «Atom» (GC - Leads MG), `lower(canal) like '%MG%'` convierte el canal a minúsculas y lo compara con «MG» en mayúsculas: nunca se cumple, y en la práctica solo entran los canales con «+». La IA no lo detectó al leer el SQL.

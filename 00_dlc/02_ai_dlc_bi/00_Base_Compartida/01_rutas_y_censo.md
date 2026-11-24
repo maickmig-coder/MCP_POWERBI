@@ -18,6 +18,9 @@ MCP_POWERBI\
 │       ├── 00_fuentes\
 │       │   └── Logo_Nebula.png
 │       ├── 01_Creacion\
+│       │   ├── scripts\guia_creacion.py      (genera la guía de filtros y formatos)
+│       │   ├── guia\guia-filtros-y-formatos.md (generada; no se edita a mano)
+│       │   └── kiro\steering\                (disparadores de Creación para Kiro)
 │       ├── 02_Modificacion\
 │       └── 03_Depuracion\
 ├── 01_bi\
@@ -25,11 +28,11 @@ MCP_POWERBI\
 │       ├── 00_original\[Nombre exacto BI]\          primera versión aprobada
 │       ├── NN_<proceso>_<ID>\[Nombre exacto BI]\     versiones siguientes (01_modificacion_MOD-001, 02_depuracion_DEP-001…)
 │       └── 01_kiro\[Nombre exacto BI]\               copia de trabajo del agente (NO es una versión)
-├── 01_documentacion_tableros\
 └── 02_censo\
     ├── REGISTRO_CONTROL_TABLEROS.md      ← registro central de todos los tableros
     └── [Nombre exacto BI]\
         ├── README.md                     ← historial de trabajo del tablero (creación, modificaciones, depuraciones)
+        ├── [Nombre exacto BI] - levantamiento.md ← requerimientos y decisiones de la creación
         ├── [Nombre exacto BI] - censo.md ← censo vigente (lo escribe el DLC del censo)
         └── … (cambios, historial y revisiones del censo)
 ```

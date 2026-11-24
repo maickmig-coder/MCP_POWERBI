@@ -1,0 +1,170 @@
+table Stock_VO
+	lineageTag: 841b88f9-05f4-4bbe-b897-344d4c4a4573
+
+	column Ano_Periodo
+		dataType: int64
+		formatString: 0
+		lineageTag: a282de7c-7e21-4309-be5f-fbac9d5c928a
+		summarizeBy: sum
+		sourceColumn: Ano_Periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes_Periodo
+		dataType: int64
+		formatString: 0
+		lineageTag: c07b4ed8-8250-4a40-a628-0cd6c15cee3e
+		summarizeBy: sum
+		sourceColumn: Mes_Periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaDeCorte
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f6082ef7-4852-4afd-93e1-2a377213d846
+		summarizeBy: none
+		sourceColumn: FechaDeCorte
+
+		variation Variation
+			isDefault
+			relationship: 20cdfefb-01ad-48b7-bbd5-8c3817ab5276
+			defaultHierarchy: LocalDateTable_8ca04138-3e89-48ea-a942-22f3410aeb84.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column VIN
+		dataType: string
+		lineageTag: feb5c339-88f5-4bb2-8785-840780cd5dbd
+		summarizeBy: none
+		sourceColumn: VIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreEmpresa
+		dataType: string
+		lineageTag: 68988d33-e22a-46d4-b8ca-eb6db94f003d
+		summarizeBy: none
+		sourceColumn: NombreEmpresa
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdEmpresas
+		dataType: int64
+		formatString: 0
+		lineageTag: ae846002-03c3-4a2c-9a9d-a8166f999e17
+		summarizeBy: sum
+		sourceColumn: IdEmpresas
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdCentros
+		dataType: int64
+		formatString: 0
+		lineageTag: d42abfe0-3ebd-4aef-a8ae-fa1473af2ac7
+		summarizeBy: sum
+		sourceColumn: IdCentros
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdSecciones
+		dataType: int64
+		formatString: 0
+		lineageTag: 5846979b-34d5-4cd8-8c47-1dd7d8eb7c9f
+		summarizeBy: sum
+		sourceColumn: IdSecciones
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreCentro
+		dataType: string
+		lineageTag: 8cbc3a30-90ea-43d9-8ce8-2d3a428053c0
+		summarizeBy: none
+		sourceColumn: NombreCentro
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreModelo
+		dataType: string
+		lineageTag: 9cb1ba80-87fa-4ea8-ae12-380d2ada1b84
+		summarizeBy: none
+		sourceColumn: NombreModelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column DescripcionEstadoCompra
+		dataType: string
+		lineageTag: 778a5522-4c8e-4d6a-b24a-4fe0a9c20493
+		summarizeBy: none
+		sourceColumn: DescripcionEstadoCompra
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalVenta
+		dataType: double
+		lineageTag: 7f96b969-ed0a-49cb-8527-96c2161b1289
+		summarizeBy: sum
+		sourceColumn: TotalVenta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NombreMarca
+		dataType: string
+		lineageTag: b8ae98ca-6307-4995-8049-7358d79b5e88
+		summarizeBy: none
+		sourceColumn: NombreMarca
+
+		annotation SummarizationSetBy = Automatic
+
+	column NombreGama
+		dataType: string
+		lineageTag: aef466e3-8b00-4c93-894b-ece659fcb8f5
+		summarizeBy: none
+		sourceColumn: NombreGama
+
+		annotation SummarizationSetBy = Automatic
+
+	column Facturado
+		dataType: string
+		lineageTag: 89da95e1-1c6e-4f99-8149-8e52158dbec9
+		summarizeBy: none
+		sourceColumn: Facturado
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Stock_VO = m
+		mode: import
+		source =
+				let
+				    Origen = PowerPlatform.Dataflows(null),
+				    Workspaces = Origen{[Id="Workspaces"]}[Data],
+				    #"b2ee365d-2f16-431d-a22b-a3d39f915104" = Workspaces{[workspaceId="b2ee365d-2f16-431d-a22b-a3d39f915104"]}[Data],
+				    #"b8a56a41-261b-47ff-8085-1fc406ba92de" = #"b2ee365d-2f16-431d-a22b-a3d39f915104"{[dataflowId="b8a56a41-261b-47ff-8085-1fc406ba92de"]}[Data],
+				    Stock_VO_ = #"b8a56a41-261b-47ff-8085-1fc406ba92de"{[entity="Stock_VO",version=""]}[Data],
+				    #"Columnas reordenadas" = Table.ReorderColumns(Stock_VO_,{"FechaDeCorte", "IdCentros", "IdEmpresas", "IdSecciones", "NombreCentro", "FechaAlta", "FechaRecepcion", "ImporteCompra", "vin", "Matricula", "NombreMarca", "NombreGama", "NombreModelo", "DescripcionEstadoCompra", "NombreEmpresa", "DiasStock", "DescripcionCompraTipos", "ImporteBI", "CaseUnidadNegocio"}),
+				    #"Columna duplicada" = Table.DuplicateColumn(#"Columnas reordenadas", "FechaDeCorte", "FechaDeCorte - Copia"),
+				    #"Columna duplicada1" = Table.DuplicateColumn(#"Columna duplicada", "FechaDeCorte - Copia", "FechaDeCorte - Copia - Copia"),
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Columna duplicada1",{{"FechaDeCorte - Copia", "Ano_Periodo"}, {"FechaDeCorte - Copia - Copia", "Mes_Periodo"}, {"vin", "VIN"}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Columnas con nombre cambiado",{"FechaAlta", "FechaRecepcion", "Matricula", "DiasStock", "DescripcionCompraTipos"}),
+				    #"Columnas reordenadas1" = Table.ReorderColumns(#"Columnas quitadas",{"Ano_Periodo", "Mes_Periodo", "FechaDeCorte", "IdCentros", "IdEmpresas", "IdSecciones", "NombreCentro", "ImporteCompra", "VIN", "NombreMarca", "NombreGama", "NombreModelo", "NombreEmpresa", "ImporteBI", "CaseUnidadNegocio"}),
+				    #"Año extraído" = Table.TransformColumns(#"Columnas reordenadas1",{{"Ano_Periodo", Date.Year, Int64.Type}}),
+				    #"Mes extraído" = Table.TransformColumns(#"Año extraído",{{"Mes_Periodo", Date.Month, Int64.Type}}),
+				    #"Columnas reordenadas2" = Table.ReorderColumns(#"Mes extraído",{"Ano_Periodo", "Mes_Periodo", "FechaDeCorte", "VIN", "NombreEmpresa", "IdEmpresas", "IdCentros", "IdSecciones", "NombreCentro", "NombreModelo", "ImporteCompra", "NombreMarca", "NombreGama", "ImporteBI", "CaseUnidadNegocio"}),
+				    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Columnas reordenadas2",{{"ImporteBI", "TotalVenta"}}),
+				    #"Columnas quitadas2" = Table.RemoveColumns(#"Columnas con nombre cambiado1",{"ImporteCompra"}),
+				    #"Columnas quitadas1" = Table.RemoveColumns(#"Columnas quitadas2",{"NombreMarca"}),
+				    #"Columnas con nombre cambiado2" = Table.RenameColumns(#"Columnas quitadas1",{{"CaseUnidadNegocio", "NombreMarca"}}),
+				    #"Columnas reordenadas3" = Table.ReorderColumns(#"Columnas con nombre cambiado2",{"Ano_Periodo", "Mes_Periodo", "FechaDeCorte", "VIN", "NombreEmpresa", "IdEmpresas", "IdCentros", "IdSecciones", "NombreCentro", "NombreModelo", "TotalVenta", "NombreMarca", "NombreGama"}),
+				    #"Personalizada agregada" = Table.AddColumn(#"Columnas reordenadas3", "Facturado", each "Stock_vo"),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Personalizada agregada","Stock_vo","Custodio",Replacer.ReplaceText,{"Facturado"}),
+				    #"Filas filtradas" = Table.SelectRows(#"Valor reemplazado", each [DescripcionEstadoCompra] <> "Reservado"),
+				    #"Filas filtradas1" = Table.SelectRows(#"Filas filtradas", each [Ano_Periodo] >= 2025)
+				in
+				    #"Filas filtradas1"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

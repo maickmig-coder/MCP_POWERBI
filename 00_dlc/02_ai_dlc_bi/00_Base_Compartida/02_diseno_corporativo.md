@@ -1,7 +1,9 @@
 # 4. DISEÑO CORPORATIVO
 
-Versión del estándar: V10 (decisiones del 2026-11-09).
-Toda medida está expresada en px, como en el mockup corporativo. Ver 4.16 sobre la conversión a pt.
+Versión del estándar: V10.2 (decisiones del 2026-11-09 y del 2026-11-20).
+Las medidas de posición y tamaño están en px del lienzo; los tamaños de letra se aplican en **pt con el mismo número**
+(4.16). Posiciones exactas de cada elemento: `17_diccionario_formatos.md`. Elección de KPIs y gráficos:
+`18_kpis_y_graficos.md`.
 
 **Aplicación por proceso:** en **Creación** el estándar se aplica completo. En **Modificación** se conserva el diseño
 existente y el estándar se aplica a lo que el cambio crea o rediseña con aprobación. En **Depuración** no se rediseña:
@@ -21,39 +23,42 @@ el estándar solo sirve para detectar inconsistencias que afecten la integridad 
   - detalle: 2 contenedores (tabla/matriz u otro detalle).
 - La grilla de Power BI del mockup reparte el alto en tres zonas: header, cuerpo y detalle.
   Se conserva la proporción entre páginas equivalentes.
-- No ubicar visuales arbitrariamente. Si el BI requiere otra composición, registrarla como decisión aprobada.
+- No ubicar visuales arbitrariamente: usar las posiciones de `17_diccionario_formatos.md` (secciones 2 y 3, basadas en
+  el tablero de referencia «Cotizaciones»). Si el BI requiere otra composición, registrarla como decisión aprobada.
 
 ## 4.1 Header
 
 ### Contenedor
 - Tipo: rectángulo.
 - Color: `#323131`.
-- Alto: 155. Ancho de referencia: 1279 (todo el ancho del lienzo).
-- La altura definida debe conservarse.
+- Alto: **156** (medido en los censos: 156–157; reemplaza el 155 anterior). Ancho: 1280 (todo el lienzo).
+- La altura definida debe conservarse. Posición exacta de título, separador, última actualización, logo y
+  segmentaciones: `17_diccionario_formatos.md`, sección 2. El separador va donde termina el título y la última
+  actualización siempre pegada al separador, a la misma distancia.
 - El header contiene: título, separador, última actualización, logo y la fila de segmentaciones (4.2).
 
 ### Título
 - Fuente: Segoe UI, negrilla, 24 px, `#FFFFFF`.
-- Alto: 68. Ancho: depende del texto.
+- Alto: 60. Ancho: según los caracteres del título (`17_diccionario_formatos.md`, 2.1).
 - Debe identificar claramente BI, módulo o sección.
 
 ### Separador
 - Forma: línea vertical, remate plano.
 - Borde: `#FFFFFF`.
-- Ubicación: entre el título y el bloque de última actualización.
+- Ubicación: limitado a donde termina el título (5 px después), entre el título y el bloque de última actualización.
 
 ### Última actualización (dos líneas)
 - Etiqueta "Última actualización:": Segoe UI regular, 10 px, `#FFFFFF`.
 - Valor (fecha y hora): Segoe UI negrilla, 12 px, `#FFFFFF`.
-- Bloque: alto 68, ancho 226.
-- El valor proviene de la tabla auxiliar de fecha de actualización del modelo
-  (patrón de referencia: `DateTimeZone.SwitchZone(DateTimeZone.LocalNow(), -5, 0)`; ver tablas auxiliares del diccionario de datos).
+- Bloque: alto 68, ancho 226, en y 7, siempre 15 px después del separador.
+- El valor proviene de la tabla auxiliar `Fecha De Actualización`
+  (`DateTimeZone.SwitchZone(DateTimeZone.LocalNow(), -5, 0)`; patrón completo en `17_diccionario_formatos.md`, 2.3).
 
 ### Logo
 - Se usa **únicamente el logo Nebula**, como en el mockup corporativo.
 - Fuente oficial: `MCP_POWERBI\00_dlc\02_ai_dlc_bi\00_fuentes\Logo_Nebula.png`
 - Ubicación: parte superior derecha del header.
-- No agregar logos de marca (CasaToro, Motorysa u otros) en un BI nuevo, salvo una excepción aprobada y registrada.
+- No agregar logos de marca (CasaToro, Motorysa u otros) en un BI nuevo (decisión del equipo, 2026-11-20: solo Nebula).
 - No sustituirlo ni moverlo de lado. Si la fuente no está disponible, informar y solicitar la fuente o autorización.
 
 ## 4.2 Segmentaciones (estilo oscuro — vigente)
@@ -64,10 +69,10 @@ Estilo decidido: segmentación tipo **desplegable oscuro**, dentro del header.
 |---|---|
 | Tipo | Desplegable (dropdown) |
 | Alto | 69 |
-| Ancho | 135 (ajustable solo si el número de filtros no cabe en el ancho del header; registrar la excepción) |
+| Ancho | Según los caracteres del dato, entre 110 y 220 (regla en `17_diccionario_formatos.md`, 4.1; la IA lo calcula) |
 | Fondo del contenedor | `#474747` |
 | Borde | `#323131` |
-| Esquinas | Redondeadas (radio exacto: pendiente, ver 4.17) |
+| Esquinas | Radio **6** (decisión 4.17-6, igual que las 52 segmentaciones censadas) |
 | Encabezado (nombre del campo) | Segoe UI negrilla, 10 px, `#FFFFFF` |
 | Texto del selector y de los valores | Segoe UI regular, 12 px, `#FFFFFF` |
 | Fondo de la lista de valores | `#474747` |
@@ -94,7 +99,13 @@ Reglas:
 - el título debe corresponder al campo real;
 - no repetir el mismo campo en dos segmentaciones de la misma página.
 
-Nota: esta jerarquía proviene del dominio Leads. Para otros dominios ver la decisión pendiente en 4.17.
+Nota: esta jerarquía proviene del dominio Leads. En otros dominios se usa el orden genérico (4.17-5):
+**tiempo** (año, trimestre, mes) → **organización** (empresa, centro, región, asesor) → **negocio** (marca, línea,
+categoría, campaña) → **específicos** del tablero.
+
+Qué filtros lleva un tablero lo decide el analista. La IA propone filtros que **existan en la fuente** y sean útiles
+para las preguntas del tablero, apoyándose en los filtros más usados de los censos
+(`01_Creacion/guia/guia-filtros-y-formatos.md`, sección 3).
 
 ## 4.3 Botones
 
@@ -123,10 +134,10 @@ el dibujo y los tableros de referencia muestran texto azul sobre blanco.
 | Ejes, categorías y leyendas | Segoe UI regular, 10 px, `#323131` |
 | Etiquetas de datos | Segoe UI regular, 10 px, texto `#323131`, fondo `#F5F5FA` |
 
-El tipo se selecciona según propósito:
+El tipo se selecciona según la pregunta que responde (tabla completa y reglas en `18_kpis_y_graficos.md`):
 - evolución temporal → líneas;
-- comparación → barras;
-- proporción → pie/donut cuando sea apropiado (pocas categorías);
+- ranking o comparación → barras horizontales ordenadas;
+- proporción, participación, cuartiles o rangos → pie/donut con categoría y porcentaje (máximo 6 porciones);
 - KPI → tarjeta;
 - detalle → tabla;
 - cruce → matriz.
@@ -144,12 +155,12 @@ El tipo se selecciona según propósito:
 | Radio | 6 px |
 | Nombre del dato | Segoe UI regular, 10 px, `#323131` |
 | Valor | Segoe UI negrilla, 16 px, `#323131` por defecto |
-| Ícono / ilustración | A la izquierda; tamaño pendiente (el mockup indica `00 px`, ver 4.17) |
+| Ícono / ilustración | Por defecto sin ícono (4.17-7); si el analista lo pide, a la izquierda y con el tamaño que indique |
 
 El color del valor puede cambiar según lo que comunique:
 - neutro → `#323131`;
 - informativo → `#1A73E8`;
-- positivo / negativo → tokens de feedback (4.9), respetando el contraste de 4.12.
+- positivo / negativo → tokens de feedback (4.9) en tono 700 (`#4B8435` / `#B53737`), que cumplen el contraste de 4.12.
 
 ## 4.7 Tipografía general
 
@@ -271,8 +282,8 @@ Contraste sobre `#FFFFFF` de los colores 500, tomado del mockup:
 
 Tonos que sí cumplen como texto sobre blanco: `teal-600` (4.67), `orange-700` (6.08),
 `success-700` (4.52), `red-feedback-700` (5.89).
-Cuál tono usar en los valores de KPI es una decisión pendiente (4.17). Mientras no se decida, la IA debe
-advertir el incumplimiento de contraste cuando un texto use un color marcado "No cumple".
+Los valores de KPI con color de estado usan el tono **700** (decisión 4.17-4). La IA advierte el incumplimiento de
+contraste cuando un texto use un color marcado "No cumple".
 
 ## 4.13 Leyendas, tablas y navegación
 
@@ -300,7 +311,8 @@ header, título, última actualización, logo, segmentaciones, KPI, botones, ley
   - `dataColors` en el orden de 4.8;
   - `foreground` `#323131`, `foregroundNeutralTertiary` `#898C93`, `background` `#FFFFFF`,
     `backgroundLight` `#F6F6F5`, `tableAccent` `#B8D4F8`;
-  - `good` `#4B8435`*, `bad` `#B53737`* (*sujetos a la decisión 4.17-4);
+  - `good` `#4B8435`, `bad` `#B53737` (tono 700, decisión 4.17-4). El `Tema_1_BI_Nebula` de los tableros actuales
+    trae `#6ABA4B` / `#FF4E4E`: al reutilizarlo en un BI nuevo, cambiar esos dos valores;
   - familia tipográfica Segoe UI;
   - fondo de página `#F6F6F5`; fondo de visuales `#FFFFFF`.
 - Las capturas de "Customize theme" del material de referencia son de un tutorial externo: sus valores
@@ -311,22 +323,23 @@ header, título, última actualización, logo, segmentaciones, KPI, botones, ley
 
 El mockup usa px; Power BI formatea texto en pt (1 pt = 1.333 px a 96 ppp).
 Equivalencias de referencia: 10 px ≈ 7.5 pt, 12 px = 9 pt, 14 px ≈ 10.5 pt, 16 px = 12 pt, 24 px = 18 pt.
-La regla de aplicación está pendiente (4.17-1). Hasta decidirla, la IA debe declarar en el registro de construcción
-qué interpretación aplicó.
+Regla de aplicación (4.17-1, decidida por evidencia): **el número del diseño se aplica tal cual en pt**
+(título 24 pt, fecha 12 pt, etiqueta 10 pt), como ya lo hacen los tableros censados. Las posiciones y tamaños de
+los contenedores sí son px del lienzo.
 
 ## 4.17 Decisiones pendientes
 
 | # | Tema | Opciones | Estado |
 |---:|---|---|---|
-| 1 | Unidades | Aplicar el número tal cual en pt / convertir px → pt | Pendiente |
+| 1 | Unidades | Aplicar el número tal cual en pt / convertir px → pt | **Decidida (2026-11-20):** tal cual en pt, como los tableros censados |
 | 2 | dataColors 6–8 repiten 1–3 | Mantener / sustituir por tonos 300 o 700 de las familias | Pendiente |
 | 3 | Color de advertencia (estado intermedio) | `orange-500` / otra familia / no usar | Pendiente |
-| 4 | Tono para valores KPI de feedback | 500 (no cumple contraste) / 700 (cumple) | Pendiente |
-| 5 | Jerarquía de filtros fuera de Leads | Genérica (tiempo → organización → negocio → específicos) / una por dominio | Pendiente |
-| 6 | Radio de esquinas de segmentaciones | Valor exacto | Pendiente |
-| 7 | Tamaño del ícono en Datos relevantes | Valor exacto | Pendiente |
+| 4 | Tono para valores KPI de feedback | 500 (no cumple contraste) / 700 (cumple) | **Decidida (2026-11-20, equipo):** 700, como pide el diseño |
+| 5 | Jerarquía de filtros fuera de Leads | Genérica (tiempo → organización → negocio → específicos) / una por dominio | **Decidida (2026-11-20):** genérica; el analista decide qué filtros van (4.2) |
+| 6 | Radio de esquinas de segmentaciones | Valor exacto | **Decidida (2026-11-20):** 6, igual que todas las segmentaciones censadas |
+| 7 | Tamaño del ícono en Datos relevantes | Valor exacto | **Por defecto sin ícono**; si el analista pide ícono, se pregunta el tamaño |
 
-Mientras una decisión esté pendiente, la IA no la resuelve por su cuenta: la pregunta en el levantamiento
+Mientras una decisión esté pendiente (2 y 3), la IA no la resuelve por su cuenta: la pregunta en el levantamiento
 o registra el supuesto aplicado.
 
 ## Ruta oficial actual del logo

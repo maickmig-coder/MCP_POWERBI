@@ -29,7 +29,7 @@ import unicodedata
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-VERSION = "2.4.1"
+VERSION = "2.4.2"
 TZ = timezone(timedelta(hours=-5))
 EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 
@@ -57,6 +57,8 @@ CONECTORES = {
     "SharePoint.Contents": "SharePoint",
     "Web.Contents": "Web",
     "Folder.Files": "Carpeta",
+    "PowerPlatform.Dataflows": "Flujo de datos de Power BI",
+    "PowerBI.Dataflows": "Flujo de datos de Power BI",
 }
 ARCHIVO = {"Archivo Excel", "Archivo CSV", "SharePoint", "Web", "Carpeta"}
 
@@ -95,10 +97,24 @@ def tipo_m_catalogo(tipo: str) -> str:
 FAMILIA_M = {"type text": "texto", "Int64.Type": "número", "type number": "número", "Currency.Type": "número",
              "type logical": "lógico", "type datetime": "fecha", "type date": "fecha", "type datetimezone": "fecha"}
 
-# Nombres que sugieren dato personal (marca automática por nombre; no se confirma aquí)
-PII_RE = re.compile(r"(cedula|c[eé]dula|nit\b|^nit$|documento|correo|e-?mail|telefono|tel[eé]fono|celular|"
-                    r"direccion|direcci[oó]n|placa|pasaporte|nombretercero|nombre_cliente|cliente_nombre)", re.I)
+# Nombres que sugieren dato personal (marca automática por nombre; no se confirma aquí). Cubre documentos (cédula, NIT,
+# NIF), contacto (correo, teléfono, dirección), nombres de personas (clientes, terceros, vendedores, asesores, analistas,
+# propietarios), sexo o género y placa o matrícula del vehículo. Una columna de fecha («fecha_de_pte_documentos») no es
+# un dato personal aunque su nombre lo mencione: ver es_dato_personal().
+PII_RE = re.compile(r"(c[eé]dula|_?document(o|_)?|^document$|\bnit\b|^nit|nit$|nif|correo|e-?mail|tel[eé]fono|celular|"
+                    r"direcci[oó]n|placa|^plate$|matr[ií]cula|pasaporte|"
+                    r"nombre_?tercero|nombre_?cliente|cliente_?nombre|nombre_?vendedor|nombre_?asesor|^nombres?$|apellido|"
+                    r"buyer_?name|adviser_?name|^asesor$|^analista$|propietario|g[eé]nero|^sexo$)", re.I)
 SECRETO_RE = re.compile(r"(password|pwd|secret|token|accesskey|secretkey|apikey|api_key)\s*[=:]\s*\S", re.I)
+
+
+def es_dato_personal(nombre: str) -> bool:
+    """¿El nombre de la columna sugiere un dato personal? Las fechas no lo son («fecha_de_pte_documentos»), ni las
+    columnas de ciudad («ciudad_residencia_propietario» es un lugar, no una persona)."""
+    n = (nombre or "").strip()
+    if re.match(r"(?i)(fecha|ciudad|municipio|departamento|tipo)", n):  # «TIPO MATRICULA» es un tipo, no una persona
+        return False
+    return bool(PII_RE.search(n))
 
 
 # ----------------------------------------------------------------------------- utilidades
@@ -230,11 +246,65 @@ def texto_m(literal: str) -> str:
     return s
 
 
+def sin_comentarios_m(codigo: str) -> str:
+    """Código M sin comentarios (// y /* */) fuera de los textos. Un conector dentro de un comentario (por ejemplo, una
+    conexión a Redshift desactivada con /* … */) no es la fuente de la consulta."""
+    out, i, n = [], 0, len(codigo or "")
+    while i < n:
+        ch = codigo[i]
+        if ch == '"':
+            j = i + 1
+            while j < n and not (codigo[j] == '"' and codigo[j + 1:j + 2] != '"'):
+                j += 2 if codigo[j] == '"' else 1
+            out.append(codigo[i:j + 1])
+            i = j + 1
+        elif codigo.startswith("//", i):
+            j = codigo.find("\n", i)
+            i = n if j < 0 else j
+        elif codigo.startswith("/*", i):
+            j = codigo.find("*/", i + 2)
+            out.append("\n" * codigo.count("\n", i, n if j < 0 else j))
+            i = n if j < 0 else j + 2
+        else:
+            out.append(ch)
+            i += 1
+    return "".join(out)
+
+
+def tablas_sql_completas(sql: str, base: str | None = None) -> list[str]:
+    """Tablas que lee un SQL con su nombre completo, como están escritas: «base.esquema.tabla». Si el SQL no dice la base
+    (dos partes), se antepone la base de la conexión. Así se ve que `DBMLC_0190.dbo.Empresas` está en otra base del
+    mismo servidor. Sin repetir (sin distinguir mayúsculas)."""
+    s = re.sub(r"--[^\n]*|/\*.*?\*/", " ", sql or "", flags=re.S)
+    s = re.sub(r"'(?:[^']|'')*'", "''", s)
+    cte = {x.lower() for x in re.findall(r"(?:\bwith|,)\s*\"?(\w+)\"?\s+as\s*\(", s, flags=re.I)}
+    out, vistos = [], set()
+    for m in re.finditer(r'\b(?:from|join)\s+((?:["\[]?[\w$]+["\]]?\s*\.\s*){0,2}["\[]?[\w$]+["\]]?)', s, flags=re.I):
+        partes = [p.strip().strip('"[]') for p in m.group(1).split(".")]
+        if len(partes) < 2 or partes[-1].lower() in cte:
+            continue
+        if len(partes) == 2 and base:
+            partes = [base] + partes
+        nombre = ".".join(partes)
+        if nombre.lower() not in vistos:
+            vistos.add(nombre.lower())
+            out.append(nombre)
+    return out
+
+
 def creadas_en_m(codigo: str) -> set[str]:
-    """Columnas que crea la propia consulta M (duplicadas o agregadas), con sus nombres posteriores: no están en la base."""
+    """Columnas que crea la propia consulta M (duplicadas, agregadas, combinadas o traídas de otra consulta al expandir
+    una combinación), con sus nombres posteriores: no están en la base de esa tabla."""
+    codigo = sin_comentarios_m(codigo)
     creadas = {m.group(1).replace('""', '"') for m in
                re.finditer(r'Table\.DuplicateColumn\s*\(\s*[^,]+,\s*"(?:[^"]|"")*"\s*,\s*"((?:[^"]|"")*)"', codigo)}
     creadas |= {m.group(1).replace('""', '"') for m in re.finditer(r'Table\.AddColumn\s*\(\s*[^,]+,\s*"((?:[^"]|"")*)"', codigo)}
+    for m in re.finditer(r"Table\.(CombineColumns|ExpandTableColumn|ExpandRecordColumn)\s*\(", codigo):
+        args = argumentos(codigo, m.end() - 1)
+        if m.group(1) == "CombineColumns" and len(args) >= 4:
+            creadas |= set(cadenas_m(args[3]))
+        elif len(args) >= 3:
+            creadas |= set(cadenas_m(args[3] if len(args) >= 4 else args[2]))
     for viejo, nuevo in re.findall(r'\{\s*"((?:[^"]|"")*)"\s*,\s*"((?:[^"]|"")*)"\s*\}', codigo):
         if viejo in creadas:
             creadas.add(nuevo)
@@ -371,11 +441,15 @@ def aplicar_catalogo_sql(ob: dict, cat: dict) -> None:
     leidas = tablas_sql(ob["sql"])
     en, fuera = [x for x in leidas if x in cat], [x for x in leidas if x not in cat]
     ob["tablas_sql"] = leidas
+    # nombre completo (base.esquema.tabla) para que se vea en qué base del servidor está cada tabla
+    completas = {}
+    for n in tablas_sql_completas(ob["sql"], ob.get("base")):
+        completas.setdefault(".".join(n.lower().split(".")[-2:]), n)
     partes = ["Consulta SQL: columnas del censo"]
     if en:
-        partes.append("lee del catálogo " + ", ".join(en))
+        partes.append("lee del catálogo " + ", ".join(completas.get(x, x) for x in en))
     if fuera:
-        partes.append("lee fuera del catálogo " + ", ".join(fuera))
+        partes.append("lee fuera del catálogo " + ", ".join(completas.get(x, x) for x in fuera))
     ob["estructura"] = "; ".join(partes)
     ob["sql_en_catalogo"] = bool(leidas) and not fuera
     por_col = {}
@@ -444,7 +518,7 @@ def objeto_desde_catalogo(data: dict, clave: str, entrada: dict) -> dict:
     cols = {}
     for nombre, tipo in entrada["columnas"]:
         cols[nombre] = {"nombre_origen": nombre, "tipo_m": tipo_m_catalogo(tipo), "tipo_real": tipo,
-                        "pii": bool(PII_RE.search(nombre))}
+                        "pii": es_dato_personal(nombre)}
     ob = {"objeto_id": f"amazon_athena:{args[0]}/AwsDataCatalog/{esquema}/{tabla}", "nombre": tabla,
           "conector": "AmazonAthena.Databases", "argumentos": args, "acceso": "Navegación", "sql": None,
           "pasos_nav": [{"registro": 'Name="AwsDataCatalog",Kind="Database"', "campo": "Data", "nombre": "AwsDataCatalog"},
@@ -461,7 +535,8 @@ def objeto_desde_catalogo(data: dict, clave: str, entrada: dict) -> dict:
 # ----------------------------------------------------------------------------- análisis de M
 def analizar_m(codigo: str) -> dict:
     info = {"conector": None, "motor": None, "argumentos": [], "navegacion": [], "pasos_nav": [], "sql": None,
-            "columnas_quitadas": [], "filtros": [], "compuesto": False}
+            "columnas_quitadas": [], "filtros": [], "compuesto": False, "destino": None}
+    codigo = sin_comentarios_m(codigo)  # una conexión comentada (/* … */) no es la fuente
     # conector (el primero reconocido)
     mejor = None
     for fn in CONECTORES:
@@ -494,6 +569,17 @@ def analizar_m(codigo: str) -> dict:
                                   "campo": m.group(2), "nombre": campos.get("Item") or campos.get("Name", "")})
         if "Schema" in campos and "Item" in campos:
             info["navegacion"] += [{"Kind": "Schema", "Name": campos["Schema"]}, {"Kind": "Table", "Name": campos["Item"]}]
+        elif "workspaceId" in campos:  # flujo de datos de Power BI: área de trabajo → flujo → entidad
+            info["navegacion"].append({"Kind": "Workspace", "Name": campos["workspaceId"]})
+            info["pasos_nav"][-1]["nombre"] = "workspace"
+        elif "dataflowId" in campos:
+            info["navegacion"].append({"Kind": "Dataflow", "Name": campos["dataflowId"]})
+            info["pasos_nav"][-1]["nombre"] = "dataflow"
+        elif "entity" in campos:
+            info["navegacion"].append({"Kind": "Entity", "Name": campos["entity"]})
+            info["pasos_nav"][-1]["nombre"] = campos["entity"]
+        elif campos.get("Id") == "Workspaces":
+            info["pasos_nav"][-1]["nombre"] = "workspaces"
         elif "Name" in campos:
             info["navegacion"].append({"Kind": campos.get("Kind", "—"), "Name": campos["Name"]})
         elif "Item" in campos:
@@ -512,6 +598,19 @@ def analizar_m(codigo: str) -> dict:
     if len(re.findall("|".join(re.escape(c) + r"\s*\(" for c in CONECTORES), codigo)) > 1 or \
             re.search(r"Table\.(NestedJoin|Join|Combine|FuzzyNestedJoin)\s*\(", codigo):
         info["compuesto"] = True
+    # destino de la conexión: servidor o DSN; en un flujo de datos, su área de trabajo (no tiene servidor)
+    if info["motor"] == "Flujo de datos de Power BI":
+        ws = next((n["Name"] for n in info["navegacion"] if n["Kind"] == "Workspace"), None)
+        info["destino"] = f"workspace {ws}" if ws else "—"
+    else:
+        arg0 = info["argumentos"][0] if info["argumentos"] else "—"
+        info["destino"] = re.sub(r"(?i)^\s*dsn\s*=\s*", "", arg0).split(";")[0].strip()
+    # base de la conexión SQL Server: segundo argumento de Sql.Database o primer paso de navegación de Sql.Databases
+    info["base"] = None
+    if info["conector"] == "Sql.Database" and len(info["argumentos"]) > 1:
+        info["base"] = info["argumentos"][1]
+    elif info["conector"] == "Sql.Databases":
+        info["base"] = next((n["Name"] for n in info["navegacion"] if n["Kind"] == "—"), None)
     return info
 
 
@@ -540,7 +639,8 @@ def leer_censo(ruta: Path) -> dict:
         return c
 
     for titulo, cuerpo in secciones(seccion(texto, "Transformaciones"), 2):
-        m = re.match(r"[\d.]+\s+(.+?)\s*\(partición\s*`([^`]+)`", titulo)
+        # «4.3 Tabla (partición `P`, …)» o, desde el censo v2.3.11, «4.17 2025 (expresión compartida `2025`, …)»
+        m = re.match(r"[\d.]+\s+(.+?)\s*\((?:partición|expresión compartida)\s*`([^`]+)`", titulo)
         bloque = re.search(r"```m\s*\n(.*?)```", cuerpo, re.S)
         if m and bloque:
             c["m"][(m.group(1).strip(), m.group(2).strip())] = bloque.group(1)
@@ -558,7 +658,7 @@ def leer_censo(ruta: Path) -> dict:
 # ----------------------------------------------------------------------------- consolidación
 def nueva_columna(nombre: str) -> dict:
     return {"nombre_origen": nombre, "tipos": {}, "nombres_modelo": {}, "quitada_en": [],
-            "pii": bool(PII_RE.search(nombre))}
+            "pii": es_dato_personal(nombre)}
 
 
 def consolidar(censos: list[dict], cat: dict) -> dict:
@@ -573,6 +673,15 @@ def consolidar(censos: list[dict], cat: dict) -> dict:
             tabla, part = limpiar(f.get("Tabla del modelo", "")), limpiar(f.get("Partición", ""))
             if re.search(r"calculada|automática", f.get("Tipo", ""), re.I):
                 continue  # tabla calculada DAX o de fechas automática: la genera Power BI, no viene de una base
+            if re.search(r"desactivada", f.get("Tipo", ""), re.I):  # censo v2.3.11: conexión en código comentado
+                avisos.append(f"{c['bi']}: «{tabla}» tiene una conexión desactivada (código comentado): "
+                              f"{limpiar(f.get('Conector', ''))} · {f.get('Servidor, base o archivo', '').strip()}; "
+                              "no se registra como fuente activa")
+                continue
+            if re.search(r"sin uso", f.get("Tipo", ""), re.I):
+                continue  # consulta compartida que ninguna tabla carga: no es una fuente del tablero
+            usa = re.search(r"la usa[n]?:?\s*(.+?)\)?$", f.get("Tipo", ""), re.I)
+            nombre_uso = f"{usa.group(1).strip()} (vía la consulta compartida «{tabla}»)" if usa else tabla
             codigo =c["m"].get((tabla, part)) or next((v for (t, _), v in c["m"].items() if t == tabla), "")
             if not codigo:
                 avisos.append(f"{c['bi']}: la tabla «{tabla}» no tiene código M en el censo")
@@ -590,8 +699,7 @@ def consolidar(censos: list[dict], cat: dict) -> dict:
                     avisos.append(f"{c['bi']}: la consulta SQL de «{tabla}» no está en el censo; no se puede registrar")
                     continue
                 info["sql"] = "\n\n".join(sql_censo)
-            arg0 = info["argumentos"][0] if info["argumentos"] else "—"
-            destino = re.sub(r"(?i)^\s*dsn\s*=\s*", "", arg0).split(";")[0].strip()
+            destino = info["destino"]
             conexion_id = f"{slug(info['motor']).lower()}:{destino}"
             if info["sql"] and not info["navegacion"]:
                 ruta_obj, acceso = "consulta:" + hashlib.sha256(info["sql"].encode()).hexdigest()[:10], "Consulta nativa"
@@ -611,12 +719,15 @@ def consolidar(censos: list[dict], cat: dict) -> dict:
                     "objeto_id": objeto_id, "conexion_id": conexion_id, "motor": info["motor"],
                     "conector": info["conector"], "argumentos": info["argumentos"], "acceso": acceso,
                     "navegacion": info["navegacion"], "pasos_nav": info["pasos_nav"], "sql": info["sql"],
-                    "origen_nativo": info.get("origen_nativo"),
-                    "nombre": info["navegacion"][-1]["Name"] if info["navegacion"] else
+                    "origen_nativo": info.get("origen_nativo"), "base": info.get("base"),
+                    # un archivo se nombra con su hoja («Finandina.xlsx · BD2»): la hoja sola no dice de qué archivo es
+                    "nombre": (f"{info['navegacion'][-2]['Name']} · {info['navegacion'][-1]['Name']}"
+                               if info["motor"] in ARCHIVO and len(info["navegacion"]) >= 2 else
+                               info["navegacion"][-1]["Name"]) if info["navegacion"] else
                     (f"Consulta {tabla} {ruta_obj.split(':', 1)[1][:6]}" if acceso == "Consulta nativa" else ruta_obj),
                     "columnas": {}, "usos": []}
                 cx["objetos"].append(objeto_id)
-            ob["usos"].append({"bi": c["bi"], "census_id": c["census_id"], "tabla_modelo": tabla,
+            ob["usos"].append({"bi": c["bi"], "census_id": c["census_id"], "tabla_modelo": nombre_uso,
                                "filtros_carga": info["filtros"], "columnas_quitadas": info["columnas_quitadas"]})
             if info["compuesto"]:
                 avisos.append(f"{c['bi']}: «{tabla}» combina varios orígenes; sus columnas no se atribuyen a {objeto_id}")
@@ -675,6 +786,8 @@ def m_real(ob: dict) -> str:
         return (f'let\n    Servidor = {servidor},\n'
                 f'    Origen = Value.NativeQuery(Servidor, {sql}, null, [EnableFolding = true])\nin\n    Origen')
     extra = ", null, []" if ob["conector"] == "AmazonAthena.Databases" else ""
+    if ob["conector"] in ("PowerPlatform.Dataflows", "PowerBI.Dataflows"):
+        args, extra = "null", ""
     lineas, anterior = [f'    Origen = {ob["conector"]}({args}{extra})'], "Origen"
     for i, n in enumerate(ob["pasos_nav"], 1):
         paso = f'Nav{i}_{slug(n["nombre"])}'
@@ -741,6 +854,10 @@ def generar_md(d: dict, censos: list[dict], ejecutor: str) -> str:
     obs = sorted(d["objetos"].values(), key=lambda x: x["objeto_id"])
     for ob in obs:
         ruta = " / ".join(x["Name"] for x in ob["navegacion"]) or ob["acceso"]
+        if ob["acceso"] == "Consulta nativa":
+            leidas = tablas_sql_completas(ob["sql"], ob.get("base"))
+            ruta = ((f"Consulta nativa en la base {ob['base']}" if ob.get("base") else "Consulta nativa") +
+                    (": lee " + ", ".join(leidas) if leidas else ""))
         w(f"| **{ob['nombre']}** | `{ob['conexion_id']}` | {esc(ruta)} | {len(ob['columnas'])} | {esc(ob['estructura'])} | "
           f"{esc(', '.join(sorted({u['bi'] for u in ob['usos']})))} |")
     w("")

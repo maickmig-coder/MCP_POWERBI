@@ -1,0 +1,215 @@
+relationship 6186d2e2-8a84-4357-bd63-2a3b9e8c331f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'FECHA ACTUALIZACIÓN'.Fecha
+	toColumn: LocalDateTable_2b5ce7f8-dd8a-423a-b1c8-f4090442f8b0.Date
+
+relationship 52bd7eb2-cd6b-4ce3-81f4-e4b1c2c982f9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: entregas_totales.fechadecorte
+	toColumn: LocalDateTable_297d685a-3029-4779-ac84-f935fc11a3bd.Date
+
+relationship b038b070-1431-483a-ac4b-fe692331e882
+	joinOnDateBehavior: datePartOnly
+	fromColumn: entregas_totales.fechaentregacliente
+	toColumn: LocalDateTable_88e658dd-ea51-409b-b97f-1fa708dec5f3.Date
+
+relationship b2a5d3bb-32ae-4f23-8d2f-cfc92835f898
+	joinOnDateBehavior: datePartOnly
+	fromColumn: entregas_totales.fechafactura
+	toColumn: LocalDateTable_5506d67c-3620-498b-b6d1-ac540de0ce21.Date
+
+relationship 465444cb-7f0a-4e78-8837-7dc2bfd408ff
+	joinOnDateBehavior: datePartOnly
+	fromColumn: entregas_totales.fechamod
+	toColumn: LocalDateTable_99149921-54f2-4f62-9041-9e79dca338c5.Date
+
+relationship 3a05a150-ec74-4ed4-af6f-bfe5a9384f75
+	joinOnDateBehavior: datePartOnly
+	fromColumn: entregas_totales.fechamatriculacion
+	toColumn: LocalDateTable_1997422b-301e-407c-b06e-a5969b431445.Date
+
+relationship 35d4e88e-49d3-405f-8f92-de0d0f4d491e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: entregas_totales.'Inicio del mes'
+	toColumn: LocalDateTable_a7e944ca-bee1-43c3-a140-d475369f027d.Date
+
+relationship a919ad89-ffab-4465-ad79-9be3697add6f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario.Fecha
+	toColumn: LocalDateTable_1d34ebb3-e5df-46cf-a065-7ad89747cb22.Date
+
+relationship 4ab1dd97-3443-5213-84c7-dc00383b5830
+	fromColumn: LinkTable.Fecha
+	toColumn: Calendario.Fecha
+
+relationship aa375254-037f-4503-a7aa-8d8066739384
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FacturadosNoEntregadosVN_VO.FechaDeCorte
+	toColumn: LocalDateTable_7713ebb4-2adf-4e60-a978-a98a05e700ad.Date
+
+relationship 05ab4cff-9fd3-4271-bed1-e46270754e02
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FacturadosNoEntregadosVN_VO.FechaFacturaPrincipal
+	toColumn: LocalDateTable_1a6f0714-28d6-48cf-a1f7-08e767e2d422.Date
+
+relationship 24c1c6aa-cf6b-4811-8217-b96cef939785
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FacturadosNoEntregadosVN_VO.FechaVenta
+	toColumn: LocalDateTable_67b2e102-bfb4-49a1-85ff-61fba9d9d389.Date
+
+relationship 0fa4ac41-34c2-4648-b77f-1052ec5b7e2a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FacturadosNoEntregadosVN_VO.FechaEntregaCliente
+	toColumn: LocalDateTable_4da35f37-b556-4017-adb3-82fd633cb2d4.Date
+
+relationship 1669474f-8fc0-4a72-8245-04b6db4818c8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FacturadosNoEntregadosVN_VO.'Fecha nueva'
+	toColumn: LocalDateTable_f1c833da-827f-486c-b595-4623a7dd3eac.Date
+
+relationship 236bb271-fc40-4618-ab24-f4dc416adc67
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FacturadosNoEntregadosVN_VO.'Inicio De Mes'
+	toColumn: LocalDateTable_ea517c7a-50b7-48bc-9421-fc41f51f92bd.Date
+
+relationship 2607fa37-2663-4447-a3e3-08a01ac635a1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: runt_final.#Fecha
+	toColumn: LocalDateTable_bac0e2b5-91dd-4334-9173-92ef06c1a6fc.Date
+
+relationship 6d3bedb5-078f-4a1f-b7f3-8199a6cfd18d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Inventarios_VN.FechaDeCorte
+	toColumn: LocalDateTable_951461f7-24e2-4270-88ab-5e76994dd265.Date
+
+relationship 3278f41f-80f4-4c5b-a66a-f59cbdcbf0e5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Inventarios_VN.FechaFactura
+	toColumn: LocalDateTable_c719db26-a888-463b-ac8f-b42854648c6b.Date
+
+relationship 222b87c6-6b12-42d6-be1f-d6f9385a5c98
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Inventarios_VN.Fecha
+	toColumn: LocalDateTable_a877fcdc-95cd-4948-b112-1b892e631a9d.Date
+
+relationship 0595c8ac-5b28-44ea-995d-8d218d407eb8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Inventario VO'.FechaDeCorte
+	toColumn: LocalDateTable_59b1ab63-a0e5-44fa-9eb7-70a253611d62.Date
+
+relationship 336db866-e8e6-45f1-b579-74d3724b778d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Inventario VO'.FechaFactura
+	toColumn: LocalDateTable_0bd017bb-958b-437d-a4e4-f1d8181af785.Date
+
+relationship 89544382-5a3a-44f8-ba7e-b7dccb1f2968
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CustodioCompras.FechaAsiento
+	toColumn: LocalDateTable_f16a6e6f-bb75-4c23-8207-9ffe5540fd9d.Date
+
+relationship 8f6ba89c-98dd-45dc-b83a-b6a002fbd903
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CustodioCompras.fechadecorte
+	toColumn: LocalDateTable_8866e266-07ef-4ea1-a59a-9b59a89873b4.Date
+
+relationship 4dddee4d-d9df-4510-be66-e61fa865ef9c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CustodioCompras.FechaAlta
+	toColumn: LocalDateTable_504fdba9-182a-48ff-83b2-01fe8d3d91aa.Date
+
+relationship 853391b7-6232-46b1-9d2f-15cb10cbc8cf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CustodioCompras.'Inicio de Mes'
+	toColumn: LocalDateTable_aaa88875-d2ac-4fc2-a385-a65ebcc25743.Date
+
+relationship 84c7d097-b147-4b12-bcae-534cc780b21b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: spiga_Compras_SEL_StockVO.FechaDeCorte
+	toColumn: LocalDateTable_a879bf02-d46e-42c0-ad14-ca4fffe9b177.Date
+
+relationship 7d065162-0836-40ce-912a-84fd4fb48315
+	joinOnDateBehavior: datePartOnly
+	fromColumn: spiga_Compras_SEL_StockVO.FechaAlta
+	toColumn: LocalDateTable_f91e47a0-6ec9-4757-8b8c-194a67c9ebb7.Date
+
+relationship 216700a9-6d2d-410a-99d3-82ad16eceb92
+	joinOnDateBehavior: datePartOnly
+	fromColumn: spiga_Compras_SEL_StockVO.FechaRecepcion
+	toColumn: LocalDateTable_941c151a-9d7f-484f-b6bd-680e798f1d35.Date
+
+relationship ffbd0890-2eb2-45a3-8059-9aaa855a93b1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: spiga_Compras_SEL_StockVO.'Inicio de mes'
+	toColumn: LocalDateTable_3b334399-f423-4340-963f-b627defa1ebf.Date
+
+relationship 5e7e6c4e-bad9-432f-b6a0-2786a560c7a5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: VO.FECHA
+	toColumn: LocalDateTable_71f2c9a5-7e05-4f6c-a48f-c1f2c23a8cfd.Date
+
+relationship cd2f2243-d22b-4cd9-a772-bbe414ccbd5a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: VO.'FECHA FINAL'
+	toColumn: LocalDateTable_e27c67c8-303b-4b92-a7df-0540b05cd583.Date
+
+relationship d9452b74-8622-11b2-4bc0-9a4e5b330d7f
+	fromColumn: entregas_totales.Llave
+	toColumn: LinkTable.Llave
+
+relationship 813a155e-c86c-9aaa-7f71-734f84d9143a
+	fromColumn: FacturadosNoEntregadosVN_VO.Llave
+	toColumn: LinkTable.Llave
+
+relationship 05b5cee9-ca4d-45a4-100f-2ef47ec68204
+	fromColumn: Inventarios_VN.Llave
+	toColumn: LinkTable.Llave
+
+relationship 90e03cd8-d472-7459-ac4b-bd0b6ea9a2b7
+	fromColumn: 'Inventario VO'.Llave
+	toColumn: LinkTable.Llave
+
+relationship 066c9036-087b-8a7c-b63a-109ddf1d933d
+	fromColumn: CustodioCompras.Llave
+	toColumn: LinkTable.Llave
+
+relationship cc10b96d-3d35-ee53-9eb7-9010f73bc2af
+	fromColumn: spiga_Compras_SEL_StockVO.Llave
+	toColumn: LinkTable.Llave
+
+relationship 1f2d95a4-9056-57cd-0cf2-7e20d044170c
+	fromColumn: runt_final.Llave
+	toColumn: LinkTable.Llave
+
+relationship e3fd18e5-c449-a4e6-ffb0-bded52ac70e4
+	fromColumn: VO.Llave
+	toColumn: LinkTable.Llave
+
+relationship 20cdfefb-01ad-48b7-bbd5-8c3817ab5276
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Stock_VO.FechaDeCorte
+	toColumn: LocalDateTable_8ca04138-3e89-48ea-a942-22f3410aeb84.Date
+
+relationship AutoDetected_99f68a6c-26fb-4779-a67a-245696357c2f
+	fromColumn: FacturadosNoEntregadosVN_VO.VIN
+	toColumn: Stock_VO.VIN
+
+relationship AutoDetected_a49ab0e4-2a86-4c18-a432-b88dd85b04ea
+	crossFilteringBehavior: bothDirections
+	fromColumn: spiga_Compras_SEL_StockVO.vin
+	toColumn: Stock_VO.VIN
+
+relationship 53d84217-8eb4-4464-b5cb-9f2b28b69fd7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Inventario VO'.Fecha
+	toColumn: LocalDateTable_6782c623-dedf-4a0d-a43e-56e8ba3d48df.Date
+
+relationship 6bbeca39-9f38-29b4-36a9-b3b432b48547
+	crossFilteringBehavior: bothDirections
+	fromColumn: entregas_totales.'Llave Tercero'
+	toColumn: Tercero.Llave
+
+relationship 08871157-4578-e1f8-57c6-4c40f006a2cb
+	isActive: false
+	fromColumn: FacturadosNoEntregadosVN_VO.'Llave Tercero'
+	toColumn: Tercero.Llave
+

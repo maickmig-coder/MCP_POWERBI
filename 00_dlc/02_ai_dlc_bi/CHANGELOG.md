@@ -2,6 +2,17 @@
 
 Los cambios anteriores de cada proceso están en su `04_Control_de_Versiones/`.
 
+## V11.1 — 2026-11-20 · Creación: formatos, origen de los datos, KPIs/gráficos, avance y censo obligatorio
+
+- Nuevos en la base: `17_diccionario_formatos.md` (posiciones exactas; «Última actualización» siempre en el mismo
+  lugar; ancho de segmentaciones por caracteres) y `18_kpis_y_graficos.md` (preguntas → KPIs → gráfico adecuado).
+- Regla 16: se pregunta siempre el origen de los datos (Excel por camino sencillo); el SQL de otro tablero no se
+  copia con sus filtros; la IA deja la conexión revisada y el analista la guarda y actualiza.
+- Diseño V10.2: alto 156, radio 6, letras en pt, `good`/`bad` en tono 700; quedan pendientes 4.17-2 y 4.17-3.
+- Creación: guía de filtros y formatos generada desde los censos, disparadores para Kiro/Claude, avance en %,
+  censo `Inicial` obligatorio, publicación a cargo del analista, checklist único.
+- Detalle: `01_Creacion/04_Control_de_Versiones/v11_1_formatos_fuentes_avance.md`.
+
 ## V11 — 2026-11-12 · Base única y censo del tablero final
 
 **Una sola base compartida.** Las tres copias de `00_Base_Compartida` (que ya diferían en 9 de 15 documentos) se

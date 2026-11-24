@@ -1,0 +1,180 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "0fb25469bde0887f2205",
+  "displayName": "Clientes C ",
+  "displayOption": "FitToPage",
+  "height": 1200,
+  "width": 1300,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "37415640117c56a324aa",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "LinkTable"
+              }
+            },
+            "Property": "Tipo"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "l",
+              "Entity": "LinkTable",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "l"
+                          }
+                        },
+                        "Property": "Tipo"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Usados'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "c6a03ad3850c617f6cd2",
+    "type": "Default",
+    "parameters": []
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F6F6F5'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "12D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visibility": "HiddenInViewMode",
+  "visualInteractions": [
+    {
+      "source": "778f30ffa7277e03da0a",
+      "target": "6d68030204ba3d5200e4",
+      "type": "DataFilter"
+    },
+    {
+      "source": "dc95de2e02498dea440d",
+      "target": "f4874cc538a881174378",
+      "type": "DataFilter"
+    },
+    {
+      "source": "dc95de2e02498dea440d",
+      "target": "778f30ffa7277e03da0a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "dc95de2e02498dea440d",
+      "target": "6d68030204ba3d5200e4",
+      "type": "DataFilter"
+    },
+    {
+      "source": "dc95de2e02498dea440d",
+      "target": "9e1400f7bc15b231a9de",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f4874cc538a881174378",
+      "target": "778f30ffa7277e03da0a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f4874cc538a881174378",
+      "target": "6d68030204ba3d5200e4",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f4874cc538a881174378",
+      "target": "dc95de2e02498dea440d",
+      "type": "DataFilter"
+    },
+    {
+      "source": "6d68030204ba3d5200e4",
+      "target": "778f30ffa7277e03da0a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "6d68030204ba3d5200e4",
+      "target": "f4874cc538a881174378",
+      "type": "DataFilter"
+    },
+    {
+      "source": "6d68030204ba3d5200e4",
+      "target": "dc95de2e02498dea440d",
+      "type": "DataFilter"
+    },
+    {
+      "source": "6d68030204ba3d5200e4",
+      "target": "9e1400f7bc15b231a9de",
+      "type": "DataFilter"
+    },
+    {
+      "source": "9e1400f7bc15b231a9de",
+      "target": "f4874cc538a881174378",
+      "type": "DataFilter"
+    },
+    {
+      "source": "9e1400f7bc15b231a9de",
+      "target": "778f30ffa7277e03da0a",
+      "type": "DataFilter"
+    },
+    {
+      "source": "9e1400f7bc15b231a9de",
+      "target": "dc95de2e02498dea440d",
+      "type": "DataFilter"
+    },
+    {
+      "source": "9e1400f7bc15b231a9de",
+      "target": "6d68030204ba3d5200e4",
+      "type": "DataFilter"
+    }
+  ]
+}

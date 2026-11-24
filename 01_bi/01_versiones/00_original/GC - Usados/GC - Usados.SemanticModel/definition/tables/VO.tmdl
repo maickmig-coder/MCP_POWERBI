@@ -1,0 +1,382 @@
+table VO
+	lineageTag: 67cb4859-7721-4825-bb60-8ae2ea382dc2
+
+	column CONSECUTIVO
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b19c43d-b77e-4e8a-94f8-4c2ca98d4fde
+		summarizeBy: sum
+		sourceColumn: CONSECUTIVO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AÑO MI'
+		dataType: int64
+		formatString: 0
+		lineageTag: ef2e6367-2754-4d38-89fd-bb223247ecd2
+		summarizeBy: sum
+		sourceColumn: AÑO MI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MES MI'
+		dataType: int64
+		formatString: 0
+		lineageTag: eceee53b-e50e-453f-ad23-2b6da2bbedf1
+		summarizeBy: sum
+		sourceColumn: MES MI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DIA MI'
+		dataType: int64
+		formatString: 0
+		lineageTag: 59c1b2c1-b6fe-4887-886d-ae662f87c378
+		summarizeBy: sum
+		sourceColumn: DIA MI
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRIMESTRE
+		dataType: string
+		lineageTag: 5fb5c57b-ce25-4c27-a529-9c81c81e8d75
+		summarizeBy: none
+		sourceColumn: TRIMESTRE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASE
+		dataType: string
+		lineageTag: a4c4452b-ebfe-417f-a22a-4f53daa3dfbf
+		summarizeBy: none
+		sourceColumn: CLASE
+
+		annotation SummarizationSetBy = Automatic
+
+	column CARROCERIA
+		dataType: string
+		lineageTag: dc45a621-620f-4d34-ab07-70080375be78
+		summarizeBy: none
+		sourceColumn: CARROCERIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column MARCA
+		dataType: string
+		lineageTag: b571aa74-3453-4493-b3da-de2a003be52f
+		summarizeBy: none
+		sourceColumn: MARCA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MARCA SIMPLE'
+		dataType: string
+		lineageTag: a5e8a3e9-49be-41e4-aa83-41210aa17f3d
+		summarizeBy: none
+		sourceColumn: MARCA SIMPLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column LINEA
+		dataType: string
+		lineageTag: eb2ec582-24b6-471e-b049-2bd53f3e5b8b
+		summarizeBy: none
+		sourceColumn: LINEA
+
+		annotation SummarizationSetBy = Automatic
+
+	column MODELO
+		dataType: int64
+		formatString: 0
+		lineageTag: 191cbece-b86b-4743-92c5-f18cfbbad98c
+		summarizeBy: sum
+		sourceColumn: MODELO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SERVICIO
+		dataType: string
+		lineageTag: ce8d7b4b-2bff-466c-8c4e-73b0c0877dd2
+		summarizeBy: none
+		sourceColumn: SERVICIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORIGEN
+		dataType: string
+		lineageTag: 441fd6cd-5038-4486-a31f-14865e4e3340
+		summarizeBy: none
+		sourceColumn: ORIGEN
+
+		annotation SummarizationSetBy = Automatic
+
+	column COLOR
+		dataType: string
+		lineageTag: a9053764-af38-446e-8c57-0f9e938f5b8b
+		summarizeBy: none
+		sourceColumn: COLOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEGMENTO
+		dataType: string
+		lineageTag: af25d7ef-8e67-40b7-b21b-4c3a3c93eca5
+		summarizeBy: none
+		sourceColumn: SEGMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CILINDRAJE
+		dataType: int64
+		formatString: 0
+		lineageTag: c8a3f0db-5b31-4567-a0e6-4d2762e0dd6f
+		summarizeBy: sum
+		sourceColumn: CILINDRAJE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CANTIDAD EJES'
+		dataType: int64
+		formatString: 0
+		lineageTag: 66d53ba5-b169-48d0-b27e-dd15e5469600
+		summarizeBy: sum
+		sourceColumn: CANTIDAD EJES
+
+		annotation SummarizationSetBy = Automatic
+
+	column PUERTAS
+		dataType: int64
+		formatString: 0
+		lineageTag: e93c3de8-1780-4b48-b3bf-4aff40fa5624
+		summarizeBy: sum
+		sourceColumn: PUERTAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'PASAJEROS SENTADOS'
+		dataType: int64
+		formatString: 0
+		lineageTag: f7d7c958-2122-4125-96d8-a6acc13df75d
+		summarizeBy: sum
+		sourceColumn: PASAJEROS SENTADOS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CAPACIDAD CARGA'
+		dataType: int64
+		formatString: 0
+		lineageTag: edc841e2-ac5b-4682-a326-501938536f95
+		summarizeBy: sum
+		sourceColumn: CAPACIDAD CARGA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DEPARTAMENTO
+		dataType: string
+		lineageTag: e3cadc13-0439-49a0-bc8c-6d101150df30
+		summarizeBy: none
+		sourceColumn: DEPARTAMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MUNICIPIO
+		dataType: string
+		lineageTag: 5e4d71ee-4800-4645-870c-ed87551e6739
+		summarizeBy: none
+		sourceColumn: MUNICIPIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column REGIONAL
+		dataType: string
+		lineageTag: 4cb9d739-4b03-4187-92ef-ddc129b8731d
+		summarizeBy: none
+		sourceColumn: REGIONAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES
+		dataType: string
+		lineageTag: 8b4fba5f-91db-4a7b-877d-ee6debc609a2
+		summarizeBy: none
+		sourceColumn: MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column FECHA
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9383f5d9-7e4c-4518-baea-a23b8327e8ae
+		summarizeBy: none
+		sourceColumn: FECHA
+
+		variation Variation
+			isDefault
+			relationship: 5e7e6c4e-bad9-432f-b6a0-2786a560c7a5
+			defaultHierarchy: LocalDateTable_71f2c9a5-7e05-4f6c-a48f-c1f2c23a8cfd.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ENTIDAD
+		dataType: string
+		lineageTag: 10ebd931-02f7-4551-b886-e1a0860e9a25
+		summarizeBy: none
+		sourceColumn: ENTIDAD
+
+		annotation SummarizationSetBy = Automatic
+
+	column FINANCIACIÓN
+		dataType: string
+		lineageTag: 0ba0b199-4fa5-4da4-9dd5-60a723ffabb7
+		summarizeBy: none
+		sourceColumn: FINANCIACIÓN
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FECHA FINAL'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3003a047-c268-456e-9af9-13de83fd2e86
+		summarizeBy: none
+		sourceColumn: FECHA FINAL
+
+		variation Variation
+			isDefault
+			relationship: cd2f2243-d22b-4cd9-a772-bbe414ccbd5a
+			defaultHierarchy: LocalDateTable_e27c67c8-303b-4b92-a7df-0540b05cd583.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'ENTIDAD  2'
+		dataType: string
+		lineageTag: 197d5fb0-62e3-40bd-bc9a-a2c88017c482
+		summarizeBy: none
+		sourceColumn: ENTIDAD  2
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ESTADO VEHICULO'
+		dataType: string
+		lineageTag: ddd28199-d3b2-4b66-b20c-9a28e137753d
+		summarizeBy: none
+		sourceColumn: ESTADO VEHICULO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'TIPO CREDITO'
+		dataType: string
+		lineageTag: e44aa623-71f9-4add-ba5a-7fe5b5c1232b
+		summarizeBy: none
+		sourceColumn: TIPO CREDITO
+
+		annotation SummarizationSetBy = Automatic
+
+	column GMICA
+		dataType: string
+		lineageTag: fe806eb0-5b81-4363-8c4c-2f9cc55bbe30
+		summarizeBy: none
+		sourceColumn: GMICA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CIUDAD RESIDENCIA DEL PROPIETARIO'
+		dataType: string
+		lineageTag: abfdbbcb-3a69-4bf0-b0e7-f22c9e73bbf1
+		summarizeBy: none
+		sourceColumn: CIUDAD RESIDENCIA DEL PROPIETARIO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'COMBUSTIBLE '
+		dataType: string
+		lineageTag: 786dc173-4111-419f-b412-667a4a2e7633
+		summarizeBy: none
+		sourceColumn: "COMBUSTIBLE "
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'RAZON SOCIAL'
+		dataType: string
+		lineageTag: 9cdc274f-f42a-4fb4-8ad8-35f7409009d2
+		summarizeBy: none
+		sourceColumn: RAZON SOCIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column FINANCIACIÓN1
+		dataType: string
+		lineageTag: d8feeb26-9e61-4118-900c-110e30e31cb2
+		summarizeBy: none
+		sourceColumn: FINANCIACIÓN1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'REGIONAL ANGELA DUQUE'
+		dataType: string
+		lineageTag: 8159c59b-8833-4487-8665-e67119ff9d85
+		summarizeBy: none
+		sourceColumn: REGIONAL ANGELA DUQUE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MERCADO OBJETIVO ANGELA DUQUE '
+		dataType: string
+		lineageTag: c7bf1f56-5622-463d-afbb-f39c207db8bd
+		summarizeBy: none
+		sourceColumn: "MERCADO OBJETIVO ANGELA DUQUE "
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MERCADO OBJ'
+		dataType: string
+		lineageTag: e51283b7-05e0-4e45-a3e6-33467185a35d
+		summarizeBy: none
+		sourceColumn: MERCADO OBJ
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo
+		dataType: int64
+		formatString: 0
+		lineageTag: d033c061-d450-4b73-ae33-8bea25cbacaa
+		summarizeBy: sum
+		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Llave = DATE([AÑO MI],[MES MI],[DIA MI])&"|Usados|"&[marca]&"|"&[LINEA]&"|N/A|"&[COMBUSTIBLE ]&"|"&[SEGMENTO]&"|"&[DEPARTAMENTO]
+		lineageTag: d1a51459-a0dd-4fd6-acb9-bec48cd2bbff
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition VO = m
+		mode: import
+		source =
+				let
+				    Origen = Table.Combine({#"2025", #"2026"}),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"CONSECUTIVO", Int64.Type}, {"AÑO MI", Int64.Type}, {"MES MI", Int64.Type}, {"DIA MI", Int64.Type}, {"TRIMESTRE", type text}, {"CLASE", type text}, {"CARROCERIA", type text}, {"MARCA", type text}, {"MARCA SIMPLE", type text}, {"LINEA", type any}, {"MODELO", Int64.Type}, {"SERVICIO", type text}, {"ORIGEN", type any}, {"COLOR", type text}, {"SEGMENTO", type text}, {"CILINDRAJE", Int64.Type}, {"CANTIDAD EJES", Int64.Type}, {"PUERTAS", Int64.Type}, {"PASAJEROS SENTADOS", Int64.Type}, {"CAPACIDAD CARGA", Int64.Type}, {"DEPARTAMENTO", type text}, {"MUNICIPIO", type text}, {"REGIONAL", type text}, {"MES", type text}, {"FECHA", type date}, {"ENTIDAD", type text}, {"FINANCIACIÓN", type text}, {"FECHA FINAL", type date}, {"ENTIDAD  2", type text}, {"ESTADO VEHICULO", type text}, {"TIPO CREDITO", type text}, {"GMICA", type text}, {"CIUDAD RESIDENCIA DEL PROPIETARIO", type any}, {"COMBUSTIBLE ", type text}, {"RAZON SOCIAL", type text}, {"FINANCIACIÓN1", type text}, {"REGIONAL ANGELA DUQUE", type text}, {"MERCADO OBJETIVO ANGELA DUQUE ", type text}, {"MERCADO OBJ", type text}, {"Tipo", Int64.Type}}),
+				    #"Poner En Mayúsculas Cada Palabra" = Table.TransformColumns(#"Tipo cambiado",{{"COMBUSTIBLE ", Text.Proper, type text}}),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Poner En Mayúsculas Cada Palabra","0","N/A",Replacer.ReplaceText,{"COMBUSTIBLE "}),
+				    #"Filas filtradas" = Table.SelectRows(#"Valor reemplazado", each [MODELO] >= 2006),
+				    #"Filas filtradas1" = Table.SelectRows(
+				    #"Filas filtradas",
+				    each not List.Contains(
+				        {"BUS", "BUSETA", "CAMION", "MICROBUS", "TRACTOCAMION", "VOLQUETA"},
+				        [CLASE]
+				    )
+				),
+				    #"Poner En Mayúsculas Cada Palabra1" = Table.TransformColumns(#"Filas filtradas1",{{"MARCA", Text.Proper, type text}}),
+				    #"Valor reemplazado1" = Table.ReplaceValue(#"Poner En Mayúsculas Cada Palabra1","Byd","BYD",Replacer.ReplaceText,{"MARCA"}),
+				    #"Poner En Mayúsculas Cada Palabra2" = Table.TransformColumns(#"Valor reemplazado1",{{"LINEA", Text.Proper, type text}})
+				in
+				    #"Poner En Mayúsculas Cada Palabra2"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Exception
+

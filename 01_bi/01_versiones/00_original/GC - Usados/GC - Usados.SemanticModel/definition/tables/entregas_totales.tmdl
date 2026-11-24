@@ -1,0 +1,600 @@
+table entregas_totales
+	lineageTag: 46e38687-f475-4fd7-960a-59d05b48908d
+
+	column fechadecorte
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e190551c-de4d-4a2d-aa26-7267841863e5
+		summarizeBy: none
+		sourceColumn: fechadecorte
+
+		variation Variación
+			isDefault
+			relationship: 52bd7eb2-cd6b-4ce3-81f4-e4b1c2c982f9
+			defaultHierarchy: LocalDateTable_297d685a-3029-4779-ac84-f935fc11a3bd.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column idempresas
+		dataType: int64
+		formatString: 0
+		lineageTag: 9155acce-cff9-4ab0-90b1-dbeb2a40635a
+		summarizeBy: sum
+		sourceColumn: idempresas
+
+		annotation SummarizationSetBy = Automatic
+
+	column año
+		dataType: int64
+		formatString: 0
+		lineageTag: d29c72d1-3e0f-4610-8607-bd2c5d558e11
+		summarizeBy: sum
+		sourceColumn: año
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigoempresa
+		dataType: int64
+		formatString: 0
+		lineageTag: 37d2fecf-3f65-4869-884f-c242c3183909
+		summarizeBy: sum
+		sourceColumn: codigoempresa
+
+		annotation SummarizationSetBy = Automatic
+
+	column empresa
+		dataType: string
+		lineageTag: e4d76129-8663-4158-89c9-6577fa0076bb
+		summarizeBy: none
+		sourceColumn: empresa
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigocentro
+		dataType: int64
+		formatString: 0
+		lineageTag: ac249ecf-0b2c-497e-82cb-5e869b335b62
+		summarizeBy: sum
+		sourceColumn: codigocentro
+
+		annotation SummarizationSetBy = Automatic
+
+	column centro
+		dataType: string
+		lineageTag: 5d36c97f-d65b-4c35-8dc9-ca29f1c18117
+		summarizeBy: none
+		sourceColumn: centro
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigoseccion
+		dataType: int64
+		formatString: 0
+		lineageTag: a53fca1a-4721-4e84-b9be-e166b1e23583
+		summarizeBy: sum
+		sourceColumn: codigoseccion
+
+		annotation SummarizationSetBy = Automatic
+
+	column seccion
+		dataType: string
+		lineageTag: c454a84b-5f38-4ec3-a085-4d79a7ab38c6
+		summarizeBy: none
+		sourceColumn: seccion
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigomarca
+		dataType: int64
+		formatString: 0
+		lineageTag: 603ebea8-d71b-4ee0-b0c8-ab94e2620a38
+		summarizeBy: sum
+		sourceColumn: codigomarca
+
+		annotation SummarizationSetBy = Automatic
+
+	column marca
+		dataType: string
+		lineageTag: f27dbc41-a361-4e9c-a617-933b3dc500e4
+		summarizeBy: none
+		sourceColumn: marca
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigogama
+		dataType: int64
+		formatString: 0
+		lineageTag: 221cf880-3e51-4948-9442-078ae448132b
+		summarizeBy: sum
+		sourceColumn: codigogama
+
+		annotation SummarizationSetBy = Automatic
+
+	column gama
+		dataType: string
+		lineageTag: 15dab3d2-8572-4cda-8e0a-617b70840586
+		summarizeBy: none
+		sourceColumn: gama
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigomodelo
+		dataType: string
+		lineageTag: bfbe1afa-b0b2-4f6e-9a33-2fb32554d72c
+		summarizeBy: none
+		sourceColumn: codigomodelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column añomodelo
+		dataType: string
+		lineageTag: f93bc4e9-5025-4172-9d74-84d86b803c7f
+		summarizeBy: none
+		sourceColumn: añomodelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column modelo
+		dataType: string
+		lineageTag: 3a838491-cb95-44fc-8e0e-7fe5a1dd2bdc
+		summarizeBy: none
+		sourceColumn: modelo
+
+		annotation SummarizationSetBy = Automatic
+
+	column cedulavendedor
+		dataType: string
+		lineageTag: 38d07781-f72e-466d-ae3a-0aaf3af00c93
+		summarizeBy: none
+		sourceColumn: cedulavendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombrevendedor
+		dataType: string
+		lineageTag: 7799a641-85f2-4623-8aaf-45385d381029
+		summarizeBy: none
+		sourceColumn: nombrevendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column nit
+		dataType: string
+		lineageTag: fba0fe8f-da66-4fc7-bf40-da52c2b3b2a4
+		summarizeBy: none
+		sourceColumn: nit
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombretercero
+		dataType: string
+		lineageTag: b86761a5-cdda-4952-8abd-d55787bbba44
+		summarizeBy: none
+		sourceColumn: nombretercero
+
+		annotation SummarizationSetBy = Automatic
+
+	column cantidad
+		dataType: int64
+		formatString: 0
+		lineageTag: 1dc3562f-d92f-4dc6-996b-86ca7811d6de
+		summarizeBy: sum
+		sourceColumn: cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor
+		dataType: double
+		lineageTag: 6329f0e8-580c-4661-96cc-0f8ebf280276
+		summarizeBy: sum
+		sourceColumn: valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tipo
+		dataType: string
+		lineageTag: ba779d68-ac46-4828-8b7e-8994a87098ed
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column fechaentregacliente
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a96d352a-28ed-456b-8208-2c5dd236c7e4
+		summarizeBy: none
+		sourceColumn: fechaentregacliente
+
+		variation Variación
+			isDefault
+			relationship: b038b070-1431-483a-ac4b-fe692331e882
+			defaultHierarchy: LocalDateTable_88e658dd-ea51-409b-b97f-1fa708dec5f3.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column fechafactura
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 10b2fdf6-ec15-4e12-b80d-7dc82b747aaf
+		summarizeBy: none
+		sourceColumn: fechafactura
+
+		variation Variación
+			isDefault
+			relationship: b2a5d3bb-32ae-4f23-8d2f-cfc92835f898
+			defaultHierarchy: LocalDateTable_5506d67c-3620-498b-b6d1-ac540de0ce21.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column fechamod
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fdb59088-b21b-4489-b04b-c2201b663415
+		summarizeBy: none
+		sourceColumn: fechamod
+
+		variation Variación
+			isDefault
+			relationship: 465444cb-7f0a-4e78-8837-7dc2bfd408ff
+			defaultHierarchy: LocalDateTable_99149921-54f2-4f62-9041-9e79dca338c5.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column VIN
+		dataType: string
+		lineageTag: 31e04e29-e580-4920-942f-a2b2373c6508
+		summarizeBy: none
+		sourceColumn: VIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column entrega
+		dataType: string
+		lineageTag: 1041b6d4-34c2-47fd-8e52-915768ef59a4
+		summarizeBy: none
+		sourceColumn: entrega
+
+		annotation SummarizationSetBy = Automatic
+
+	column placa
+		dataType: string
+		lineageTag: e7843a96-4de6-48a4-8521-ae3b0b89bb67
+		summarizeBy: none
+		sourceColumn: placa
+
+		annotation SummarizationSetBy = Automatic
+
+	column fechamatriculacion
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 726ba12b-e6ac-487f-bc6f-bfd6fa8eb6c1
+		summarizeBy: none
+		sourceColumn: fechamatriculacion
+
+		variation Variación
+			isDefault
+			relationship: 3a05a150-ec74-4ed4-af6f-bfe5a9384f75
+			defaultHierarchy: LocalDateTable_1997422b-301e-407c-b06e-a5969b431445.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column combustible
+		dataType: string
+		lineageTag: 89fae8dd-daa8-4281-981d-76f51e13cf03
+		summarizeBy: none
+		sourceColumn: combustible
+
+		annotation SummarizationSetBy = Automatic
+
+	column procedencia
+		dataType: string
+		lineageTag: e6ecd79b-21a7-4d60-8028-cc4fff7d2f36
+		summarizeBy: none
+		sourceColumn: procedencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column procedenciadetalle
+		dataType: string
+		lineageTag: 540ffdcc-471c-43a5-a967-39229be5e119
+		summarizeBy: none
+		sourceColumn: procedenciadetalle
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipooportunidad
+		dataType: string
+		lineageTag: bb837eca-430b-40ca-bfb4-f5b3bff1493f
+		summarizeBy: none
+		sourceColumn: tipooportunidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column correo
+		dataType: string
+		lineageTag: 9ef73bef-f3ba-4d1c-abc2-1fce89a3e9c3
+		summarizeBy: none
+		sourceColumn: correo
+
+		annotation SummarizationSetBy = Automatic
+
+	column telefono
+		dataType: string
+		lineageTag: 8b38c7ea-81d0-472b-9a95-4f04298078dd
+		summarizeBy: none
+		sourceColumn: telefono
+
+		annotation SummarizationSetBy = Automatic
+
+	column codunidadnegocio
+		dataType: int64
+		formatString: 0
+		lineageTag: 58aeb12a-b9e6-4dd6-bc0e-b8f11ee20522
+		summarizeBy: sum
+		sourceColumn: codunidadnegocio
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombreunidadnegocio
+		dataType: string
+		lineageTag: 471a2b8d-9613-4d71-b69e-0e673e75c804
+		summarizeBy: none
+		sourceColumn: nombreunidadnegocio
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipocliente
+		dataType: string
+		lineageTag: 4d8fbd39-4cfb-432a-9df4-987c84241731
+		summarizeBy: none
+		sourceColumn: tipocliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombrevendedorhomologado
+		dataType: string
+		lineageTag: b21428bb-a57d-4c05-b75b-8c306b911a73
+		summarizeBy: none
+		sourceColumn: nombrevendedorhomologado
+
+		annotation SummarizationSetBy = Automatic
+
+	column clase
+		dataType: string
+		lineageTag: 1939faa8-a632-4370-9baa-c35e30cb7399
+		summarizeBy: none
+		sourceColumn: clase
+
+		annotation SummarizationSetBy = Automatic
+
+	column color
+		dataType: string
+		lineageTag: 4e70a09a-fbb9-46eb-a07a-737ee5bd5eda
+		summarizeBy: none
+		sourceColumn: color
+
+		annotation SummarizationSetBy = Automatic
+
+	column esultimamodificacion
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e23e4a7-cf75-4df0-ab12-74229ace429a
+		summarizeBy: sum
+		sourceColumn: esultimamodificacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column emailvendedor
+		dataType: string
+		lineageTag: a363a81f-cd09-4f01-bb9a-f659620bc7ab
+		summarizeBy: none
+		sourceColumn: emailvendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipoventa_vista
+		dataType: string
+		lineageTag: d92f6457-3b65-4ade-99ef-2afb57e4fef8
+		summarizeBy: none
+		sourceColumn: tipoventa_vista
+
+		annotation SummarizationSetBy = Automatic
+
+	column rowhash
+		dataType: string
+		lineageTag: f8a0a5ba-29ef-4318-a6f4-8f641a8cb3ca
+		summarizeBy: none
+		sourceColumn: rowhash
+
+		annotation SummarizationSetBy = Automatic
+
+	column extractionid
+		dataType: int64
+		formatString: 0
+		lineageTag: bd1c5f87-0668-4a92-9f8c-a2b49d61ba62
+		summarizeBy: sum
+		sourceColumn: extractionid
+
+		annotation SummarizationSetBy = Automatic
+
+	column ECS
+		dataType: string
+		lineageTag: fe921f37-313b-448d-bc96-a77ea57a7bc6
+		summarizeBy: none
+		sourceColumn: ECS
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Inicio del mes'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9f98a02c-aba2-418c-8f98-c0f1f1c67069
+		summarizeBy: none
+		sourceColumn: Inicio del mes
+
+		variation Variación
+			isDefault
+			relationship: 35d4e88e-49d3-405f-8f92-de0d0f4d491e
+			defaultHierarchy: LocalDateTable_a7e944ca-bee1-43c3-a140-d475369f027d.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Llave = DATE(YEAR([fechaentregacliente]),MONTH([fechaentregacliente]),DAY([fechaentregacliente]))&"|"&[tipo]&"|"&[marca]&"|"&[gama]&"|"&[centro]&"|"&[combustible]&"|N/A|N/A"
+		lineageTag: 1ea2c9a1-5145-435d-9c8e-ccbd4d3e9509
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'vw_UnidadDeNegocio (2).NombreUnidadNegocio'
+		dataType: string
+		lineageTag: 3d814262-1ce9-40d2-b95f-542d5346c3cb
+		summarizeBy: none
+		sourceColumn: vw_UnidadDeNegocio (2).NombreUnidadNegocio
+
+		annotation SummarizationSetBy = Automatic
+
+	column CaseUnidadNegocio
+		dataType: string
+		lineageTag: c295b08c-d845-47f7-babd-37caa175cfe3
+		summarizeBy: none
+		sourceColumn: CaseUnidadNegocio
+
+		annotation SummarizationSetBy = Automatic
+
+	column Genero =
+			
+			var Genero =COALESCE(
+			    LOOKUPVALUE(Terceros[Genero],Terceros[NifCif],'entregas_totales'[nit]),
+			If([nombretercero]<>BLANK(),CALCULATE(MAX(Terceros[Genero]),FILTER(Terceros,UPPER(Terceros[Combinada])=UPPER('entregas_totales'[nombretercero])))),
+			CALCULATE(MAX(Terceros[Genero]),FILTER(Terceros,Terceros[PkTerceros]='entregas_totales'[nit])),
+			"N/A")
+			RETURN IF(Genero = "H"||Genero = "M"||Genero = "F",Genero,"N/A")
+		lineageTag: 608e6b2d-7774-44a6-ae60-a669e2dda534
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Llave Tercero' = [Nit]&"|"&[nombretercero]
+		lineageTag: 8b739293-19cc-4e1f-88fd-66193bd32059
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rango Valor' = ROUND(DIVIDE(ABS([valor]),20000000),0)
+		formatString: 0
+		lineageTag: 7b347a84-feb1-4ec7-8cb9-a0b9e7349636
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rango Valor #' = ```
+			
+			IF(
+			    ISBLANK([Rango Valor]), "N/A",
+			    IF(
+			        [Rango Valor] = 0, "Menos de 20'000.000",
+			        IF(
+			            [Rango Valor] >= 10, "Más de 200'000.000",
+			            IF(
+			                [Rango Valor] > 0 && [Rango Valor] < 10,
+			                "Entre " & FORMAT([Rango Valor] * 20000, "#'000.000", "es-CO") &
+			                " y " & FORMAT(([Rango Valor] + 1) * 20000, "#'000.000", "es-CO")
+			            )
+			        )
+			    )
+			)
+			
+			```
+		lineageTag: f7468b64-3733-4b0d-9676-617f2ea01924
+		summarizeBy: none
+		sortByColumn: 'Orden Rango Valor'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Orden Rango Valor' = ```
+			
+			IF(
+			    ISBLANK([Rango Valor]), BLANK(),
+			    IF(
+			            [Rango Valor] >= 10, 10,
+			    IF(
+			        [Rango Valor] >= 0 && [Rango Valor] < 10,[Rango Valor]
+			            
+			        )
+			    )
+			)
+			
+			```
+		lineageTag: 491c4120-71e8-4bde-8214-a1995f57a4e4
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tipo F' = IF([tipo]="Nuevos",[tipo],IF([tipo]="Usados"&&[nombreunidadnegocio]="USADOS",[tipo],IF([tipo]="Usados"&&[nombreunidadnegocio]<>"USADOS","Demo")))
+		lineageTag: 9a604c15-6e6d-4f47-85f9-0efc8fd20f6e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_de_Compra = COALESCE(IF([placa]<>BLANK(),LOOKUPVALUE(license_plates_view[tipo_de_compra],'license_plates_view'[placa],entregas_totales[placa])),"N/A")
+		lineageTag: d9b47745-4e76-4b12-9972-7bd7629b15e2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Standar = IF([placa]<>BLANK(),LOOKUPVALUE(buybags_view[standard],'buybags_view'[plate],entregas_totales[placa]))
+		lineageTag: 326ca2ce-f9cf-4227-8f94-18338c79584a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition entregas_totales = m
+		mode: import
+		source =
+				let
+				    Origen = AmazonAthena.Databases("Athena_ODBC2", null, []),
+				    AwsDataCatalog_Database = Origen{[Name="AwsDataCatalog",Kind="Database"]}[Data],
+				    bi_materialized_data_Schema = AwsDataCatalog_Database{[Name="bi_materialized_data",Kind="Schema"]}[Data],
+				    entregas_totales_Table = bi_materialized_data_Schema{[Name="entregas_totales",Kind="Table"]}[Data],
+				    #"Columna duplicada" = Table.DuplicateColumn(entregas_totales_Table, "idempresas", "idempresas - Copia"),
+				    #"Columna duplicada1" = Table.DuplicateColumn(#"Columna duplicada", "codigocentro", "codigocentro - Copia"),
+				    #"Columna duplicada2" = Table.DuplicateColumn(#"Columna duplicada1", "codigoseccion", "codigoseccion - Copia"),
+				    #"Columnas combinadas" = Table.CombineColumns(Table.TransformColumnTypes(#"Columna duplicada2", {{"idempresas - Copia", type text}, {"codigocentro - Copia", type text}, {"codigoseccion - Copia", type text}}, "es-CO"),{"idempresas - Copia", "codigocentro - Copia", "codigoseccion - Copia"},Combiner.CombineTextByDelimiter("", QuoteStyle.None),"ECS"),
+				    #"Consultas combinadas" = Table.NestedJoin(#"Columnas combinadas", {"ECS"}, #"vw_UnidadDeNegocio (2)", {"ECS"}, "vw_UnidadDeNegocio (2)", JoinKind.LeftOuter),
+				    #"Se expandió vw_UnidadDeNegocio (2)" = Table.ExpandTableColumn(#"Consultas combinadas", "vw_UnidadDeNegocio (2)", {"NombreUnidadNegocio", "Permisos_Marcas"}, {"vw_UnidadDeNegocio (2).NombreUnidadNegocio", "vw_UnidadDeNegocio (2).Permisos_Marcas"}),
+				    #"Filas filtradas" = Table.SelectRows(#"Se expandió vw_UnidadDeNegocio (2)", each ([esultimamodificacion] = 1)),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Filas filtradas",{{"fechaentregacliente", type date}}),
+				    #"Filas filtradas1" = Table.SelectRows(#"Tipo cambiado", each [fechaentregacliente] >= #date(2025, 1, 1)),
+				    /*#"Filas filtradas2" = Table.SelectRows(#"Filas filtradas1", each ([#"vw_UnidadDeNegocio (2).Permisos_Marcas"] = "Usados")),*/
+				    #"Columnas con nombre cambiado" = Table.RenameColumns(#"Filas filtradas1",{{"vin", "VIN"}, {"vw_UnidadDeNegocio (2).Permisos_Marcas", "CaseUnidadNegocio"}}),
+				    #"Columna duplicada3" = Table.DuplicateColumn(#"Columnas con nombre cambiado", "fechaentregacliente", "fechaentregacliente - Copia"),
+				    #"Inicio del mes calculado" = Table.TransformColumns(#"Columna duplicada3",{{"fechaentregacliente - Copia", Date.StartOfMonth, type date}}),
+				    #"Columnas con nombre cambiado1" = Table.RenameColumns(#"Inicio del mes calculado",{{"fechaentregacliente - Copia", "Inicio del mes"}}),
+				    #"Poner En Mayúsculas Cada Palabra" = Table.TransformColumns(#"Columnas con nombre cambiado1",{{"combustible", Text.Proper, type text}}),
+				    #"Valor reemplazado" = Table.ReplaceValue(
+				    #"Poner En Mayúsculas Cada Palabra",
+				    null,
+				    "N/A",
+				    Replacer.ReplaceValue,
+				    {"combustible"}
+				),
+				    #"Valor reemplazado1" = Table.ReplaceValue(#"Valor reemplazado","Sin Especificar","N/A",Replacer.ReplaceText,{"combustible"}),
+				    #"Filas filtradas2" = Table.SelectRows(#"Valor reemplazado1", each ([idempresas] <> 101))
+				in
+				    #"Filas filtradas2"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+
