@@ -1,5 +1,21 @@
 # CHANGELOG — AI-DLC-CENSO
 
+## v2.3.13 — 2026-11-24
+
+En el censo de GC - Usados hecho por Kiro con v2.3.12, la causa de que las filas de `Consignados` se pierdan quedó solo en
+la conversación: la tabla escrita a mano trae `Tabla` y el SQL `tabla`; Power Query distingue mayúsculas al anexar, deja dos
+columnas («Tabla 2» en el modelo) y `tabla` queda vacía en esas filas, por lo que la fecha queda vacía y un filtro las
+descarta. Además, la regla del filtro `[Name]` de SharePoint se describió como si filtrara filas de la hoja.
+
+- **R68 (filas anexadas):** `borrador` detecta los nombres que solo cambian en mayúsculas entre las filas anexadas y la
+  consulta principal y lo dice en la fila H-A; la prioridad es `Alta` si además hay un filtro posterior.
+- Marcador de la sección 14: un filtro sobre `[Name]` de una carpeta (`SharePoint.Files`, `Folder.Files`) elige archivos
+  por su nombre antes de abrirlos; no filtra filas de la hoja.
+- Reglas, checklist, README y guía de Kiro al día; guías reinstaladas.
+
+Efecto en censos existentes: el de GC - Usados se elimina para rehacerlo con Kiro (en una conversación nueva) y el
+diccionario se regenera sin él; los de GC - Flotillas y GC - Leads MG siguen válidos.
+
 ## v2.3.12 — 2026-11-24
 
 Revisión automática de la carga. En el censo de GC - Usados hecho por Kiro con v2.3.11 se escaparon cuatro asuntos que

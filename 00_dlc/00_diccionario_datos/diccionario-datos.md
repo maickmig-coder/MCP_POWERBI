@@ -1,6 +1,6 @@
 # Diccionario de datos — Fuentes de los tableros
 
-> diccionario_id: 20261124T082827-diccionario · generado 2026-11-24T08:28:27-05:00 por miguel.b@nebula.com.co · versión 2.4.2
+> diccionario_id: 20261124T145815-diccionario · generado 2026-11-24T14:58:15-05:00 por miguel.b@nebula.com.co · versión 2.4.2
 >
 > Censos usados: GC - Flotillas (20261113T213106-gc-flotillas), GC - Leads MG (20261120T143932-gc-leads-mg)
 

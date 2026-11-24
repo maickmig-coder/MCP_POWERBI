@@ -1,4 +1,4 @@
-# Checklist del CENSO BI (v2.3.12)
+# Checklist del CENSO BI (v2.3.13)
 
 **[S]** = lo genera `censo.py borrador`. **[V]** = lo comprueba `censo.py validar`. Sin marca = lo revisa la IA o una persona. Un punto con [S] no debe rehacerse a mano.
 
@@ -23,7 +23,7 @@
 - [ ] **[S]** Contenido de cada tabla embebida decodificado en 3.3 (R62); las vacías se declaran vacías.
 - [ ] **[S]** SQL de cada consulta nativa completo y legible en la sección 4, y sus tablas comparadas con el catálogo en 3.2 (R19, R61).
 - [ ] **[S]** Condiciones del SQL que convierten a minúsculas (o mayúsculas) y comparan con el caso contrario registradas como riesgo de prioridad Alta (R67); la regla de carga de la 14 que las describe las cita.
-- [ ] **[S]** Revisión de la carga (R68): filas anexadas (columnas que no traen, filtro que puede dejarlas fuera, columnas que solo traen ellas y medidas que las usan), tablas que leen la misma fuente, datos personales cargados y nombres de columna reutilizados.
+- [ ] **[S]** Revisión de la carga (R68): filas anexadas (columnas que no traen, nombres que solo cambian en mayúsculas, filtro que puede dejarlas fuera, columnas que solo traen ellas y medidas que las usan), tablas que leen la misma fuente, datos personales cargados y nombres de columna reutilizados.
 - [ ] **[IA]** 5.1 no llama «sin uso» a una tabla puente y no afirma que llegan al modelo filas que una fila R68 dice que pueden quedar fuera; 10 sigue cada columna de una medida hasta su origen y cita la fila R68 que la afecte; 15 nombra cada fuente con su servidor y base y las tablas escritas a mano o anexadas; si una tabla escrita a mano tiene fechas, 16 dice hasta cuándo llega.
 - [ ] **[S]** Fórmula de cada tabla calculada en 6.1; las columnas que solo lee una tabla calculada en uso quedan «En uso» (R66).
 - [ ] **[S][V]** Una fila por columna de cada tabla, con resultado por clase y estado de uso; conciliada contra el PBIP.

@@ -43,7 +43,7 @@ from censo_lectura import (AUTO_DATE, M_OPS, comentarios, dax_refs, elide_long_l
                            read_pbip, referencias_m, sql_nativo, tablas_sql_detalle)
 import censo_versiones as cv  # noqa: E402
 
-RITUAL = "2.3.12"
+RITUAL = "2.3.13"
 # DLC del diccionario de datos (hermano de este DLC en 00_dlc): se actualiza al registrar un censo (R60)
 DICCIONARIO_DIR = Path(__file__).resolve().parents[2] / "00_diccionario_datos"
 
@@ -1061,7 +1061,7 @@ def render(inv: dict, a: dict, args, census_id: str, fecha: str) -> str:
     w("# 14. Reglas de negocio\n")
     w("La implementación remite al objeto que la contiene; el código está en las secciones 4, 6.1 y 11. Los filtros sin condición "
       "guardada no son reglas (siguen inventariados en 11.1).\n")
-    w("[IA: completar «Interpretación funcional», «Certeza» y «Validación del dueño» («No requerida» si es Encontrado; «Pendiente de validación» si es Inferido, hasta que el dueño responda, R55); agregar reglas que solo se deduzcan del conjunto (R64): en especial, si los filtros de página juntos reparten el universo del tablero (una página por segmento) o si una tabla embebida de 3.3 define qué filas cuentan en cada segmento, registrarlo como regla de conjunto que cite los rule_id que la forman, con certeza «Inferido». Una columna calculada se interpreta desde su expresión en 6.1 (no desde su nombre) y respetando su «Estado de uso»; su significado de negocio es «Inferido» (R51).]\n")
+    w("[IA: completar «Interpretación funcional», «Certeza» y «Validación del dueño» («No requerida» si es Encontrado; «Pendiente de validación» si es Inferido, hasta que el dueño responda, R55); agregar reglas que solo se deduzcan del conjunto (R64): en especial, si los filtros de página juntos reparten el universo del tablero (una página por segmento) o si una tabla embebida de 3.3 define qué filas cuentan en cada segmento, registrarlo como regla de conjunto que cite los rule_id que la forman, con certeza «Inferido». Una columna calculada se interpreta desde su expresión en 6.1 (no desde su nombre) y respetando su «Estado de uso»; su significado de negocio es «Inferido» (R51). Un filtro sobre `[Name]` de una carpeta (`SharePoint.Files`, `Folder.Files`) elige los archivos por su nombre antes de abrirlos: no filtra filas de la hoja; decirlo así.]\n")
     rr, n = [], 0
     for q in a["consultas"] + [c for c in a.get("compartidas", []) if c.get("tablas_finales")]:
         for st in q["pasos"]:
@@ -1623,9 +1623,31 @@ def revision_carga(inv, a) -> list[list]:
                     if not c["calculada"] and o in cols_anex and not re.search(r"(?<![\w.])" + re.escape(o) + r"(?!\w)", base):
                         usos = sorted({x[2] for x in a["consumers"].get(("col", q["tabla"], c["nombre"]), []) if x[0] == "measure"})
                         solo.append((c, usos, a["col_rows"][(q["tabla"], c["nombre"])]["estado"]))
-                if not (faltan_en or filtros or solo):
+                # nombres que solo difieren en mayúsculas (Table.Combine las une por nombre exacto)
+                casos = {}
+                for _, fl, _ in faltan_en:
+                    for r in fl:
+                        for c in cols_anex:
+                            if c != r and c.lower() == r.lower():
+                                casos[c] = r
+                for f2, ml, _ in filtros:
+                    for r in ml:
+                        for c in cols_anex:
+                            if c != r and c.lower() == r.lower():
+                                casos[c] = r
+                for c, _, _ in solo:
+                    o = a["col_rows"][(q["tabla"], c["nombre"])]["origen"]
+                    m = re.search(r"(?<![\w.])" + re.escape(o) + r"(?!\w)", base, re.I)
+                    if m and m.group(0) != o:
+                        casos[o] = m.group(0)
+                if not (faltan_en or filtros or solo or casos):
                     continue
                 partes = [f"«{q['tabla']}» anexa las filas de «{nombre}» ({_paso_ref(q, st)}, 4.{n_4[q['tabla']]})."]
+                if casos:
+                    partes.append("Nombres que solo cambian en mayúsculas: " + "; ".join(
+                        f"«{nombre}» trae `{c}` y «{q['tabla']}» usa `{r}`" for c, r in sorted(casos.items())) +
+                        ". Power Query distingue mayúsculas al anexar: quedan como columnas distintas y, en las filas anexadas, "
+                        + ", ".join(f"`{r}`" for r in sorted(set(casos.values()))) + " vale vacío.")
                 if faltan_en:
                     partes.append("Esas filas no traen columnas que usan los pasos siguientes, así que en ellas valen vacío: " + "; ".join(
                         f"{_paso_ref(q, s2)} usa {', '.join(f'`{x}`' for x in fl)}" + (f" para crear `{', '.join(nv)}`" if nv else "")
@@ -1639,7 +1661,7 @@ def revision_carga(inv, a) -> list[list]:
                     partes.append("Columnas del modelo que solo traen las filas anexadas: " + "; ".join(
                         f"`{c['nombre']}`" + (f" (la usa {', '.join(u)})" if u else f" ({est.lower()})") for c, u, est in solo) + ".")
                 usadas = sorted({u for _, us, _ in solo for u in us})
-                grave = bool(filtros and any(nul for _, _, nul in filtros) and usadas)
+                grave = bool(filtros and any(nul for _, _, nul in filtros) and usadas) or bool(casos and filtros)
                 out.append(["Riesgo", "Fuentes", " ".join(partes), "Modelo", "—", f"{q['tabla']}; {nombre}", "—",
                             f"Pasos de 4.{n_4[q['tabla']]} y de 4.{n_4.get(nombre, '?')}; contenido en 3.3",
                             "Medidas " + ", ".join(usadas) + " y sus tarjetas (10)" if usadas else f"Columnas de {q['tabla']} (6.1)",
