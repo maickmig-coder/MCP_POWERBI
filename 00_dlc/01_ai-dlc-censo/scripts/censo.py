@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CENSO BI — ritual AI-DLC v2.3.12. Genera, valida y registra el censo de un tablero Power BI en PBIP.
+"""CENSO BI — ritual AI-DLC v2.3.14. Genera, valida y registra el censo de un tablero Power BI en PBIP.
 
 La única salida es un Markdown. El script hace todo el trabajo mecánico (inventarios, IDs, posiciones, bindings,
 dependencias, clasificación de uso, conciliación); la IA solo completa los marcadores [IA: ...].
@@ -43,7 +43,7 @@ from censo_lectura import (AUTO_DATE, M_OPS, comentarios, dax_refs, elide_long_l
                            read_pbip, referencias_m, sql_nativo, tablas_sql_detalle)
 import censo_versiones as cv  # noqa: E402
 
-RITUAL = "2.3.13"
+RITUAL = "2.3.14"
 # DLC del diccionario de datos (hermano de este DLC en 00_dlc): se actualiza al registrar un censo (R60)
 DICCIONARIO_DIR = Path(__file__).resolve().parents[2] / "00_diccionario_datos"
 
@@ -1101,10 +1101,14 @@ def render(inv: dict, a: dict, args, census_id: str, fecha: str) -> str:
     w("[IA: revisar las filas H-A y V-A, ajustar prioridad/impacto y agregar hallazgos o vacíos de negocio que no estén cubiertos "
       "(por ejemplo, títulos que no coinciden con lo calculado en la sección 10 o definiciones de KPI sin confirmar). Revisar en "
       "especial las filas H-A de la revisión de la carga (R68: filas anexadas, misma fuente, datos personales, nombres reutilizados): "
-      "si afectan una tarjeta, citarlas en la sección 10. Si una tabla escrita a mano (3.3) tiene fechas, decir hasta cuándo llega.]\n")
+      "si afectan una tarjeta, citarlas en la sección 10. Si una tabla escrita a mano (3.3) tiene fechas, decir hasta cuándo llega. "
+      "Todo asunto que necesite respuesta del dueño debe tener su fila aquí, aunque ya se describa en otra sección: tarjetas cuyo "
+      "título no coincide con lo que calcula (10), estados de bookmark con visuales que faltan (12.2), rangos o etiquetas de columnas "
+      "calculadas que no coinciden con su cálculo (6.1), definiciones de KPI sin confirmar. Dentro de una celda de tabla, una barra "
+      "vertical se escribe `\\|` (no se reemplaza por otro símbolo).]\n")
     w(tabla(["ID", "Tipo", "Categoría", "Descripción concreta", "Página y objeto", "page_id", "visual_id / object_id (con nombre)", "bookmark_id / estado",
              "Evidencia exacta", "Certeza", "Objetos afectados y dependencias", "Impacto", "Prioridad", "Punto de revisión", "Validación requerida", "Estado", "Respuesta del dueño"],
-            [r + ["—"] for r in hallazgos(inv, a, pname, vn, bn) + vacios(args)]))
+            [r + ["—"] for r in hallazgos(inv, a, pname, vn, bn) + vacios(args, a)]))
 
     # ---------------------------------------------------------------- 17
     w("# 17. Limitaciones y control para DLC posteriores\n")
@@ -1165,13 +1169,43 @@ def _fila_disenio(zona, v, banda, vi, rec_by):
     return [zona, v["visual_id"], info["nombre"], rol, v["x"], v["y"], v["ancho"], v["alto"], v["z"], v["oculto"], img]
 
 
-def vacios(args):
+def vacios(args, a=None):
     d = args.correo_dueno_tablero
     base = [("Frecuencia y proceso de actualización", "Vigencia del dato", "El PBIP no guarda la programación de refresco"),
             ("Ambiente y workspace de publicación", "Dónde se consume", "Sin evidencia en el PBIP"),
             ("Propietario de cada fuente de la sección 3", "Gobierno del dato", "No está en el PBIP")]
-    return [[f"V-A{i:02d}", "Vacío", "Gobierno", f"No se conoce: {x}.", "BI", "—", "—", "—", ev, "Desconocido", "—", imp, "Media",
-             "Confirmar con el dueño.", f"Sí ({d})", "Pendiente de validación"] for i, (x, imp, ev) in enumerate(base, 1)]
+    filas = [["Vacío", "Gobierno", f"No se conoce: {x}.", "BI", ev, "—", imp, "Media", "Confirmar con el dueño."] for x, imp, ev in base]
+    if a is not None:
+        usadas = a["consultas"] + [c for c in a.get("compartidas", []) if c.get("tablas_finales")]
+        # motivo de negocio de cada filtro de carga (la sección 14 dice qué filtran, no por qué)
+        fl = [f"«{q['tabla']}» {_paso_ref(q, st)}" for q in usadas for st in q["pasos"] if st["op"] == "Filtro de filas"]
+        for q in usadas:  # condiciones dentro del SQL nativo (sin contar las comentadas)
+            sqls = [re.sub(r"--[^\n]*|/\*.*?(\*/|$)", " ", sql, flags=re.S) for _, sql in sql_nativo(q["codigo"])]
+            if any(re.search(r"\bWHERE\b", x, re.I) for x in sqls):
+                fl.append(f"«{q['tabla']}» condiciones WHERE de su consulta SQL (sección 4)")
+        if fl:
+            filas.append(["Vacío", "Datos", f"No se conoce el motivo de negocio de {len(fl)} filtro(s) de carga (reglas «Filtro de carga» "
+                          "de la sección 14): " + "; ".join(fl) + ". El PBIP dice qué filas quedan fuera, no por qué.",
+                          "Modelo", "Pasos «Filtro de filas» de la sección 4", "Filas que llegan a cada tabla y todas sus cifras",
+                          "Si un filtro no es el esperado, las cifras cubren otro universo", "Media",
+                          "Confirmar con el dueño el motivo de cada filtro de carga y si define el universo esperado."])
+        # quién genera y actualiza los archivos y las tablas escritas a mano
+        arch = []
+        for q in usadas:
+            o = origen_m(q["codigo"])
+            e = tabla_embebida(q["codigo"])
+            if o["conector"] and re.search(r"SharePoint|Excel|File\.Contents|Folder|Csv|Web\.Contents", o["conector"]):
+                arch.append(f"«{q['tabla']}» ({o['detalle']})")
+            elif e and "error" not in e and e["filas"]:
+                arch.append(f"«{q['tabla']}» (tabla escrita a mano, {len(e['filas'])} filas, 3.3)")
+        if arch:
+            filas.append(["Vacío", "Gobierno", "No se conoce quién genera y actualiza estos archivos o tablas escritas a mano, ni cada "
+                          "cuánto: " + "; ".join(arch) + ". No vienen de una base: su contenido depende de una persona o de un proceso "
+                          "fuera del tablero.", "Modelo", "Secciones 3.1 y 3.3", "Tablas que los cargan y sus cifras",
+                          "Datos desactualizados o incompletos sin aviso", "Media",
+                          "Confirmar con el dueño quién mantiene cada archivo o tabla escrita a mano y cada cuánto se actualiza."])
+    return [[f"V-A{i:02d}", f[0], f[1], f[2], f[3], "—", "—", "—", f[4], "Desconocido", f[5], f[6], f[7], f[8], f"Sí ({d})",
+             "Pendiente de validación"] for i, f in enumerate(filas, 1)]
 
 
 # Cálculos implícitos de Power BI (Aggregation.Function del PBIR) en palabras sencillas.
@@ -1218,6 +1252,79 @@ def titulos_que_no_coinciden(inv, a):
                                 "): confirmar si son los que definen la vigencia.")
                     out.append((v, b, promesa, nota))
                     break
+    return out
+
+
+AGG_DAX_RE = re.compile(r"\b(DISTINCTCOUNTNOBLANK|DISTINCTCOUNT|COUNTA|COUNTX|COUNT|SUM|AVERAGE)\s*\(\s*"
+                        r"(?:'((?:[^']|'')+)'|([A-Za-z_][\w]*))\[([^\]]+)\]", re.I)
+
+
+def tarjetas_subconjunto(inv, a, pname, vn) -> list[list]:
+    """Tarjetas cuya medida (directamente o a través de otras medidas) cuenta o suma una columna calculada que devuelve
+    vacío (BLANK) como resultado fuera de una condición: la cifra cubre solo las filas que cumplen esa condición, aunque el
+    título no lo diga. Una fila por columna, con las medidas que la agregan y las tarjetas que la muestran."""
+    cols_ci = {(t.lower(), c.lower()): (t, c) for (t, c) in a["cols"]}
+    meas_ci = {k[1].lower(): k for k in a["meas"]}
+    # BLANK() como valor devuelto: último argumento de IF/SWITCH o tras RETURN (no dentro de una comparación)
+    blank_ret = re.compile(r"(,\s*BLANK\s*\(\s*\)\s*\)|\bRETURN\s+BLANK\s*\(\s*\))", re.I)
+
+    def masc(expr):
+        m_ = re.sub(r'"(?:[^"]|"")*"', '""', expr or "")
+        m_ = re.sub(r"/\*.*?(\*/|$)", " ", m_, flags=re.S)
+        return re.sub(r"(//|--)[^\n]*", " ", m_)
+
+    def aggs(mk, cadena, vistos, prof=0):
+        out = []
+        e = masc(a["meas"][mk]["expr"])
+        for m in AGG_DAX_RE.finditer(e):
+            t = (m.group(2) or "").replace("''", "'") or m.group(3)
+            k = cols_ci.get((t.lower(), m.group(4).strip().lower()))
+            if k:
+                out.append((m.group(1).upper(), k, mk, cadena))
+        if prof < 3:
+            for m in re.finditer(r"(?<![\w'\]])\[([^\]]+)\]", e):
+                sub = meas_ci.get(m.group(1).strip().lower())
+                if sub and sub not in vistos:
+                    vistos.add(sub)
+                    out += aggs(sub, cadena + [sub[1]], vistos, prof + 1)
+        return out
+
+    grupos = {}
+    for v in inv.get("visuales", []):
+        if v["tipo"] not in TARJETAS:
+            continue
+        for b in v["bindings"]:
+            mk = (b["tabla"], b["campo"])
+            if mk not in a["meas"] or b.get("estado_ref") != "Válida":
+                continue
+            for fn, ck, directa, cadena in aggs(mk, [mk[1]], {mk}):
+                c = a["cols"][ck]
+                if not (c.get("calculada") and blank_ret.search(masc(c.get("expr") or ""))):
+                    continue
+                g = grupos.setdefault(ck, {"medidas": {}, "tarjetas": {}})
+                g["medidas"][directa[1]] = fn
+                titulo = a["visual_info"][(v["page_id"], v["visual_id"])]["nombre"]
+                via = f", a través de [{'], ['.join(cadena[1:])}]" if len(cadena) > 1 else ""
+                g["tarjetas"].setdefault((titulo, mk[1], via), []).append(v)
+    out = []
+    for ck, g in grupos.items():
+        ex = re.sub(r"\s+", " ", a["cols"][ck].get("expr") or "").strip()
+        ex = ex if len(ex) <= 400 else ex[:400] + " [sigue en 6.1]"
+        meds = "; ".join(f"[{m}] ({'la suma' if fn in ('SUM', 'AVERAGE') else 'la cuenta'} con {fn})" for m, fn in sorted(g["medidas"].items()))
+        tjs = "; ".join(f"«{t}» en {', '.join(sorted({pname.get(v['page_id']) for v in vs}))} ([{m}]{via})"
+                        for (t, m, via), vs in sorted(g["tarjetas"].items()))
+        vs_all = [v for vs in g["tarjetas"].values() for v in vs]
+        out.append(["Hallazgo", "Métrica",
+                    f"La columna calculada `{ck[0]}[{ck[1]}]` devuelve vacío (BLANK) fuera de una condición: `{ex}`. La usan {meds}, "
+                    f"así que esas cifras cubren solo las filas que cumplen la condición. Tarjetas que las muestran: {tjs}. "
+                    "Sus títulos no dicen ese alcance.",
+                    ", ".join(sorted({pname.get(v["page_id"]) for v in vs_all})), ", ".join(sorted({v["page_id"] for v in vs_all})),
+                    "; ".join(vn(v["visual_id"]) for v in vs_all), "—",
+                    f"Columna {ck[0]}[{ck[1]}] (6.1) y medidas de la sección 7",
+                    "Medidas " + ", ".join(f"[{m}]" for m in sorted(g["medidas"])) + " y las tarjetas citadas",
+                    "Quien lee la tarjeta puede entender un total cuando es una parte", "Media",
+                    f"Confirmar con el dueño si las cifras que usan `{ck[0]}[{ck[1]}]` deben cubrir solo las filas de esa condición "
+                    "y si los títulos de sus tarjetas lo reflejan."])
     return out
 
 
@@ -1284,6 +1391,25 @@ def hallazgos(inv, a, pname, vn, bn):
         add("Observación", "Referencias", f"{len(bk_t)} bookmarks tienen además algún target que no existe en el PBIP.", "Reporte",
             ", ".join(sorted({b["seccion"] for b in bk_t})), "; ".join(bn(b["bookmark_id"]) for b in bk_t), "targetVisualNames",
             "bookmark.json (12.2)", "—", "Bajo", "Baja", "Revisar con el dueño si estos bookmarks siguen en uso.")
+    for b in inv.get("bookmarks", []):
+        if b["seccion"] in ph or b["targets_detalle"]:
+            continue
+        faltan = {}
+        for x, st_ in b["estados_aplicados"].items():
+            if x not in a["by_vid"]:
+                faltan.setdefault(st_, []).append(x)
+        if faltan:
+            add("Riesgo", "Referencias", f"El bookmark «{b['nombre']}» ({pname.get(b['seccion'], b['seccion'])}) aplica su estado a toda la "
+                "página e incluye visuales que no existen en el PBIP: " + "; ".join(
+                    f"{'muestra' if k == 'Muestra' else 'oculta' if k == 'Oculta' else k.lower()} {', '.join(f'`{i}`' for i in sorted(v_))}"
+                    for k, v_ in sorted(faltan.items())) + ". La vista que guardó el bookmark contaba con un visual que ya no está.",
+                pname.get(b["seccion"], b["seccion"]), b["seccion"], "; ".join(sorted(x for v_ in faltan.values() for x in v_)),
+                bn(b["bookmark_id"]), "bookmark.json (12.2, fila «Se aplica (toda la página)»)",
+                "Botones que lo invocan: " + ("; ".join(vn(x) for x in b["invocado_por"]) or "ninguno"),
+                "La vista del bookmark puede no ser la que se diseñó", "Media",
+                f"Validar visualmente en Power BI el bookmark «{b['nombre']}» y confirmar con el dueño qué mostraba el visual que falta.")
+    for fila in tarjetas_subconjunto(inv, a, pname, vn):
+        add(*fila)
     for v in inv.get("visuales", []):
         for ac in v["acciones"]:
             dest = ac.get("navigationSection") or ac.get("drillthroughSection")

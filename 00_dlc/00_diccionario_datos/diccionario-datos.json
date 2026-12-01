@@ -1,6 +1,6 @@
 {
-  "diccionario_id": "20261124T145815-diccionario",
-  "generado": "2026-11-24T14:58:15-05:00",
+  "diccionario_id": "20261124T184956-diccionario",
+  "generado": "2026-11-24T18:49:56-05:00",
   "version": "2.4.2",
   "ejecutor": "miguel.b@nebula.com.co",
   "censos": [
@@ -27,6 +27,18 @@
       "hash": "e6bb875143ab337d",
       "vigente": true,
       "motivos_vigencia": []
+    },
+    {
+      "bi": "GC - Usados",
+      "census_id": "20261124T184949-gc-usados",
+      "fecha": "2026-11-24T18:49:49-05:00",
+      "estado": "Completado pendiente de validación",
+      "consumible": true,
+      "motivo": "",
+      "archivo": "GC - Usados/GC - Usados - censo.md",
+      "hash": "4d9ec9ff12f05b50",
+      "vigente": true,
+      "motivos_vigencia": []
     }
   ],
   "conexiones": [
@@ -40,12 +52,66 @@
       "destino": "Athena_ODBC2",
       "bi": [
         "GC - Flotillas",
-        "GC - Leads MG"
+        "GC - Leads MG",
+        "GC - Usados"
       ],
       "objetos": [
         "amazon_athena:Athena_ODBC2/AwsDataCatalog/bi_materialized_data/entregas_totales",
         "amazon_athena:Athena_ODBC2/consulta:c1cfb0c4c1",
-        "amazon_athena:Athena_ODBC2/consulta:7251fe3e02"
+        "amazon_athena:Athena_ODBC2/consulta:7251fe3e02",
+        "amazon_athena:Athena_ODBC2/AwsDataCatalog/batuu_backend_db/buybags_view",
+        "amazon_athena:Athena_ODBC2/AwsDataCatalog/alaris_db/purchase_transfer_view",
+        "amazon_athena:Athena_ODBC2/AwsDataCatalog/runt/runt_final"
+      ]
+    },
+    {
+      "conexion_id": "flujo_de_datos_de_power_bi:workspace b2ee365d-2f16-431d-a22b-a3d39f915104",
+      "motor": "Flujo de datos de Power BI",
+      "conector": "PowerPlatform.Dataflows",
+      "argumentos": [],
+      "destino": "workspace b2ee365d-2f16-431d-a22b-a3d39f915104",
+      "bi": [
+        "GC - Usados"
+      ],
+      "objetos": [
+        "flujo_de_datos_de_power_bi:workspace b2ee365d-2f16-431d-a22b-a3d39f915104/b2ee365d-2f16-431d-a22b-a3d39f915104/b8a56a41-261b-47ff-8085-1fc406ba92de/Custodio",
+        "flujo_de_datos_de_power_bi:workspace b2ee365d-2f16-431d-a22b-a3d39f915104/b2ee365d-2f16-431d-a22b-a3d39f915104/b8a56a41-261b-47ff-8085-1fc406ba92de/Inventario_VO",
+        "flujo_de_datos_de_power_bi:workspace b2ee365d-2f16-431d-a22b-a3d39f915104/b2ee365d-2f16-431d-a22b-a3d39f915104/b8a56a41-261b-47ff-8085-1fc406ba92de/Inventarios_VN",
+        "flujo_de_datos_de_power_bi:workspace b2ee365d-2f16-431d-a22b-a3d39f915104/b2ee365d-2f16-431d-a22b-a3d39f915104/b8a56a41-261b-47ff-8085-1fc406ba92de/Stock_VO",
+        "flujo_de_datos_de_power_bi:workspace b2ee365d-2f16-431d-a22b-a3d39f915104/b2ee365d-2f16-431d-a22b-a3d39f915104/b6a86eb7-0a71-4ced-9fa8-c73e818d8701/vw_UnidadDeNegocio"
+      ]
+    },
+    {
+      "conexion_id": "sql_server:USCVMCPSCB-10\\PSCNOMINABD3",
+      "motor": "SQL Server",
+      "conector": "Sql.Database",
+      "argumentos": [
+        "USCVMCPSCB-10\\PSCNOMINABD3",
+        "pscservice_db"
+      ],
+      "destino": "USCVMCPSCB-10\\PSCNOMINABD3",
+      "bi": [
+        "GC - Usados"
+      ],
+      "objetos": [
+        "sql_server:USCVMCPSCB-10\\PSCNOMINABD3/consulta:ba73c5b560",
+        "sql_server:USCVMCPSCB-10\\PSCNOMINABD3/consulta:e3cf0cc65d"
+      ]
+    },
+    {
+      "conexion_id": "sharepoint:https://casatoro2.sharepoint.com/sites/BellpiData/",
+      "motor": "SharePoint",
+      "conector": "SharePoint.Files",
+      "argumentos": [
+        "https://casatoro2.sharepoint.com/sites/BellpiData/"
+      ],
+      "destino": "https://casatoro2.sharepoint.com/sites/BellpiData/",
+      "bi": [
+        "GC - Usados"
+      ],
+      "objetos": [
+        "sharepoint:https://casatoro2.sharepoint.com/sites/BellpiData//Finandina.xlsx/BD2",
+        "sharepoint:https://casatoro2.sharepoint.com/sites/BellpiData//Finandina.xlsx/BD3"
       ]
     }
   ],
@@ -955,6 +1021,17 @@
           "columnas_quitadas": [
             "telefono"
           ]
+        },
+        {
+          "bi": "GC - Usados",
+          "census_id": "20261124T184949-gc-usados",
+          "tabla_modelo": "entregas_totales",
+          "filtros_carga": [
+            "([esultimamodificacion] = 1)",
+            "[fechaentregacliente] >= #date(2025, 1, 1)",
+            "([idempresas] <> 101)"
+          ],
+          "columnas_quitadas": []
         }
       ],
       "estructura": "Catálogo Athena (diccionario-datos.md)",
@@ -2475,9 +2552,4927 @@
       "consulta_src": "Src_Consulta_Orbi_leads_7251fe",
       "m_real": "let\n    Servidor = AmazonAthena.Databases(\"Athena_ODBC2\", null, []){[Kind=\"Database\"]}[Data],\n    Origen = Value.NativeQuery(Servidor, \"select distinct#(lf)*#(lf)from#(lf)(select distinct#(lf) LAST_VALUE(id)                        OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as id#(lf),LAST_VALUE(clasification_id)          OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as clasification_id#(lf),LAST_VALUE(clasification_name)        OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as clasification_name#(lf),LAST_VALUE(action_id)                 OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as action_id#(lf),LAST_VALUE(action_name)               OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as action_name#(lf),LAST_VALUE(status_id)                 OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as status_id#(lf),LAST_VALUE(status_name)               OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as status_name#(lf),LAST_VALUE(campaing_id)               OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as campaing_id#(lf),LAST_VALUE(campaing_name)             OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as campaing_name#(lf),LAST_VALUE(channel_id)                OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as channel_id#(lf),LAST_VALUE(channel_value)             OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as channel_value#(lf),LAST_VALUE(medium_id)                 OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as medium_id#(lf),LAST_VALUE(medium_value)              OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as medium_value#(lf),LAST_VALUE(category_id)               OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as category_id#(lf),LAST_VALUE(category_name)             OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as category_name#(lf),LAST_VALUE(country_name)              OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as country_name#(lf),LAST_VALUE(company_id)                OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as company_id#(lf),LAST_VALUE(company_name)              OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as company_name#(lf),LAST_VALUE(brand_id)                  OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as brand_id#(lf),LAST_VALUE(brand_name)                OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as brand_name#(lf),LAST_VALUE(wholesaler)                OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as wholesaler#(lf),LAST_VALUE(adviser_id)                OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as adviser_id#(lf),LAST_VALUE(adviser_name)              OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as adviser_name#(lf),LAST_VALUE(adviser_email)             OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as adviser_email#(lf),LAST_VALUE(adviser_document_type)     OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as adviser_document_type#(lf),LAST_VALUE(adviser_document_number)   OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as adviser_document_number#(lf),LAST_VALUE(concessionaire_id)         OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as concessionaire_id#(lf),LAST_VALUE(concessionaire_names)      OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as concessionaire_names#(lf),LAST_VALUE(client_name)               OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as client_name#(lf),LAST_VALUE(client_phone)              OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as client_phone#(lf),LAST_VALUE(client_email)              OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as client_email#(lf),LAST_VALUE(client_document_type_name) OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as client_document_type_name#(lf),LAST_VALUE(client_document_number)    OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as client_document_number#(lf),LAST_VALUE(model_id)                  OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as model_id#(lf),LAST_VALUE(model_name)                OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as model_name#(lf),LAST_VALUE(model_year)                OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as model_year#(lf),LAST_VALUE(license_plate)             OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as license_plate#(lf),LAST_VALUE(created_at)                OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as created_at#(lf),LAST_VALUE(updated_at)                OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as updated_at#(lf),LAST_VALUE(lead_created_at)           OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as lead_created_at#(lf),LAST_VALUE(management_time)           OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as management_time#(lf),LAST_VALUE(adviser_business_type_id)  OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as adviser_business_type_id#(lf),LAST_VALUE(adviser_business_type)     OVER (PARTITION BY lead_id ORDER BY created_at asc rows BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) as adviser_business_type#(lf),lead_id#(lf)from tatooine_prod_core.materialized_leads_tracking)a#(lf)#(lf)left join#(lf)(SELECT#(lf)    lead_id as lead_id2,#(lf)    MIN(lead_created_at) AS fecha_llegada,#(lf)    MIN(CASE WHEN status_id <> 1 THEN created_at END) AS fecha_primera_gestion,#(lf)    date_diff(#(lf)        'second',#(lf)        MIN(lead_created_at),#(lf)        MIN(CASE WHEN status_id <> 1 THEN created_at END)#(lf)    ) AS segundos_hasta_gestion#(lf)FROM tatooine_prod_core.materialized_leads_tracking#(lf)GROUP BY lead_id)k#(lf)on lead_id2 = lead_id#(lf)#(lf)where upper(brand_name) like '%MG%'\", null, [EnableFolding = true])\nin\n    Origen",
       "m_simulacion": "// Versión de práctica: estructura real del origen (catálogo de Athena o, si no está, censos); 0 filas. No contiene datos.\nlet\n    Fuente = #table(\n        type table [\n            #\"id\" = Int64.Type,\n            #\"clasification_id\" = Int64.Type,\n            #\"clasification_name\" = type text,\n            #\"action_id\" = Int64.Type,\n            #\"action_name\" = type text,\n            #\"status_id\" = Int64.Type,\n            #\"status_name\" = type text,\n            #\"campaing_id\" = Int64.Type,\n            #\"campaing_name\" = type text,\n            #\"channel_id\" = Int64.Type,\n            #\"channel_value\" = type text,\n            #\"medium_id\" = Int64.Type,\n            #\"medium_value\" = type text,\n            #\"category_id\" = Int64.Type,\n            #\"category_name\" = type text,\n            #\"country_name\" = type text,\n            #\"company_id\" = Int64.Type,\n            #\"company_name\" = type text,\n            #\"brand_id\" = Int64.Type,\n            #\"brand_name\" = type text,\n            #\"wholesaler\" = Int64.Type,\n            #\"adviser_id\" = Int64.Type,\n            #\"adviser_name\" = type text,\n            #\"adviser_email\" = type text,\n            #\"adviser_document_type\" = type text,\n            #\"adviser_document_number\" = type text,\n            #\"concessionaire_id\" = Int64.Type,\n            #\"concessionaire_names\" = type text,\n            #\"client_name\" = type text,\n            #\"client_phone\" = type text,\n            #\"client_email\" = type text,\n            #\"client_document_type_name\" = type text,\n            #\"client_document_number\" = type text,\n            #\"model_id\" = Int64.Type,\n            #\"model_name\" = type text,\n            #\"model_year\" = type text,\n            #\"license_plate\" = type text,\n            #\"created_at\" = type datetime,\n            #\"updated_at\" = type datetime,\n            #\"lead_created_at\" = type datetime,\n            #\"management_time\" = Int64.Type,\n            #\"adviser_business_type_id\" = Int64.Type,\n            #\"adviser_business_type\" = type text,\n            #\"lead_id\" = Int64.Type,\n            #\"lead_id2\" = Int64.Type,\n            #\"fecha_llegada\" = type datetime,\n            #\"fecha_primera_gestion\" = type datetime,\n            #\"segundos_hasta_gestion\" = Int64.Type\n        ],\n        {}\n    )\nin\n    Fuente"
+    },
+    {
+      "objeto_id": "amazon_athena:Athena_ODBC2/AwsDataCatalog/batuu_backend_db/buybags_view",
+      "conexion_id": "amazon_athena:Athena_ODBC2",
+      "motor": "Amazon Athena",
+      "conector": "AmazonAthena.Databases",
+      "argumentos": [
+        "Athena_ODBC2"
+      ],
+      "acceso": "Navegación",
+      "navegacion": [
+        {
+          "Kind": "Database",
+          "Name": "AwsDataCatalog"
+        },
+        {
+          "Kind": "Schema",
+          "Name": "batuu_backend_db"
+        },
+        {
+          "Kind": "Table",
+          "Name": "buybags_view"
+        }
+      ],
+      "pasos_nav": [
+        {
+          "registro": "Name=\"AwsDataCatalog\",Kind=\"Database\"",
+          "campo": "Data",
+          "nombre": "AwsDataCatalog"
+        },
+        {
+          "registro": "Name=\"batuu_backend_db\",Kind=\"Schema\"",
+          "campo": "Data",
+          "nombre": "batuu_backend_db"
+        },
+        {
+          "registro": "Name=\"buybags_view\",Kind=\"Table\"",
+          "campo": "Data",
+          "nombre": "buybags_view"
+        }
+      ],
+      "sql": null,
+      "origen_nativo": null,
+      "base": null,
+      "nombre": "buybags_view",
+      "columnas": {
+        "id": {
+          "nombre_origen": "id",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "decimal(20,0)",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type number",
+          "cambiado_en": []
+        },
+        "plate": {
+          "nombre_origen": "plate",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "plate"
+          },
+          "quitada_en": [],
+          "pii": true,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "sede": {
+          "nombre_origen": "sede",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "id_empresa": {
+          "nombre_origen": "id_empresa",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "int",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "id_centro": {
+          "nombre_origen": "id_centro",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "int",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "id_line": {
+          "nombre_origen": "id_line",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "created_at": {
+          "nombre_origen": "created_at",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "timestamp",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "adviser_name": {
+          "nombre_origen": "adviser_name",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": true,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "adviser_document": {
+          "nombre_origen": "adviser_document",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": true,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "adviser_email": {
+          "nombre_origen": "adviser_email",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": true,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "buyer_name": {
+          "nombre_origen": "buyer_name",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": true,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "buyer_document": {
+          "nombre_origen": "buyer_document",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": true,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "standard": {
+          "nombre_origen": "standard",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "standard"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "first_quote_date": {
+          "nombre_origen": "first_quote_date",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "timestamp",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "expertise_date": {
+          "nombre_origen": "expertise_date",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "timestamp",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "state": {
+          "nombre_origen": "state",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "state_date": {
+          "nombre_origen": "state_date",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "timestamp",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "last_quote_date": {
+          "nombre_origen": "last_quote_date",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "timestamp",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "centro": {
+          "nombre_origen": "centro",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "estimated_expertise_value": {
+          "nombre_origen": "estimated_expertise_value",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "decimal(10,2)",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type number",
+          "cambiado_en": []
+        },
+        "expertise_description": {
+          "nombre_origen": "expertise_description",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        }
+      },
+      "usos": [
+        {
+          "bi": "GC - Usados",
+          "census_id": "20261124T184949-gc-usados",
+          "tabla_modelo": "buybags_view",
+          "filtros_carga": [],
+          "columnas_quitadas": []
+        }
+      ],
+      "estructura": "Catálogo Athena (diccionario-datos.md)",
+      "consulta_sim": "Sim_buybags_view",
+      "consulta_real": "Real_buybags_view",
+      "consulta_src": "Src_buybags_view",
+      "m_real": "let\n    Origen = AmazonAthena.Databases(\"Athena_ODBC2\", null, []),\n    Nav1_AwsDataCatalog = Origen{[Name=\"AwsDataCatalog\",Kind=\"Database\"]}[Data],\n    Nav2_batuu_backend_db = Nav1_AwsDataCatalog{[Name=\"batuu_backend_db\",Kind=\"Schema\"]}[Data],\n    Nav3_buybags_view = Nav2_batuu_backend_db{[Name=\"buybags_view\",Kind=\"Table\"]}[Data]\nin\n    Nav3_buybags_view",
+      "m_simulacion": "// Versión de práctica: estructura real del origen (catálogo de Athena o, si no está, censos); 0 filas. No contiene datos.\nlet\n    Fuente = #table(\n        type table [\n            #\"id\" = type number,\n            #\"plate\" = type text,\n            #\"sede\" = type text,\n            #\"id_empresa\" = Int64.Type,\n            #\"id_centro\" = Int64.Type,\n            #\"id_line\" = type text,\n            #\"created_at\" = type datetime,\n            #\"adviser_name\" = type text,\n            #\"adviser_document\" = type text,\n            #\"adviser_email\" = type text,\n            #\"buyer_name\" = type text,\n            #\"buyer_document\" = type text,\n            #\"standard\" = type text,\n            #\"first_quote_date\" = type datetime,\n            #\"expertise_date\" = type datetime,\n            #\"state\" = type text,\n            #\"state_date\" = type datetime,\n            #\"last_quote_date\" = type datetime,\n            #\"centro\" = type text,\n            #\"estimated_expertise_value\" = type number,\n            #\"expertise_description\" = type text\n        ],\n        {}\n    )\nin\n    Fuente"
+    },
+    {
+      "objeto_id": "flujo_de_datos_de_power_bi:workspace b2ee365d-2f16-431d-a22b-a3d39f915104/b2ee365d-2f16-431d-a22b-a3d39f915104/b8a56a41-261b-47ff-8085-1fc406ba92de/Custodio",
+      "conexion_id": "flujo_de_datos_de_power_bi:workspace b2ee365d-2f16-431d-a22b-a3d39f915104",
+      "motor": "Flujo de datos de Power BI",
+      "conector": "PowerPlatform.Dataflows",
+      "argumentos": [],
+      "acceso": "Navegación",
+      "navegacion": [
+        {
+          "Kind": "Workspace",
+          "Name": "b2ee365d-2f16-431d-a22b-a3d39f915104"
+        },
+        {
+          "Kind": "Dataflow",
+          "Name": "b8a56a41-261b-47ff-8085-1fc406ba92de"
+        },
+        {
+          "Kind": "Entity",
+          "Name": "Custodio"
+        }
+      ],
+      "pasos_nav": [
+        {
+          "registro": "Id=\"Workspaces\"",
+          "campo": "Data",
+          "nombre": "workspaces"
+        },
+        {
+          "registro": "workspaceId=\"b2ee365d-2f16-431d-a22b-a3d39f915104\"",
+          "campo": "Data",
+          "nombre": "workspace"
+        },
+        {
+          "registro": "dataflowId=\"b8a56a41-261b-47ff-8085-1fc406ba92de\"",
+          "campo": "Data",
+          "nombre": "dataflow"
+        },
+        {
+          "registro": "entity=\"Custodio\",version=\"\"",
+          "campo": "Data",
+          "nombre": "Custodio"
+        }
+      ],
+      "sql": null,
+      "origen_nativo": null,
+      "base": null,
+      "nombre": "Custodio",
+      "columnas": {
+        "FechaAsiento": {
+          "nombre_origen": "FechaAsiento",
+          "tipos": {
+            "datetime": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "FechaAsiento"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "datetime",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "fechadecorte": {
+          "nombre_origen": "fechadecorte",
+          "tipos": {
+            "datetime": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "fechadecorte"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "datetime",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "FechaAlta": {
+          "nombre_origen": "FechaAlta",
+          "tipos": {
+            "datetime": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "FechaAlta"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "datetime",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "IdEmpresas": {
+          "nombre_origen": "IdEmpresas",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "IdEmpresas"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "int64",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "IdSecciones": {
+          "nombre_origen": "IdSecciones",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "IdSecciones"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "int64",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "nombreempresa": {
+          "nombre_origen": "nombreempresa",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "nombreempresa"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "IdCentros": {
+          "nombre_origen": "IdCentros",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "IdCentros"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "int64",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "NombreCentro": {
+          "nombre_origen": "NombreCentro",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreCentro"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "IdMarcas": {
+          "nombre_origen": "IdMarcas",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "IdMarcas"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "int64",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "NombreMarca": {
+          "nombre_origen": "NombreMarca",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreMarca"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "IdGamas": {
+          "nombre_origen": "IdGamas",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "IdGamas"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "int64",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "NombreGama": {
+          "nombre_origen": "NombreGama",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreGama"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NombreModelo": {
+          "nombre_origen": "NombreModelo",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreModelo"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "CodModelo": {
+          "nombre_origen": "CodModelo",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CodModelo"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "vin": {
+          "nombre_origen": "vin",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "vin"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "PrecioCompra": {
+          "nombre_origen": "PrecioCompra",
+          "tipos": {
+            "double": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "PrecioCompra"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "double",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type number",
+          "cambiado_en": []
+        },
+        "PrecioVenta": {
+          "nombre_origen": "PrecioVenta",
+          "tipos": {
+            "double": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "PrecioVenta"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "double",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type number",
+          "cambiado_en": []
+        },
+        "DescripcionEstadoCompra": {
+          "nombre_origen": "DescripcionEstadoCompra",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "DescripcionEstadoCompra"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "ConteoCustodio": {
+          "nombre_origen": "ConteoCustodio",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "ConteoCustodio"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "int64",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "CaseUnidadNegocio": {
+          "nombre_origen": "CaseUnidadNegocio",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CaseUnidadNegocio"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        }
+      },
+      "usos": [
+        {
+          "bi": "GC - Usados",
+          "census_id": "20261124T184949-gc-usados",
+          "tabla_modelo": "CustodioCompras",
+          "filtros_carga": [
+            "[Inicio de Mes] >= #date(2025, 1, 1)"
+          ],
+          "columnas_quitadas": []
+        }
+      ],
+      "estructura": "Solo censo (no está en el catálogo)",
+      "consulta_sim": "Sim_Custodio",
+      "consulta_real": "Real_Custodio",
+      "consulta_src": "Src_Custodio",
+      "m_real": "let\n    Origen = PowerPlatform.Dataflows(null),\n    Nav1_workspaces = Origen{[Id=\"Workspaces\"]}[Data],\n    Nav2_workspace = Nav1_workspaces{[workspaceId=\"b2ee365d-2f16-431d-a22b-a3d39f915104\"]}[Data],\n    Nav3_dataflow = Nav2_workspace{[dataflowId=\"b8a56a41-261b-47ff-8085-1fc406ba92de\"]}[Data],\n    Nav4_Custodio = Nav3_dataflow{[entity=\"Custodio\",version=\"\"]}[Data]\nin\n    Nav4_Custodio",
+      "m_simulacion": "// Versión de práctica: estructura real del origen (catálogo de Athena o, si no está, censos); 0 filas. No contiene datos.\nlet\n    Fuente = #table(\n        type table [\n            #\"FechaAsiento\" = type datetime,\n            #\"fechadecorte\" = type datetime,\n            #\"FechaAlta\" = type datetime,\n            #\"IdEmpresas\" = Int64.Type,\n            #\"IdSecciones\" = Int64.Type,\n            #\"nombreempresa\" = type text,\n            #\"IdCentros\" = Int64.Type,\n            #\"NombreCentro\" = type text,\n            #\"IdMarcas\" = Int64.Type,\n            #\"NombreMarca\" = type text,\n            #\"IdGamas\" = Int64.Type,\n            #\"NombreGama\" = type text,\n            #\"NombreModelo\" = type text,\n            #\"CodModelo\" = type text,\n            #\"vin\" = type text,\n            #\"PrecioCompra\" = type number,\n            #\"PrecioVenta\" = type number,\n            #\"DescripcionEstadoCompra\" = type text,\n            #\"ConteoCustodio\" = Int64.Type,\n            #\"CaseUnidadNegocio\" = type text\n        ],\n        {}\n    )\nin\n    Fuente"
+    },
+    {
+      "objeto_id": "sql_server:USCVMCPSCB-10\\PSCNOMINABD3/consulta:ba73c5b560",
+      "conexion_id": "sql_server:USCVMCPSCB-10\\PSCNOMINABD3",
+      "motor": "SQL Server",
+      "conector": "Sql.Database",
+      "argumentos": [
+        "USCVMCPSCB-10\\PSCNOMINABD3",
+        "pscservice_db"
+      ],
+      "acceso": "Consulta nativa",
+      "navegacion": [],
+      "pasos_nav": [],
+      "sql": "WITH Facturados AS (\n\n    SELECT DISTINCT\n        a.IdEmpresas,\n        a.IdCentros,\n        a.NombreCentro,\n        a.FechaDeCorte,\na. FechaFacturaPrincipal,\n        a.FechaVenta,\n        a.DescripcionCompraEstados,\n        a.DescripcionCompraTipos,\n        a.NifCifPrincipal,\n        a.NombreTerceroPrincipal,\n        a.NifCifVendedor,\n        a.NombreVendedor,\n        a.VIN,\n        a.Matricula,\n        a.NombreMarca,\n        a.IdGamas,\n        a.NombreGama,\n        CASE \n            WHEN a.NombreGama = 'IMPLEMENTO' THEN 'Implementos y Aditamentos'\n            WHEN a.NombreGama = 'ADITAMENTOS' THEN 'Implementos y Aditamentos'\n            WHEN a.NombreGama = 'COSECHADORA COMBINADA'\n                 AND a.NombreModelo IN ('C230 RICE','S430 RICE')\n                THEN 'Implementos y Aditamentos'\n            ELSE e.NombreEmpresa \n        END AS NombreEmpresa,\n        'VO' AS tabla,\n        b.FechaEntregaCliente,\n        CASE \n            WHEN a.IdEmpresas = 24 THEN 'Bellpi'\n            ELSE 'Usados' \n        END AS CaseUnidadNegocio,\n        a.TotalVenta,\n        a.NombreModelo\n    FROM pscservice_db.dbo.spiga_FacturadosNoEntregadosVO a\n    LEFT JOIN DBMLC_0190.dbo.Empresas e \n        ON e.CodigoEmpresa = a.IdEmpresas\n    LEFT JOIN PSCService_DB.dbo.spiga_VehiculosEntregados b \n        ON a.NombreTerceroPrincipal = b.NombreTercero\n       AND a.VIN = b.VIN\n       AND b.Tipo = 'Usados'\n    WHERE YEAR(a.FechaDeCorte) >= 2021\n      AND b.FechaEntregaCliente IS NULL\n\n    UNION ALL\n\n    SELECT DISTINCT\n        a.IdEmpresas,\n        a.IdCentros,\n        a.NombreCentro,\n        a.FechaDeCorte,\na. FechaFacturaPrincipal,\n        a.FechaVenta,\n        a.DescripcionCompraEstados,\n        a.DescripcionCompraTipos,\n        a.NifCifPrincipal,\n        a.NombreTerceroPrincipal,\n        a.NifCifVendedor,\n        a.NombreVendedor,\n        a.VIN,\n        a.Matricula,\n        a.NombreMarca,\n        a.IdGamas,\n        a.NombreGama,\n        CASE \n            WHEN a.NombreGama = 'IMPLEMENTO' THEN 'Implementos y Aditamentos'\n            WHEN a.NombreGama = 'ADITAMENTOS' THEN 'Implementos y Aditamentos'\n            WHEN a.NombreGama = 'COSECHADORA COMBINADA'\n                 AND a.NombreModelo IN ('C230 RICE','S430 RICE')\n                THEN 'Implementos y Aditamentos'\n            ELSE e.NombreEmpresa \n        END AS NombreEmpresa,\n        'VN' AS tabla,\n        b.FechaEntregaCliente,\n        CASE \n            WHEN a.NombreMarca = 'BYD' THEN 'BYD'\n            WHEN a.NombreMarca = 'Seat' THEN 'Seat'\n            WHEN a.NombreMarca = 'Cupra' THEN 'Cupra'\n            WHEN a.NombreMarca = 'Ford' THEN 'Ford'\n            WHEN a.NombreMarca = 'Forland' THEN 'Forland'\n            WHEN a.NombreMarca IN ('Freightliner','FUSO') THEN 'Daimler VC'\n            WHEN a.NombreMarca = 'Hamm' THEN 'Wirtgen'\n            WHEN a.NombreMarca IN ('Implementos','John Deere Agrícola','John Deere Golf & Turf') THEN 'JD Agricola'\n            WHEN a.NombreMarca = 'John Deere Construccion' THEN 'JD Construccion'\n            WHEN a.NombreMarca = 'Mazda' THEN 'Mazda'\n            WHEN a.NombreMarca IN ('Mercedes Trucks') THEN 'Daimler VC'\n            WHEN a.NombreMarca = 'Mercedes Vans'\n                 AND LEFT(a.NombreCentro,5) = 'DAI.V'\n                THEN 'Daimler PC'\n            WHEN a.NombreMarca = 'Mercedes Vans'\n                 AND LEFT(a.NombreCentro,5) = 'DAI.C'\n                THEN 'Daimler VC'\n            WHEN a.NombreMarca = 'Mercedes-Benz' THEN 'Daimler PC'\n            WHEN a.NombreMarca IN ('Mitsubishi','MITSUBISHI-FUSO') THEN 'Mitsubishi'\n            WHEN a.NombreMarca = 'Renault' THEN 'Renault'\n            WHEN a.NombreMarca = 'Volkswagen' THEN 'Volkswagen'\n            WHEN a.NombreMarca = 'Volkswagen Comerciales' THEN 'Vw Comerciales'\n            WHEN a.NombreMarca = 'WIRTGEN' THEN 'Wirtgen'\n            ELSE a.NombreMarca \n        END AS CaseUnidadNegocio,\n        a.TotalVenta,\n        a.NombreModelo\n    FROM pscservice_db.dbo.spiga_FacturadosNoEntregadosVN a\n    LEFT JOIN DBMLC_0190.dbo.Empresas e \n        ON e.CodigoEmpresa = a.IdEmpresas\n    LEFT JOIN PSCService_DB.dbo.spiga_VehiculosEntregados b \n        ON a.NombreTerceroPrincipal = b.NombreTercero\n       AND a.VIN = b.VIN\n       AND b.Tipo = 'Nuevos'\n    WHERE YEAR(a.FechaDeCorte) >= 2021\n      AND b.FechaEntregaCliente IS NULL\n),\n\nfinal AS (\n\n    SELECT DISTINCT\n        IdEmpresas,\n        NombreEmpresa,\n        IdCentros,\n        NombreCentro,\n        NombreMarca,\n        IdGamas,\n\n        CASE \n            WHEN NombreMarca = 'Forland'\n                THEN NombreModelo\n            ELSE NombreGama\n        END AS NombreGama,\n\n        FechaDeCorte,\nFechaFacturaPrincipal,\n        FechaVenta,\n        DescripcionCompraEstados,\n        DescripcionCompraTipos,\n\n        NifCifPrincipal,\n        NombreTerceroPrincipal,\n\n        NifCifVendedor,\n        NombreVendedor,\n\n        VIN,\n        Matricula,\n        tabla,\n        FechaEntregaCliente,\n\n        CASE \n            WHEN NombreCentro LIKE '%Mayorista%'\n                 AND NombreMarca = 'Mitsubishi'\n                THEN 'Mit Mayorista'\n\n            WHEN NombreCentro LIKE '%Mayorista%'\n                 AND NombreMarca = 'BYD'\n                THEN 'BYD Mayorista'\n\n            ELSE CaseUnidadNegocio\n        END AS CaseUnidadNegocio,\n\n        TotalVenta,\n        NombreModelo\n\n    FROM Facturados\n),\n\nEntregaAgregada AS (\n\n    SELECT \n        VIN,\n        MAX(FechaEntregaCliente) AS maxFechaEntrega\n    FROM PSCService_DB.dbo.spiga_VehiculosEntregados\n    GROUP BY VIN\n)\n\nSELECT \n    f.*,\n\n    CASE \n        WHEN ea.maxFechaEntrega IS NOT NULL\n         AND f.FechaVenta IS NOT NULL\n         AND ea.maxFechaEntrega > f.FechaVenta\n            THEN 'entregado'\n        ELSE 'no entregado'\n    END AS estadoentrega\n\nFROM final f\n\nLEFT JOIN EntregaAgregada ea \n    ON f.VIN = ea.VIN;",
+      "origen_nativo": null,
+      "base": "pscservice_db",
+      "nombre": "Consulta FacturadosNoEntregadosVN_VO ba73c5",
+      "columnas": {},
+      "usos": [
+        {
+          "bi": "GC - Usados",
+          "census_id": "20261124T184949-gc-usados",
+          "tabla_modelo": "FacturadosNoEntregadosVN_VO",
+          "filtros_carga": [
+            "[FechaDeCorte] >= #date(2024, 1, 1)",
+            "[Fecha nueva] <> null and [Fecha nueva] <> \"\""
+          ],
+          "columnas_quitadas": [
+            "Matricula"
+          ]
+        }
+      ],
+      "tablas_sql": [
+        "dbo.spiga_facturadosnoentregadosvo",
+        "dbo.empresas",
+        "dbo.spiga_vehiculosentregados",
+        "dbo.spiga_facturadosnoentregadosvn"
+      ],
+      "estructura": "Consulta SQL: columnas del censo; lee fuera del catálogo pscservice_db.dbo.spiga_FacturadosNoEntregadosVO, DBMLC_0190.dbo.Empresas, PSCService_DB.dbo.spiga_VehiculosEntregados, pscservice_db.dbo.spiga_FacturadosNoEntregadosVN",
+      "sql_en_catalogo": false,
+      "consulta_sim": "Sim_Consulta_FacturadosNoEntregadosVN_VO_ba73c5",
+      "consulta_real": "Real_Consulta_FacturadosNoEntregadosVN_VO_ba73c5",
+      "consulta_src": "Src_Consulta_FacturadosNoEntregadosVN_VO_ba73c5",
+      "m_real": "let\n    Servidor = Sql.Database(\"USCVMCPSCB-10\\PSCNOMINABD3\", \"pscservice_db\"),\n    Origen = Value.NativeQuery(Servidor, \"WITH Facturados AS (#(lf)#(lf)    SELECT DISTINCT#(lf)        a.IdEmpresas,#(lf)        a.IdCentros,#(lf)        a.NombreCentro,#(lf)        a.FechaDeCorte,#(lf)a. FechaFacturaPrincipal,#(lf)        a.FechaVenta,#(lf)        a.DescripcionCompraEstados,#(lf)        a.DescripcionCompraTipos,#(lf)        a.NifCifPrincipal,#(lf)        a.NombreTerceroPrincipal,#(lf)        a.NifCifVendedor,#(lf)        a.NombreVendedor,#(lf)        a.VIN,#(lf)        a.Matricula,#(lf)        a.NombreMarca,#(lf)        a.IdGamas,#(lf)        a.NombreGama,#(lf)        CASE #(lf)            WHEN a.NombreGama = 'IMPLEMENTO' THEN 'Implementos y Aditamentos'#(lf)            WHEN a.NombreGama = 'ADITAMENTOS' THEN 'Implementos y Aditamentos'#(lf)            WHEN a.NombreGama = 'COSECHADORA COMBINADA'#(lf)                 AND a.NombreModelo IN ('C230 RICE','S430 RICE')#(lf)                THEN 'Implementos y Aditamentos'#(lf)            ELSE e.NombreEmpresa #(lf)        END AS NombreEmpresa,#(lf)        'VO' AS tabla,#(lf)        b.FechaEntregaCliente,#(lf)        CASE #(lf)            WHEN a.IdEmpresas = 24 THEN 'Bellpi'#(lf)            ELSE 'Usados' #(lf)        END AS CaseUnidadNegocio,#(lf)        a.TotalVenta,#(lf)        a.NombreModelo#(lf)    FROM pscservice_db.dbo.spiga_FacturadosNoEntregadosVO a#(lf)    LEFT JOIN DBMLC_0190.dbo.Empresas e #(lf)        ON e.CodigoEmpresa = a.IdEmpresas#(lf)    LEFT JOIN PSCService_DB.dbo.spiga_VehiculosEntregados b #(lf)        ON a.NombreTerceroPrincipal = b.NombreTercero#(lf)       AND a.VIN = b.VIN#(lf)       AND b.Tipo = 'Usados'#(lf)    WHERE YEAR(a.FechaDeCorte) >= 2021#(lf)      AND b.FechaEntregaCliente IS NULL#(lf)#(lf)    UNION ALL#(lf)#(lf)    SELECT DISTINCT#(lf)        a.IdEmpresas,#(lf)        a.IdCentros,#(lf)        a.NombreCentro,#(lf)        a.FechaDeCorte,#(lf)a. FechaFacturaPrincipal,#(lf)        a.FechaVenta,#(lf)        a.DescripcionCompraEstados,#(lf)        a.DescripcionCompraTipos,#(lf)        a.NifCifPrincipal,#(lf)        a.NombreTerceroPrincipal,#(lf)        a.NifCifVendedor,#(lf)        a.NombreVendedor,#(lf)        a.VIN,#(lf)        a.Matricula,#(lf)        a.NombreMarca,#(lf)        a.IdGamas,#(lf)        a.NombreGama,#(lf)        CASE #(lf)            WHEN a.NombreGama = 'IMPLEMENTO' THEN 'Implementos y Aditamentos'#(lf)            WHEN a.NombreGama = 'ADITAMENTOS' THEN 'Implementos y Aditamentos'#(lf)            WHEN a.NombreGama = 'COSECHADORA COMBINADA'#(lf)                 AND a.NombreModelo IN ('C230 RICE','S430 RICE')#(lf)                THEN 'Implementos y Aditamentos'#(lf)            ELSE e.NombreEmpresa #(lf)        END AS NombreEmpresa,#(lf)        'VN' AS tabla,#(lf)        b.FechaEntregaCliente,#(lf)        CASE #(lf)            WHEN a.NombreMarca = 'BYD' THEN 'BYD'#(lf)            WHEN a.NombreMarca = 'Seat' THEN 'Seat'#(lf)            WHEN a.NombreMarca = 'Cupra' THEN 'Cupra'#(lf)            WHEN a.NombreMarca = 'Ford' THEN 'Ford'#(lf)            WHEN a.NombreMarca = 'Forland' THEN 'Forland'#(lf)            WHEN a.NombreMarca IN ('Freightliner','FUSO') THEN 'Daimler VC'#(lf)            WHEN a.NombreMarca = 'Hamm' THEN 'Wirtgen'#(lf)            WHEN a.NombreMarca IN ('Implementos','John Deere Agrícola','John Deere Golf & Turf') THEN 'JD Agricola'#(lf)            WHEN a.NombreMarca = 'John Deere Construccion' THEN 'JD Construccion'#(lf)            WHEN a.NombreMarca = 'Mazda' THEN 'Mazda'#(lf)            WHEN a.NombreMarca IN ('Mercedes Trucks') THEN 'Daimler VC'#(lf)            WHEN a.NombreMarca = 'Mercedes Vans'#(lf)                 AND LEFT(a.NombreCentro,5) = 'DAI.V'#(lf)                THEN 'Daimler PC'#(lf)            WHEN a.NombreMarca = 'Mercedes Vans'#(lf)                 AND LEFT(a.NombreCentro,5) = 'DAI.C'#(lf)                THEN 'Daimler VC'#(lf)            WHEN a.NombreMarca = 'Mercedes-Benz' THEN 'Daimler PC'#(lf)            WHEN a.NombreMarca IN ('Mitsubishi','MITSUBISHI-FUSO') THEN 'Mitsubishi'#(lf)            WHEN a.NombreMarca = 'Renault' THEN 'Renault'#(lf)            WHEN a.NombreMarca = 'Volkswagen' THEN 'Volkswagen'#(lf)            WHEN a.NombreMarca = 'Volkswagen Comerciales' THEN 'Vw Comerciales'#(lf)            WHEN a.NombreMarca = 'WIRTGEN' THEN 'Wirtgen'#(lf)            ELSE a.NombreMarca #(lf)        END AS CaseUnidadNegocio,#(lf)        a.TotalVenta,#(lf)        a.NombreModelo#(lf)    FROM pscservice_db.dbo.spiga_FacturadosNoEntregadosVN a#(lf)    LEFT JOIN DBMLC_0190.dbo.Empresas e #(lf)        ON e.CodigoEmpresa = a.IdEmpresas#(lf)    LEFT JOIN PSCService_DB.dbo.spiga_VehiculosEntregados b #(lf)        ON a.NombreTerceroPrincipal = b.NombreTercero#(lf)       AND a.VIN = b.VIN#(lf)       AND b.Tipo = 'Nuevos'#(lf)    WHERE YEAR(a.FechaDeCorte) >= 2021#(lf)      AND b.FechaEntregaCliente IS NULL#(lf)),#(lf)#(lf)final AS (#(lf)#(lf)    SELECT DISTINCT#(lf)        IdEmpresas,#(lf)        NombreEmpresa,#(lf)        IdCentros,#(lf)        NombreCentro,#(lf)        NombreMarca,#(lf)        IdGamas,#(lf)#(lf)        CASE #(lf)            WHEN NombreMarca = 'Forland'#(lf)                THEN NombreModelo#(lf)            ELSE NombreGama#(lf)        END AS NombreGama,#(lf)#(lf)        FechaDeCorte,#(lf)FechaFacturaPrincipal,#(lf)        FechaVenta,#(lf)        DescripcionCompraEstados,#(lf)        DescripcionCompraTipos,#(lf)#(lf)        NifCifPrincipal,#(lf)        NombreTerceroPrincipal,#(lf)#(lf)        NifCifVendedor,#(lf)        NombreVendedor,#(lf)#(lf)        VIN,#(lf)        Matricula,#(lf)        tabla,#(lf)        FechaEntregaCliente,#(lf)#(lf)        CASE #(lf)            WHEN NombreCentro LIKE '%Mayorista%'#(lf)                 AND NombreMarca = 'Mitsubishi'#(lf)                THEN 'Mit Mayorista'#(lf)#(lf)            WHEN NombreCentro LIKE '%Mayorista%'#(lf)                 AND NombreMarca = 'BYD'#(lf)                THEN 'BYD Mayorista'#(lf)#(lf)            ELSE CaseUnidadNegocio#(lf)        END AS CaseUnidadNegocio,#(lf)#(lf)        TotalVenta,#(lf)        NombreModelo#(lf)#(lf)    FROM Facturados#(lf)),#(lf)#(lf)EntregaAgregada AS (#(lf)#(lf)    SELECT #(lf)        VIN,#(lf)        MAX(FechaEntregaCliente) AS maxFechaEntrega#(lf)    FROM PSCService_DB.dbo.spiga_VehiculosEntregados#(lf)    GROUP BY VIN#(lf))#(lf)#(lf)SELECT #(lf)    f.*,#(lf)#(lf)    CASE #(lf)        WHEN ea.maxFechaEntrega IS NOT NULL#(lf)         AND f.FechaVenta IS NOT NULL#(lf)         AND ea.maxFechaEntrega > f.FechaVenta#(lf)            THEN 'entregado'#(lf)        ELSE 'no entregado'#(lf)    END AS estadoentrega#(lf)#(lf)FROM final f#(lf)#(lf)LEFT JOIN EntregaAgregada ea #(lf)    ON f.VIN = ea.VIN;\", null, [EnableFolding = true])\nin\n    Origen",
+      "m_simulacion": "// Sin columnas atribuidas: no se puede simular esta tabla."
+    },
+    {
+      "objeto_id": "flujo_de_datos_de_power_bi:workspace b2ee365d-2f16-431d-a22b-a3d39f915104/b2ee365d-2f16-431d-a22b-a3d39f915104/b8a56a41-261b-47ff-8085-1fc406ba92de/Inventario_VO",
+      "conexion_id": "flujo_de_datos_de_power_bi:workspace b2ee365d-2f16-431d-a22b-a3d39f915104",
+      "motor": "Flujo de datos de Power BI",
+      "conector": "PowerPlatform.Dataflows",
+      "argumentos": [],
+      "acceso": "Navegación",
+      "navegacion": [
+        {
+          "Kind": "Workspace",
+          "Name": "b2ee365d-2f16-431d-a22b-a3d39f915104"
+        },
+        {
+          "Kind": "Dataflow",
+          "Name": "b8a56a41-261b-47ff-8085-1fc406ba92de"
+        },
+        {
+          "Kind": "Entity",
+          "Name": "Inventario_VO"
+        }
+      ],
+      "pasos_nav": [
+        {
+          "registro": "Id=\"Workspaces\"",
+          "campo": "Data",
+          "nombre": "workspaces"
+        },
+        {
+          "registro": "workspaceId=\"b2ee365d-2f16-431d-a22b-a3d39f915104\"",
+          "campo": "Data",
+          "nombre": "workspace"
+        },
+        {
+          "registro": "dataflowId=\"b8a56a41-261b-47ff-8085-1fc406ba92de\"",
+          "campo": "Data",
+          "nombre": "dataflow"
+        },
+        {
+          "registro": "entity=\"Inventario_VO\",version=\"\"",
+          "campo": "Data",
+          "nombre": "Inventario_VO"
+        }
+      ],
+      "sql": null,
+      "origen_nativo": null,
+      "base": null,
+      "nombre": "Inventario_VO",
+      "columnas": {
+        "Ano_Periodo": {
+          "nombre_origen": "Ano_Periodo",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "Ano_Periodo"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "Mes_Periodo": {
+          "nombre_origen": "Mes_Periodo",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "Mes_Periodo"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "IdEmpresas": {
+          "nombre_origen": "IdEmpresas",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "IdEmpresas"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "int64",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "NombreEmpresa": {
+          "nombre_origen": "NombreEmpresa",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreEmpresa"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "IdMarcas": {
+          "nombre_origen": "IdMarcas",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "IdMarcas"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "int64",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "IdGamas": {
+          "nombre_origen": "IdGamas",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "IdGamas"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "int64",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "NombreGama": {
+          "nombre_origen": "NombreGama",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreGama"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "Matricula": {
+          "nombre_origen": "Matricula",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "Matricula"
+          },
+          "quitada_en": [],
+          "pii": true,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NombreModelo": {
+          "nombre_origen": "NombreModelo",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreModelo"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "FechaDeCorte": {
+          "nombre_origen": "FechaDeCorte",
+          "tipos": {
+            "datetime": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "FechaDeCorte"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "datetime",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "FechaFactura": {
+          "nombre_origen": "FechaFactura",
+          "tipos": {
+            "datetime": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "FechaFactura"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "datetime",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "Dias": {
+          "nombre_origen": "Dias",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "Dias"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "int64",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "Edad": {
+          "nombre_origen": "Edad",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "Edad"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "pacto": {
+          "nombre_origen": "pacto",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "pacto"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "int64",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "IdCentros": {
+          "nombre_origen": "IdCentros",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "IdCentros"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "int64",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "NombreCentro": {
+          "nombre_origen": "NombreCentro",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreCentro"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NombreMarca": {
+          "nombre_origen": "NombreMarca",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreMarca"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NombreCentro_UDN": {
+          "nombre_origen": "NombreCentro_UDN",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreCentro_UDN"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "CodCentro_UDN": {
+          "nombre_origen": "CodCentro_UDN",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CodCentro_UDN"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "vin": {
+          "nombre_origen": "vin",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "vin"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "DescripcionCompraEstados": {
+          "nombre_origen": "DescripcionCompraEstados",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "DescripcionCompraEstados"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "CaseUnidadNegocio": {
+          "nombre_origen": "CaseUnidadNegocio",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CaseUnidadNegocio"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "UsoDestino": {
+          "nombre_origen": "UsoDestino",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "UsoDestino"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "valorCompra": {
+          "nombre_origen": "valorCompra",
+          "tipos": {
+            "double": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "valorCompra"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "double",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type number",
+          "cambiado_en": []
+        },
+        "NuevaUbicacionReserva": {
+          "nombre_origen": "NuevaUbicacionReserva",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NuevaUbicacionReserva"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "IdSecciones": {
+          "nombre_origen": "IdSecciones",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo": null,
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type any",
+          "cambiado_en": []
+        },
+        "UltimaUbicacionVN": {
+          "nombre_origen": "UltimaUbicacionVN",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo": null,
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type any",
+          "cambiado_en": []
+        },
+        "UbicacionVNFechaInventario": {
+          "nombre_origen": "UbicacionVNFechaInventario",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo": null,
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type any",
+          "cambiado_en": []
+        },
+        "ECS": {
+          "nombre_origen": "ECS",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo": null,
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type any",
+          "cambiado_en": []
+        },
+        "Llave": {
+          "nombre_origen": "Llave",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo": null,
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type any",
+          "cambiado_en": []
+        }
+      },
+      "usos": [
+        {
+          "bi": "GC - Usados",
+          "census_id": "20261124T184949-gc-usados",
+          "tabla_modelo": "Inventario VO",
+          "filtros_carga": [
+            "[Fecha] >= #date(2025, 1, 1)",
+            "([IdEmpresas] = 1) and ([CaseUnidadNegocio] = \"Usados\")",
+            "Text.StartsWith([NombreCentro], \"VO-\")"
+          ],
+          "columnas_quitadas": [
+            "IdSecciones",
+            "UltimaUbicacionVN",
+            "UbicacionVNFechaInventario",
+            "ECS",
+            "Llave"
+          ]
+        }
+      ],
+      "estructura": "Solo censo (no está en el catálogo)",
+      "consulta_sim": "Sim_Inventario_VO",
+      "consulta_real": "Real_Inventario_VO",
+      "consulta_src": "Src_Inventario_VO",
+      "m_real": "let\n    Origen = PowerPlatform.Dataflows(null),\n    Nav1_workspaces = Origen{[Id=\"Workspaces\"]}[Data],\n    Nav2_workspace = Nav1_workspaces{[workspaceId=\"b2ee365d-2f16-431d-a22b-a3d39f915104\"]}[Data],\n    Nav3_dataflow = Nav2_workspace{[dataflowId=\"b8a56a41-261b-47ff-8085-1fc406ba92de\"]}[Data],\n    Nav4_Inventario_VO = Nav3_dataflow{[entity=\"Inventario_VO\",version=\"\"]}[Data]\nin\n    Nav4_Inventario_VO",
+      "m_simulacion": "// Versión de práctica: estructura real del origen (catálogo de Athena o, si no está, censos); 0 filas. No contiene datos.\nlet\n    Fuente = #table(\n        type table [\n            #\"Ano_Periodo\" = type text,\n            #\"Mes_Periodo\" = type text,\n            #\"IdEmpresas\" = Int64.Type,\n            #\"NombreEmpresa\" = type text,\n            #\"IdMarcas\" = Int64.Type,\n            #\"IdGamas\" = Int64.Type,\n            #\"NombreGama\" = type text,\n            #\"Matricula\" = type text,\n            #\"NombreModelo\" = type text,\n            #\"FechaDeCorte\" = type datetime,\n            #\"FechaFactura\" = type datetime,\n            #\"Dias\" = Int64.Type,\n            #\"Edad\" = type text,\n            #\"pacto\" = Int64.Type,\n            #\"IdCentros\" = Int64.Type,\n            #\"NombreCentro\" = type text,\n            #\"NombreMarca\" = type text,\n            #\"NombreCentro_UDN\" = type text,\n            #\"CodCentro_UDN\" = type text,\n            #\"vin\" = type text,\n            #\"DescripcionCompraEstados\" = type text,\n            #\"CaseUnidadNegocio\" = type text,\n            #\"UsoDestino\" = type text,\n            #\"valorCompra\" = type number,\n            #\"NuevaUbicacionReserva\" = type text,\n            #\"IdSecciones\" = type any,\n            #\"UltimaUbicacionVN\" = type any,\n            #\"UbicacionVNFechaInventario\" = type any,\n            #\"ECS\" = type any,\n            #\"Llave\" = type any\n        ],\n        {}\n    )\nin\n    Fuente"
+    },
+    {
+      "objeto_id": "flujo_de_datos_de_power_bi:workspace b2ee365d-2f16-431d-a22b-a3d39f915104/b2ee365d-2f16-431d-a22b-a3d39f915104/b8a56a41-261b-47ff-8085-1fc406ba92de/Inventarios_VN",
+      "conexion_id": "flujo_de_datos_de_power_bi:workspace b2ee365d-2f16-431d-a22b-a3d39f915104",
+      "motor": "Flujo de datos de Power BI",
+      "conector": "PowerPlatform.Dataflows",
+      "argumentos": [],
+      "acceso": "Navegación",
+      "navegacion": [
+        {
+          "Kind": "Workspace",
+          "Name": "b2ee365d-2f16-431d-a22b-a3d39f915104"
+        },
+        {
+          "Kind": "Dataflow",
+          "Name": "b8a56a41-261b-47ff-8085-1fc406ba92de"
+        },
+        {
+          "Kind": "Entity",
+          "Name": "Inventarios_VN"
+        }
+      ],
+      "pasos_nav": [
+        {
+          "registro": "Id=\"Workspaces\"",
+          "campo": "Data",
+          "nombre": "workspaces"
+        },
+        {
+          "registro": "workspaceId=\"b2ee365d-2f16-431d-a22b-a3d39f915104\"",
+          "campo": "Data",
+          "nombre": "workspace"
+        },
+        {
+          "registro": "dataflowId=\"b8a56a41-261b-47ff-8085-1fc406ba92de\"",
+          "campo": "Data",
+          "nombre": "dataflow"
+        },
+        {
+          "registro": "entity=\"Inventarios_VN\",version=\"\"",
+          "campo": "Data",
+          "nombre": "Inventarios_VN"
+        }
+      ],
+      "sql": null,
+      "origen_nativo": null,
+      "base": null,
+      "nombre": "Inventarios_VN",
+      "columnas": {
+        "Ano_Periodo": {
+          "nombre_origen": "Ano_Periodo",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "Ano_Periodo"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "Mes_Periodo": {
+          "nombre_origen": "Mes_Periodo",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "Mes_Periodo"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "IdEmpresas": {
+          "nombre_origen": "IdEmpresas",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "IdEmpresas"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "IdCentros": {
+          "nombre_origen": "IdCentros",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "IdCentros"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NombreEmpresa": {
+          "nombre_origen": "NombreEmpresa",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreEmpresa"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NombreCentro": {
+          "nombre_origen": "NombreCentro",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreCentro"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "IdMarcas": {
+          "nombre_origen": "IdMarcas",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "IdMarcas"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "IdGamas": {
+          "nombre_origen": "IdGamas",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "IdGamas"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "int64",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "NombreMarca": {
+          "nombre_origen": "NombreMarca",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreMarca"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NombreGama": {
+          "nombre_origen": "NombreGama",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreGama"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NombreModelo": {
+          "nombre_origen": "NombreModelo",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreModelo"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "vin": {
+          "nombre_origen": "vin",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "vin"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "DescripcionCompraEstados": {
+          "nombre_origen": "DescripcionCompraEstados",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "DescripcionCompraEstados"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "UsoDestino": {
+          "nombre_origen": "UsoDestino",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "UsoDestino"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "valorcompra": {
+          "nombre_origen": "valorcompra",
+          "tipos": {
+            "double": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "valorcompra"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "double",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type number",
+          "cambiado_en": []
+        },
+        "CaseUnidadNegocio": {
+          "nombre_origen": "CaseUnidadNegocio",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CaseUnidadNegocio"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "FechaDeCorte": {
+          "nombre_origen": "FechaDeCorte",
+          "tipos": {
+            "datetime": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "FechaDeCorte"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "datetime",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "FechaFactura": {
+          "nombre_origen": "FechaFactura",
+          "tipos": {
+            "datetime": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "FechaFactura"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "datetime",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "Dias": {
+          "nombre_origen": "Dias",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "Dias"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "int64",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "Edad": {
+          "nombre_origen": "Edad",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "Edad"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "pacto": {
+          "nombre_origen": "pacto",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "pacto"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "int64",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "IdSecciones": {
+          "nombre_origen": "IdSecciones",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo": null,
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type any",
+          "cambiado_en": []
+        },
+        "UltimaUbicacionVN": {
+          "nombre_origen": "UltimaUbicacionVN",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo": null,
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type any",
+          "cambiado_en": []
+        },
+        "UbicacionVNFechaInventario": {
+          "nombre_origen": "UbicacionVNFechaInventario",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo": null,
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type any",
+          "cambiado_en": []
+        },
+        "v2": {
+          "nombre_origen": "v2",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo": null,
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type any",
+          "cambiado_en": []
+        },
+        "ECS": {
+          "nombre_origen": "ECS",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo": null,
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type any",
+          "cambiado_en": []
+        },
+        "Llave": {
+          "nombre_origen": "Llave",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo": null,
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type any",
+          "cambiado_en": []
+        }
+      },
+      "usos": [
+        {
+          "bi": "GC - Usados",
+          "census_id": "20261124T184949-gc-usados",
+          "tabla_modelo": "Inventarios_VN",
+          "filtros_carga": [
+            "[Fecha] >= #date(2025, 1, 1)"
+          ],
+          "columnas_quitadas": [
+            "IdSecciones",
+            "UltimaUbicacionVN",
+            "UbicacionVNFechaInventario",
+            "v2",
+            "ECS",
+            "Llave"
+          ]
+        }
+      ],
+      "estructura": "Solo censo (no está en el catálogo)",
+      "consulta_sim": "Sim_Inventarios_VN",
+      "consulta_real": "Real_Inventarios_VN",
+      "consulta_src": "Src_Inventarios_VN",
+      "m_real": "let\n    Origen = PowerPlatform.Dataflows(null),\n    Nav1_workspaces = Origen{[Id=\"Workspaces\"]}[Data],\n    Nav2_workspace = Nav1_workspaces{[workspaceId=\"b2ee365d-2f16-431d-a22b-a3d39f915104\"]}[Data],\n    Nav3_dataflow = Nav2_workspace{[dataflowId=\"b8a56a41-261b-47ff-8085-1fc406ba92de\"]}[Data],\n    Nav4_Inventarios_VN = Nav3_dataflow{[entity=\"Inventarios_VN\",version=\"\"]}[Data]\nin\n    Nav4_Inventarios_VN",
+      "m_simulacion": "// Versión de práctica: estructura real del origen (catálogo de Athena o, si no está, censos); 0 filas. No contiene datos.\nlet\n    Fuente = #table(\n        type table [\n            #\"Ano_Periodo\" = type text,\n            #\"Mes_Periodo\" = type text,\n            #\"IdEmpresas\" = type text,\n            #\"IdCentros\" = type text,\n            #\"NombreEmpresa\" = type text,\n            #\"NombreCentro\" = type text,\n            #\"IdMarcas\" = type text,\n            #\"IdGamas\" = Int64.Type,\n            #\"NombreMarca\" = type text,\n            #\"NombreGama\" = type text,\n            #\"NombreModelo\" = type text,\n            #\"vin\" = type text,\n            #\"DescripcionCompraEstados\" = type text,\n            #\"UsoDestino\" = type text,\n            #\"valorcompra\" = type number,\n            #\"CaseUnidadNegocio\" = type text,\n            #\"FechaDeCorte\" = type datetime,\n            #\"FechaFactura\" = type datetime,\n            #\"Dias\" = Int64.Type,\n            #\"Edad\" = type text,\n            #\"pacto\" = Int64.Type,\n            #\"IdSecciones\" = type any,\n            #\"UltimaUbicacionVN\" = type any,\n            #\"UbicacionVNFechaInventario\" = type any,\n            #\"v2\" = type any,\n            #\"ECS\" = type any,\n            #\"Llave\" = type any\n        ],\n        {}\n    )\nin\n    Fuente"
+    },
+    {
+      "objeto_id": "amazon_athena:Athena_ODBC2/AwsDataCatalog/alaris_db/purchase_transfer_view",
+      "conexion_id": "amazon_athena:Athena_ODBC2",
+      "motor": "Amazon Athena",
+      "conector": "AmazonAthena.Databases",
+      "argumentos": [
+        "Athena_ODBC2"
+      ],
+      "acceso": "Navegación",
+      "navegacion": [
+        {
+          "Kind": "Database",
+          "Name": "AwsDataCatalog"
+        },
+        {
+          "Kind": "Schema",
+          "Name": "alaris_db"
+        },
+        {
+          "Kind": "Table",
+          "Name": "purchase_transfer_view"
+        }
+      ],
+      "pasos_nav": [
+        {
+          "registro": "Name=\"AwsDataCatalog\",Kind=\"Database\"",
+          "campo": "Data",
+          "nombre": "AwsDataCatalog"
+        },
+        {
+          "registro": "Name=\"alaris_db\",Kind=\"Schema\"",
+          "campo": "Data",
+          "nombre": "alaris_db"
+        },
+        {
+          "registro": "Name=\"purchase_transfer_view\",Kind=\"Table\"",
+          "campo": "Data",
+          "nombre": "purchase_transfer_view"
+        }
+      ],
+      "sql": null,
+      "origen_nativo": null,
+      "base": null,
+      "nombre": "purchase_transfer_view",
+      "columnas": {
+        "id": {
+          "nombre_origen": "id",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "decimal(20,0)",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type number",
+          "cambiado_en": []
+        },
+        "placa": {
+          "nombre_origen": "placa",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "placa"
+          },
+          "quitada_en": [],
+          "pii": true,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "asignacion_placa": {
+          "nombre_origen": "asignacion_placa",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": true,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "marca": {
+          "nombre_origen": "marca",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "cf": {
+          "nombre_origen": "cf",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "ch": {
+          "nombre_origen": "ch",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "vehicle_price": {
+          "nombre_origen": "vehicle_price",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "decimal(15,2)",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type number",
+          "cambiado_en": []
+        },
+        "empresa": {
+          "nombre_origen": "empresa",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "empresa_id": {
+          "nombre_origen": "empresa_id",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "int",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "linea": {
+          "nombre_origen": "linea",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "linea_id": {
+          "nombre_origen": "linea_id",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "sede": {
+          "nombre_origen": "sede",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "sede_id": {
+          "nombre_origen": "sede_id",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "int",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "asesor": {
+          "nombre_origen": "asesor",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": true,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "cedula_asesor": {
+          "nombre_origen": "cedula_asesor",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": true,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "analista": {
+          "nombre_origen": "analista",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": true,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "cedula_analista": {
+          "nombre_origen": "cedula_analista",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": true,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "correo_analista": {
+          "nombre_origen": "correo_analista",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": true,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "fecha_solicitud": {
+          "nombre_origen": "fecha_solicitud",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "timestamp",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "fecha_de_inicio": {
+          "nombre_origen": "fecha_de_inicio",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "timestamp",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "prenda": {
+          "nombre_origen": "prenda",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "entidad_financiera": {
+          "nombre_origen": "entidad_financiera",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "estado_pagos": {
+          "nombre_origen": "estado_pagos",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "estado_paz_y_salvo": {
+          "nombre_origen": "estado_paz_y_salvo",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "fecha_de_pte_documentos": {
+          "nombre_origen": "fecha_de_pte_documentos",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "timestamp",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "fecha_de_en_radicacion": {
+          "nombre_origen": "fecha_de_en_radicacion",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "timestamp",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "fecha_de_pte_entrega_tp": {
+          "nombre_origen": "fecha_de_pte_entrega_tp",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "timestamp",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "fecha_de_finalizado": {
+          "nombre_origen": "fecha_de_finalizado",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "timestamp",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "estado_actual": {
+          "nombre_origen": "estado_actual",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "fecha_rechazo": {
+          "nombre_origen": "fecha_rechazo",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "timestamp",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "motivo_rechazo": {
+          "nombre_origen": "motivo_rechazo",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "fecha_novedad_1": {
+          "nombre_origen": "fecha_novedad_1",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "timestamp",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "motivo_novedad_1": {
+          "nombre_origen": "motivo_novedad_1",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "fecha_novedad_2": {
+          "nombre_origen": "fecha_novedad_2",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "timestamp",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "motivo_novedad_2": {
+          "nombre_origen": "motivo_novedad_2",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "tipo_de_compra": {
+          "nombre_origen": "tipo_de_compra",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "tipo_de_compra"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "en_catalogo": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        }
+      },
+      "usos": [
+        {
+          "bi": "GC - Usados",
+          "census_id": "20261124T184949-gc-usados",
+          "tabla_modelo": "license_plates_view",
+          "filtros_carga": [],
+          "columnas_quitadas": []
+        }
+      ],
+      "estructura": "Catálogo Athena (diccionario-datos.md)",
+      "consulta_sim": "Sim_purchase_transfer_view",
+      "consulta_real": "Real_purchase_transfer_view",
+      "consulta_src": "Src_purchase_transfer_view",
+      "m_real": "let\n    Origen = AmazonAthena.Databases(\"Athena_ODBC2\", null, []),\n    Nav1_AwsDataCatalog = Origen{[Name=\"AwsDataCatalog\",Kind=\"Database\"]}[Data],\n    Nav2_alaris_db = Nav1_AwsDataCatalog{[Name=\"alaris_db\",Kind=\"Schema\"]}[Data],\n    Nav3_purchase_transfer_view = Nav2_alaris_db{[Name=\"purchase_transfer_view\",Kind=\"Table\"]}[Data]\nin\n    Nav3_purchase_transfer_view",
+      "m_simulacion": "// Versión de práctica: estructura real del origen (catálogo de Athena o, si no está, censos); 0 filas. No contiene datos.\nlet\n    Fuente = #table(\n        type table [\n            #\"id\" = type number,\n            #\"placa\" = type text,\n            #\"asignacion_placa\" = type text,\n            #\"marca\" = type text,\n            #\"cf\" = type text,\n            #\"ch\" = type text,\n            #\"vehicle_price\" = type number,\n            #\"empresa\" = type text,\n            #\"empresa_id\" = Int64.Type,\n            #\"linea\" = type text,\n            #\"linea_id\" = type text,\n            #\"sede\" = type text,\n            #\"sede_id\" = Int64.Type,\n            #\"asesor\" = type text,\n            #\"cedula_asesor\" = type text,\n            #\"analista\" = type text,\n            #\"cedula_analista\" = type text,\n            #\"correo_analista\" = type text,\n            #\"fecha_solicitud\" = type datetime,\n            #\"fecha_de_inicio\" = type datetime,\n            #\"prenda\" = type text,\n            #\"entidad_financiera\" = type text,\n            #\"estado_pagos\" = type text,\n            #\"estado_paz_y_salvo\" = type text,\n            #\"fecha_de_pte_documentos\" = type datetime,\n            #\"fecha_de_en_radicacion\" = type datetime,\n            #\"fecha_de_pte_entrega_tp\" = type datetime,\n            #\"fecha_de_finalizado\" = type datetime,\n            #\"estado_actual\" = type text,\n            #\"fecha_rechazo\" = type datetime,\n            #\"motivo_rechazo\" = type text,\n            #\"fecha_novedad_1\" = type datetime,\n            #\"motivo_novedad_1\" = type text,\n            #\"fecha_novedad_2\" = type datetime,\n            #\"motivo_novedad_2\" = type text,\n            #\"tipo_de_compra\" = type text\n        ],\n        {}\n    )\nin\n    Fuente"
+    },
+    {
+      "objeto_id": "amazon_athena:Athena_ODBC2/AwsDataCatalog/runt/runt_final",
+      "conexion_id": "amazon_athena:Athena_ODBC2",
+      "motor": "Amazon Athena",
+      "conector": "AmazonAthena.Databases",
+      "argumentos": [
+        "Athena_ODBC2"
+      ],
+      "acceso": "Navegación",
+      "navegacion": [
+        {
+          "Kind": "Database",
+          "Name": "AwsDataCatalog"
+        },
+        {
+          "Kind": "Schema",
+          "Name": "runt"
+        },
+        {
+          "Kind": "Table",
+          "Name": "runt_final"
+        }
+      ],
+      "pasos_nav": [
+        {
+          "registro": "Name=\"AwsDataCatalog\",Kind=\"Database\"",
+          "campo": "Data",
+          "nombre": "AwsDataCatalog"
+        },
+        {
+          "registro": "Name=\"runt\",Kind=\"Schema\"",
+          "campo": "Data",
+          "nombre": "runt"
+        },
+        {
+          "registro": "Name=\"runt_final\",Kind=\"Table\"",
+          "campo": "Data",
+          "nombre": "runt_final"
+        }
+      ],
+      "sql": null,
+      "origen_nativo": null,
+      "base": null,
+      "nombre": "runt_final",
+      "columnas": {
+        "consecutivo": {
+          "nombre_origen": "consecutivo",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CONSECUTIVO"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "int",
+          "en_catalogo": true,
+          "tipo": "int64",
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "anio_mi": {
+          "nombre_origen": "anio_mi",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "AÑO MI"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "int",
+          "en_catalogo": true,
+          "tipo": "int64",
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "mes_mi": {
+          "nombre_origen": "mes_mi",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "MES MI"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "int",
+          "en_catalogo": true,
+          "tipo": "int64",
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "clase": {
+          "nombre_origen": "clase",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CLASE"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "carroceria": {
+          "nombre_origen": "carroceria",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CARROCERIA"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "marca": {
+          "nombre_origen": "marca",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "MARCA"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "marca_otras": {
+          "nombre_origen": "marca_otras",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "MARCA OTRAS"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "linea": {
+          "nombre_origen": "linea",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "LINEA"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "linea_consolidada": {
+          "nombre_origen": "linea_consolidada",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "LINEA CONSOLIDAD"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "modelo": {
+          "nombre_origen": "modelo",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "MODELO"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "int",
+          "en_catalogo": true,
+          "tipo": "int64",
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "servicio": {
+          "nombre_origen": "servicio",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "SERVICIO"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "nacional_importado": {
+          "nombre_origen": "nacional_importado",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NACIONAL/IMPORTADO"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "color": {
+          "nombre_origen": "color",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "COLOR"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "segmento": {
+          "nombre_origen": "segmento",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "SEGMENTO"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "sub_segmentos": {
+          "nombre_origen": "sub_segmentos",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "SUB-SEGMENTOS"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "cilindraje": {
+          "nombre_origen": "cilindraje",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CILINDRAJE"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "cantidad_ejes": {
+          "nombre_origen": "cantidad_ejes",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CANTIDAD EJES"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "puertas": {
+          "nombre_origen": "puertas",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "PUERTAS"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "pasajeros_sentados": {
+          "nombre_origen": "pasajeros_sentados",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "PASAJEROS SENTADOS"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "capacidad_carga": {
+          "nombre_origen": "capacidad_carga",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CAPACIDAD CARGA"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "peso": {
+          "nombre_origen": "peso",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "PESO"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "departamento": {
+          "nombre_origen": "departamento",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "DEPARTAMENTO"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "region": {
+          "nombre_origen": "region",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "REGION"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "municipio_ciudad": {
+          "nombre_origen": "municipio_ciudad",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "MINICIPIO/CIUDAD"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "combustible": {
+          "nombre_origen": "combustible",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "COMBUSTIBLE"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "combust_nev": {
+          "nombre_origen": "combust_nev",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "COMBUST NEV"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "tipo_matricula": {
+          "nombre_origen": "tipo_matricula",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "TIPO MATRICULA"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "prenda_si_no": {
+          "nombre_origen": "prenda_si_no",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "PRENDA(SI/NO)"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "nombre_entidad_prenda": {
+          "nombre_origen": "nombre_entidad_prenda",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NOMBRE ENTIDAD PRENDA"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "ciudad_residencia_propietario": {
+          "nombre_origen": "ciudad_residencia_propietario",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CIUDAD RESIDENCIA PROPIETARIO"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "modalidad_transporte": {
+          "nombre_origen": "modalidad_transporte",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "MODALIDAD TRANSPORTE"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "a_c": {
+          "nombre_origen": "a_c",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "A/C"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "airbags": {
+          "nombre_origen": "airbags",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "AIRBAGS"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "transmision": {
+          "nombre_origen": "transmision",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "TRANSMISION"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "nivel_emisiones": {
+          "nombre_origen": "nivel_emisiones",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NIVEL EMISIONES"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "tipo_aspiracion": {
+          "nombre_origen": "tipo_aspiracion",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "TIPO ASPIRACION"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "apoyacabezas": {
+          "nombre_origen": "apoyacabezas",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "APOYACABEZAS"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "tipo_freno": {
+          "nombre_origen": "tipo_freno",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "TIPO FRENO"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "tipo_traccion": {
+          "nombre_origen": "tipo_traccion",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "TIPO TRACCION"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "leasing": {
+          "nombre_origen": "leasing",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "LEASING"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "nombre_entidad_leasing": {
+          "nombre_origen": "nombre_entidad_leasing",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NOMBRE ENTIDAD LEASING"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "nit_leasing": {
+          "nombre_origen": "nit_leasing",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NIT LEASING"
+          },
+          "quitada_en": [],
+          "pii": true,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "acreedor": {
+          "nombre_origen": "acreedor",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "ACREEDOR"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "nombre_aseguradora": {
+          "nombre_origen": "nombre_aseguradora",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NOMBRE ASEGURADORA"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "claraboya_sunroof": {
+          "nombre_origen": "claraboya_sunroof",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CLARABOYA SUNROOF"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "identificador_combustible": {
+          "nombre_origen": "identificador_combustible",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "IDENTIFICADOR COMBUSTIBLE"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "fecha": {
+          "nombre_origen": "fecha",
+          "tipos": {
+            "datetime": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "#Fecha"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "date",
+          "en_catalogo": true,
+          "tipo": "datetime",
+          "tipo_m": "type date",
+          "cambiado_en": []
+        },
+        "origen": {
+          "nombre_origen": "origen",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "iso_ue": {
+          "nombre_origen": "iso_ue",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "Origen"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "byd_rel": {
+          "nombre_origen": "byd_rel",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "BYD_Rel"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "cantidad": {
+          "nombre_origen": "cantidad",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "Cantidad"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "int64",
+          "tipo_m": "type text",
+          "cambiado_en": [
+            [
+              "GC - Usados",
+              "int64"
+            ]
+          ]
+        },
+        "concatenado": {
+          "nombre_origen": "concatenado",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CONCATENADO"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "concatenado2": {
+          "nombre_origen": "concatenado2",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CONCATENADO2"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "segmento_x": {
+          "nombre_origen": "segmento_x",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "segmento_e": {
+          "nombre_origen": "segmento_e",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "body_style": {
+          "nombre_origen": "body_style",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "representante_importador_vc": {
+          "nombre_origen": "representante_importador_vc",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "Representante / Importador VC"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "representante_importador_nev": {
+          "nombre_origen": "representante_importador_nev",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "Representante / Importador NEV"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "seg_tamanio": {
+          "nombre_origen": "seg_tamanio",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "SEGMENTO TAMAÑO"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "crucetamanio": {
+          "nombre_origen": "crucetamanio",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CruceTamaño"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "llavepais": {
+          "nombre_origen": "llavepais",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "LLAVEPAIS"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "llave_mt": {
+          "nombre_origen": "llave_mt",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "llave_mt"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "minitrucks": {
+          "nombre_origen": "minitrucks",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "minitrucks"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "sub_segmento_vhc": {
+          "nombre_origen": "sub_segmento_vhc",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "sub_segmento_vhc"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "segmento_vhc": {
+          "nombre_origen": "segmento_vhc",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "segmento_vhc"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "sub_sub_segmento_vhc": {
+          "nombre_origen": "sub_sub_segmento_vhc",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "sub_sub_segmento_vhc"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "filtro_carroceria": {
+          "nombre_origen": "filtro_carroceria",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "filtro_carroceria"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo_real": "string",
+          "en_catalogo": true,
+          "tipo": "string",
+          "tipo_m": "type text",
+          "cambiado_en": []
+        }
+      },
+      "usos": [
+        {
+          "bi": "GC - Usados",
+          "census_id": "20261124T184949-gc-usados",
+          "tabla_modelo": "runt_final",
+          "filtros_carga": [
+            "[anio_mi] >= 2025"
+          ],
+          "columnas_quitadas": [
+            "origen",
+            "segmento_x",
+            "segmento_e",
+            "body_style"
+          ]
+        }
+      ],
+      "estructura": "Catálogo Athena (diccionario-datos.md)",
+      "consulta_sim": "Sim_runt_final",
+      "consulta_real": "Real_runt_final",
+      "consulta_src": "Src_runt_final",
+      "m_real": "let\n    Origen = AmazonAthena.Databases(\"Athena_ODBC2\", null, []),\n    Nav1_AwsDataCatalog = Origen{[Name=\"AwsDataCatalog\",Kind=\"Database\"]}[Data],\n    Nav2_runt = Nav1_AwsDataCatalog{[Name=\"runt\",Kind=\"Schema\"]}[Data],\n    Nav3_runt_final = Nav2_runt{[Name=\"runt_final\",Kind=\"Table\"]}[Data]\nin\n    Nav3_runt_final",
+      "m_simulacion": "// Versión de práctica: estructura real del origen (catálogo de Athena o, si no está, censos); 0 filas. No contiene datos.\nlet\n    Fuente = #table(\n        type table [\n            #\"consecutivo\" = Int64.Type,\n            #\"anio_mi\" = Int64.Type,\n            #\"mes_mi\" = Int64.Type,\n            #\"clase\" = type text,\n            #\"carroceria\" = type text,\n            #\"marca\" = type text,\n            #\"marca_otras\" = type text,\n            #\"linea\" = type text,\n            #\"linea_consolidada\" = type text,\n            #\"modelo\" = Int64.Type,\n            #\"servicio\" = type text,\n            #\"nacional_importado\" = type text,\n            #\"color\" = type text,\n            #\"segmento\" = type text,\n            #\"sub_segmentos\" = type text,\n            #\"cilindraje\" = type text,\n            #\"cantidad_ejes\" = type text,\n            #\"puertas\" = type text,\n            #\"pasajeros_sentados\" = type text,\n            #\"capacidad_carga\" = type text,\n            #\"peso\" = type text,\n            #\"departamento\" = type text,\n            #\"region\" = type text,\n            #\"municipio_ciudad\" = type text,\n            #\"combustible\" = type text,\n            #\"combust_nev\" = type text,\n            #\"tipo_matricula\" = type text,\n            #\"prenda_si_no\" = type text,\n            #\"nombre_entidad_prenda\" = type text,\n            #\"ciudad_residencia_propietario\" = type text,\n            #\"modalidad_transporte\" = type text,\n            #\"a_c\" = type text,\n            #\"airbags\" = type text,\n            #\"transmision\" = type text,\n            #\"nivel_emisiones\" = type text,\n            #\"tipo_aspiracion\" = type text,\n            #\"apoyacabezas\" = type text,\n            #\"tipo_freno\" = type text,\n            #\"tipo_traccion\" = type text,\n            #\"leasing\" = type text,\n            #\"nombre_entidad_leasing\" = type text,\n            #\"nit_leasing\" = type text,\n            #\"acreedor\" = type text,\n            #\"nombre_aseguradora\" = type text,\n            #\"claraboya_sunroof\" = type text,\n            #\"identificador_combustible\" = type text,\n            #\"fecha\" = type date,\n            #\"origen\" = type text,\n            #\"iso_ue\" = type text,\n            #\"byd_rel\" = type text,\n            #\"cantidad\" = type text,\n            #\"concatenado\" = type text,\n            #\"concatenado2\" = type text,\n            #\"segmento_x\" = type text,\n            #\"segmento_e\" = type text,\n            #\"body_style\" = type text,\n            #\"representante_importador_vc\" = type text,\n            #\"representante_importador_nev\" = type text,\n            #\"seg_tamanio\" = type text,\n            #\"crucetamanio\" = type text,\n            #\"llavepais\" = type text,\n            #\"llave_mt\" = type text,\n            #\"minitrucks\" = type text,\n            #\"sub_segmento_vhc\" = type text,\n            #\"segmento_vhc\" = type text,\n            #\"sub_sub_segmento_vhc\" = type text,\n            #\"filtro_carroceria\" = type text\n        ],\n        {}\n    )\nin\n    Fuente"
+    },
+    {
+      "objeto_id": "flujo_de_datos_de_power_bi:workspace b2ee365d-2f16-431d-a22b-a3d39f915104/b2ee365d-2f16-431d-a22b-a3d39f915104/b8a56a41-261b-47ff-8085-1fc406ba92de/Stock_VO",
+      "conexion_id": "flujo_de_datos_de_power_bi:workspace b2ee365d-2f16-431d-a22b-a3d39f915104",
+      "motor": "Flujo de datos de Power BI",
+      "conector": "PowerPlatform.Dataflows",
+      "argumentos": [],
+      "acceso": "Navegación",
+      "navegacion": [
+        {
+          "Kind": "Workspace",
+          "Name": "b2ee365d-2f16-431d-a22b-a3d39f915104"
+        },
+        {
+          "Kind": "Dataflow",
+          "Name": "b8a56a41-261b-47ff-8085-1fc406ba92de"
+        },
+        {
+          "Kind": "Entity",
+          "Name": "Stock_VO"
+        }
+      ],
+      "pasos_nav": [
+        {
+          "registro": "Id=\"Workspaces\"",
+          "campo": "Data",
+          "nombre": "workspaces"
+        },
+        {
+          "registro": "workspaceId=\"b2ee365d-2f16-431d-a22b-a3d39f915104\"",
+          "campo": "Data",
+          "nombre": "workspace"
+        },
+        {
+          "registro": "dataflowId=\"b8a56a41-261b-47ff-8085-1fc406ba92de\"",
+          "campo": "Data",
+          "nombre": "dataflow"
+        },
+        {
+          "registro": "entity=\"Stock_VO\",version=\"\"",
+          "campo": "Data",
+          "nombre": "Stock_VO"
+        }
+      ],
+      "sql": null,
+      "origen_nativo": null,
+      "base": null,
+      "nombre": "Stock_VO",
+      "columnas": {
+        "FechaDeCorte": {
+          "nombre_origen": "FechaDeCorte",
+          "tipos": {
+            "datetime": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "FechaDeCorte"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "datetime",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "IdEmpresas": {
+          "nombre_origen": "IdEmpresas",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "IdEmpresas"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "int64",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "IdCentros": {
+          "nombre_origen": "IdCentros",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "IdCentros"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "int64",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "IdSecciones": {
+          "nombre_origen": "IdSecciones",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "IdSecciones"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "int64",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "NombreCentro": {
+          "nombre_origen": "NombreCentro",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreCentro"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "FechaAlta": {
+          "nombre_origen": "FechaAlta",
+          "tipos": {
+            "datetime": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "FechaAlta"
+          },
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo": "datetime",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "FechaRecepcion": {
+          "nombre_origen": "FechaRecepcion",
+          "tipos": {
+            "datetime": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "FechaRecepcion"
+          },
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo": "datetime",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type datetime",
+          "cambiado_en": []
+        },
+        "ImporteCompra": {
+          "nombre_origen": "ImporteCompra",
+          "tipos": {
+            "double": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "ImporteCompra"
+          },
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo": "double",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type number",
+          "cambiado_en": []
+        },
+        "vin": {
+          "nombre_origen": "vin",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "VIN"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "Matricula": {
+          "nombre_origen": "Matricula",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "Matricula"
+          },
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": true,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NombreMarca": {
+          "nombre_origen": "NombreMarca",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreMarca"
+          },
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NombreGama": {
+          "nombre_origen": "NombreGama",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreGama"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NombreModelo": {
+          "nombre_origen": "NombreModelo",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreModelo"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "DescripcionEstadoCompra": {
+          "nombre_origen": "DescripcionEstadoCompra",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "DescripcionEstadoCompra"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NombreEmpresa": {
+          "nombre_origen": "NombreEmpresa",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreEmpresa"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "DiasStock": {
+          "nombre_origen": "DiasStock",
+          "tipos": {
+            "int64": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "DiasStock"
+          },
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo": "int64",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "Int64.Type",
+          "cambiado_en": []
+        },
+        "DescripcionCompraTipos": {
+          "nombre_origen": "DescripcionCompraTipos",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "DescripcionCompraTipos"
+          },
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "ImporteBI": {
+          "nombre_origen": "ImporteBI",
+          "tipos": {
+            "double": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "TotalVenta"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "double",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type number",
+          "cambiado_en": []
+        },
+        "CaseUnidadNegocio": {
+          "nombre_origen": "CaseUnidadNegocio",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreMarca"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        }
+      },
+      "usos": [
+        {
+          "bi": "GC - Usados",
+          "census_id": "20261124T184949-gc-usados",
+          "tabla_modelo": "spiga_Compras_SEL_StockVO",
+          "filtros_carga": [
+            "[Inicio de mes] >= #date(2025, 1, 1)"
+          ],
+          "columnas_quitadas": []
+        },
+        {
+          "bi": "GC - Usados",
+          "census_id": "20261124T184949-gc-usados",
+          "tabla_modelo": "Stock_VO",
+          "filtros_carga": [
+            "[DescripcionEstadoCompra] <> \"Reservado\"",
+            "[Ano_Periodo] >= 2025"
+          ],
+          "columnas_quitadas": [
+            "FechaAlta",
+            "FechaRecepcion",
+            "Matricula",
+            "DiasStock",
+            "DescripcionCompraTipos",
+            "ImporteCompra",
+            "NombreMarca"
+          ]
+        }
+      ],
+      "estructura": "Solo censo (no está en el catálogo)",
+      "consulta_sim": "Sim_Stock_VO",
+      "consulta_real": "Real_Stock_VO",
+      "consulta_src": "Src_Stock_VO",
+      "m_real": "let\n    Origen = PowerPlatform.Dataflows(null),\n    Nav1_workspaces = Origen{[Id=\"Workspaces\"]}[Data],\n    Nav2_workspace = Nav1_workspaces{[workspaceId=\"b2ee365d-2f16-431d-a22b-a3d39f915104\"]}[Data],\n    Nav3_dataflow = Nav2_workspace{[dataflowId=\"b8a56a41-261b-47ff-8085-1fc406ba92de\"]}[Data],\n    Nav4_Stock_VO = Nav3_dataflow{[entity=\"Stock_VO\",version=\"\"]}[Data]\nin\n    Nav4_Stock_VO",
+      "m_simulacion": "// Versión de práctica: estructura real del origen (catálogo de Athena o, si no está, censos); 0 filas. No contiene datos.\nlet\n    Fuente = #table(\n        type table [\n            #\"FechaDeCorte\" = type datetime,\n            #\"IdEmpresas\" = Int64.Type,\n            #\"IdCentros\" = Int64.Type,\n            #\"IdSecciones\" = Int64.Type,\n            #\"NombreCentro\" = type text,\n            #\"FechaAlta\" = type datetime,\n            #\"FechaRecepcion\" = type datetime,\n            #\"ImporteCompra\" = type number,\n            #\"vin\" = type text,\n            #\"Matricula\" = type text,\n            #\"NombreMarca\" = type text,\n            #\"NombreGama\" = type text,\n            #\"NombreModelo\" = type text,\n            #\"DescripcionEstadoCompra\" = type text,\n            #\"NombreEmpresa\" = type text,\n            #\"DiasStock\" = Int64.Type,\n            #\"DescripcionCompraTipos\" = type text,\n            #\"ImporteBI\" = type number,\n            #\"CaseUnidadNegocio\" = type text\n        ],\n        {}\n    )\nin\n    Fuente"
+    },
+    {
+      "objeto_id": "sql_server:USCVMCPSCB-10\\PSCNOMINABD3/consulta:e3cf0cc65d",
+      "conexion_id": "sql_server:USCVMCPSCB-10\\PSCNOMINABD3",
+      "motor": "SQL Server",
+      "conector": "Sql.Database",
+      "argumentos": [
+        "USCVMCPSCB-10\\PSCNOMINABD3",
+        "PSCService_DB"
+      ],
+      "acceso": "Consulta nativa",
+      "navegacion": [],
+      "pasos_nav": [],
+      "sql": "SELECT DISTINCT\n    st.FkTerceroClases,\n    st.Apellido1,  \n    st.Apellido2, \n    st.NifCif,\n    st.PkTerceros,\n    st.Nombre AS Nombres,\n    st.Sexo AS Genero,\n    stc.Email AS Email_Corporativo\nFROM PSCService_DB.dbo.spiga_terceros st\nLEFT JOIN PSCService_DB.dbo.spiga_tercerosCorreos stc\n    ON st.PkTerceros = stc.PkFkTerceros;",
+      "origen_nativo": null,
+      "base": "PSCService_DB",
+      "nombre": "Consulta Terceros e3cf0c",
+      "columnas": {
+        "FkTerceroClases": {
+          "nombre_origen": "FkTerceroClases",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "FkTerceroClases"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NifCif": {
+          "nombre_origen": "NifCif",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NifCif"
+          },
+          "quitada_en": [],
+          "pii": true,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "PkTerceros": {
+          "nombre_origen": "PkTerceros",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "PkTerceros"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "Nombres": {
+          "nombre_origen": "Nombres",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "Nombres"
+          },
+          "quitada_en": [],
+          "pii": true,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "Genero": {
+          "nombre_origen": "Genero",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "Genero"
+          },
+          "quitada_en": [],
+          "pii": true,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "Email_Corporativo": {
+          "nombre_origen": "Email_Corporativo",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "Email_Corporativo"
+          },
+          "quitada_en": [],
+          "pii": true,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "Apellido1": {
+          "nombre_origen": "Apellido1",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": true,
+          "tipo": null,
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type any",
+          "cambiado_en": []
+        },
+        "Apellido2": {
+          "nombre_origen": "Apellido2",
+          "tipos": {},
+          "nombres_modelo": {},
+          "quitada_en": [
+            "GC - Usados"
+          ],
+          "pii": true,
+          "tipo": null,
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type any",
+          "cambiado_en": []
+        }
+      },
+      "usos": [
+        {
+          "bi": "GC - Usados",
+          "census_id": "20261124T184949-gc-usados",
+          "tabla_modelo": "Terceros",
+          "filtros_carga": [
+            "[NifCif] <> null and [NifCif] <> \"\"",
+            "([NifCif] <> \"00000000\")"
+          ],
+          "columnas_quitadas": [
+            "Apellido1",
+            "Apellido2"
+          ]
+        }
+      ],
+      "tablas_sql": [
+        "dbo.spiga_terceros",
+        "dbo.spiga_terceroscorreos"
+      ],
+      "estructura": "Consulta SQL: columnas del censo; lee fuera del catálogo PSCService_DB.dbo.spiga_terceros, PSCService_DB.dbo.spiga_tercerosCorreos",
+      "sql_en_catalogo": false,
+      "consulta_sim": "Sim_Consulta_Terceros_e3cf0c",
+      "consulta_real": "Real_Consulta_Terceros_e3cf0c",
+      "consulta_src": "Src_Consulta_Terceros_e3cf0c",
+      "m_real": "let\n    Servidor = Sql.Database(\"USCVMCPSCB-10\\PSCNOMINABD3\", \"PSCService_DB\"),\n    Origen = Value.NativeQuery(Servidor, \"SELECT DISTINCT#(lf)    st.FkTerceroClases,#(lf)    st.Apellido1,  #(lf)    st.Apellido2, #(lf)    st.NifCif,#(lf)    st.PkTerceros,#(lf)    st.Nombre AS Nombres,#(lf)    st.Sexo AS Genero,#(lf)    stc.Email AS Email_Corporativo#(lf)FROM PSCService_DB.dbo.spiga_terceros st#(lf)LEFT JOIN PSCService_DB.dbo.spiga_tercerosCorreos stc#(lf)    ON st.PkTerceros = stc.PkFkTerceros;\", null, [EnableFolding = true])\nin\n    Origen",
+      "m_simulacion": "// Versión de práctica: estructura real del origen (catálogo de Athena o, si no está, censos); 0 filas. No contiene datos.\nlet\n    Fuente = #table(\n        type table [\n            #\"FkTerceroClases\" = type text,\n            #\"NifCif\" = type text,\n            #\"PkTerceros\" = type text,\n            #\"Nombres\" = type text,\n            #\"Genero\" = type text,\n            #\"Email_Corporativo\" = type text,\n            #\"Apellido1\" = type any,\n            #\"Apellido2\" = type any\n        ],\n        {}\n    )\nin\n    Fuente"
+    },
+    {
+      "objeto_id": "flujo_de_datos_de_power_bi:workspace b2ee365d-2f16-431d-a22b-a3d39f915104/b2ee365d-2f16-431d-a22b-a3d39f915104/b6a86eb7-0a71-4ced-9fa8-c73e818d8701/vw_UnidadDeNegocio",
+      "conexion_id": "flujo_de_datos_de_power_bi:workspace b2ee365d-2f16-431d-a22b-a3d39f915104",
+      "motor": "Flujo de datos de Power BI",
+      "conector": "PowerPlatform.Dataflows",
+      "argumentos": [],
+      "acceso": "Navegación",
+      "navegacion": [
+        {
+          "Kind": "Workspace",
+          "Name": "b2ee365d-2f16-431d-a22b-a3d39f915104"
+        },
+        {
+          "Kind": "Dataflow",
+          "Name": "b6a86eb7-0a71-4ced-9fa8-c73e818d8701"
+        },
+        {
+          "Kind": "Entity",
+          "Name": "vw_UnidadDeNegocio"
+        }
+      ],
+      "pasos_nav": [
+        {
+          "registro": "Id=\"Workspaces\"",
+          "campo": "Data",
+          "nombre": "workspaces"
+        },
+        {
+          "registro": "workspaceId=\"b2ee365d-2f16-431d-a22b-a3d39f915104\"",
+          "campo": "Data",
+          "nombre": "workspace"
+        },
+        {
+          "registro": "dataflowId=\"b6a86eb7-0a71-4ced-9fa8-c73e818d8701\"",
+          "campo": "Data",
+          "nombre": "dataflow"
+        },
+        {
+          "registro": "entity=\"vw_UnidadDeNegocio\",version=\"\"",
+          "campo": "Data",
+          "nombre": "vw_UnidadDeNegocio"
+        }
+      ],
+      "sql": null,
+      "origen_nativo": null,
+      "base": null,
+      "nombre": "vw_UnidadDeNegocio",
+      "columnas": {
+        "CodEmpresa": {
+          "nombre_origen": "CodEmpresa",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CodEmpresa"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NombreEmpresa": {
+          "nombre_origen": "NombreEmpresa",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreEmpresa"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "CodCentro": {
+          "nombre_origen": "CodCentro",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CodCentro"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NombreCentro": {
+          "nombre_origen": "NombreCentro",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreCentro"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "CodSeccion": {
+          "nombre_origen": "CodSeccion",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CodSeccion"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NombreSeccion": {
+          "nombre_origen": "NombreSeccion",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreSeccion"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "CodUnidadNegocio": {
+          "nombre_origen": "CodUnidadNegocio",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CodUnidadNegocio"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NombreUnidadNegocio": {
+          "nombre_origen": "NombreUnidadNegocio",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreUnidadNegocio"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NombreEmp-Centro": {
+          "nombre_origen": "NombreEmp-Centro",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreEmp-Centro"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NombreECSeccion": {
+          "nombre_origen": "NombreECSeccion",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreECSeccion"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "ECS": {
+          "nombre_origen": "ECS",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "ECS"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "CodMarca": {
+          "nombre_origen": "CodMarca",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CodMarca"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NombreMarca": {
+          "nombre_origen": "NombreMarca",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreMarca"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NombreECUnidadNegocio": {
+          "nombre_origen": "NombreECUnidadNegocio",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NombreECUnidadNegocio"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "CUnidadNegocio": {
+          "nombre_origen": "CUnidadNegocio",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "CUnidadNegocio"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NCCentro": {
+          "nombre_origen": "NCCentro",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NCCentro"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NCMarcas": {
+          "nombre_origen": "NCMarcas",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NCMarcas"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "NCGerencias": {
+          "nombre_origen": "NCGerencias",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "NCGerencias"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "Sigla": {
+          "nombre_origen": "Sigla",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "Sigla"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "LlaveLim": {
+          "nombre_origen": "LlaveLim",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "LlaveLim"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "MJ": {
+          "nombre_origen": "MJ",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "MJ"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "Permisos_Marcas": {
+          "nombre_origen": "Permisos_Marcas",
+          "tipos": {
+            "string": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "Permisos_Marcas"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": "string",
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type text",
+          "cambiado_en": []
+        },
+        "Columna": {
+          "nombre_origen": "Columna",
+          "tipos": {
+            "—": [
+              "GC - Usados"
+            ]
+          },
+          "nombres_modelo": {
+            "GC - Usados": "Columna"
+          },
+          "quitada_en": [],
+          "pii": false,
+          "tipo": null,
+          "tipo_real": null,
+          "en_catalogo": null,
+          "tipo_m": "type any",
+          "cambiado_en": []
+        }
+      },
+      "usos": [
+        {
+          "bi": "GC - Usados",
+          "census_id": "20261124T184949-gc-usados",
+          "tabla_modelo": "vw_UnidadDeNegocio (2)",
+          "filtros_carga": [],
+          "columnas_quitadas": []
+        }
+      ],
+      "estructura": "Solo censo (no está en el catálogo)",
+      "consulta_sim": "Sim_vw_UnidadDeNegocio",
+      "consulta_real": "Real_vw_UnidadDeNegocio",
+      "consulta_src": "Src_vw_UnidadDeNegocio",
+      "m_real": "let\n    Origen = PowerPlatform.Dataflows(null),\n    Nav1_workspaces = Origen{[Id=\"Workspaces\"]}[Data],\n    Nav2_workspace = Nav1_workspaces{[workspaceId=\"b2ee365d-2f16-431d-a22b-a3d39f915104\"]}[Data],\n    Nav3_dataflow = Nav2_workspace{[dataflowId=\"b6a86eb7-0a71-4ced-9fa8-c73e818d8701\"]}[Data],\n    Nav4_vw_UnidadDeNegocio = Nav3_dataflow{[entity=\"vw_UnidadDeNegocio\",version=\"\"]}[Data]\nin\n    Nav4_vw_UnidadDeNegocio",
+      "m_simulacion": "// Versión de práctica: estructura real del origen (catálogo de Athena o, si no está, censos); 0 filas. No contiene datos.\nlet\n    Fuente = #table(\n        type table [\n            #\"CodEmpresa\" = type text,\n            #\"NombreEmpresa\" = type text,\n            #\"CodCentro\" = type text,\n            #\"NombreCentro\" = type text,\n            #\"CodSeccion\" = type text,\n            #\"NombreSeccion\" = type text,\n            #\"CodUnidadNegocio\" = type text,\n            #\"NombreUnidadNegocio\" = type text,\n            #\"NombreEmp-Centro\" = type text,\n            #\"NombreECSeccion\" = type text,\n            #\"ECS\" = type text,\n            #\"CodMarca\" = type text,\n            #\"NombreMarca\" = type text,\n            #\"NombreECUnidadNegocio\" = type text,\n            #\"CUnidadNegocio\" = type text,\n            #\"NCCentro\" = type text,\n            #\"NCMarcas\" = type text,\n            #\"NCGerencias\" = type text,\n            #\"Sigla\" = type text,\n            #\"LlaveLim\" = type text,\n            #\"MJ\" = type text,\n            #\"Permisos_Marcas\" = type text,\n            #\"Columna\" = type any\n        ],\n        {}\n    )\nin\n    Fuente"
+    },
+    {
+      "objeto_id": "sharepoint:https://casatoro2.sharepoint.com/sites/BellpiData//Finandina.xlsx/BD2",
+      "conexion_id": "sharepoint:https://casatoro2.sharepoint.com/sites/BellpiData/",
+      "motor": "SharePoint",
+      "conector": "SharePoint.Files",
+      "argumentos": [
+        "https://casatoro2.sharepoint.com/sites/BellpiData/"
+      ],
+      "acceso": "Archivo",
+      "navegacion": [
+        {
+          "Kind": "—",
+          "Name": "Finandina.xlsx"
+        },
+        {
+          "Kind": "Sheet",
+          "Name": "BD2"
+        }
+      ],
+      "pasos_nav": [
+        {
+          "registro": "Name=\"Finandina.xlsx\",#\"Folder Path\"=\"https://casatoro2.sharepoint.com/sites/BellpiData/Documentos compartidos/Fuentes de datos/\"",
+          "campo": "Content",
+          "nombre": "Finandina.xlsx"
+        },
+        {
+          "registro": "Item=\"BD2\",Kind=\"Sheet\"",
+          "campo": "Data",
+          "nombre": "BD2"
+        }
+      ],
+      "sql": null,
+      "origen_nativo": null,
+      "base": null,
+      "nombre": "Finandina.xlsx · BD2",
+      "columnas": {},
+      "usos": [
+        {
+          "bi": "GC - Usados",
+          "census_id": "20261124T184949-gc-usados",
+          "tabla_modelo": "VO (vía la consulta compartida «2025»)",
+          "filtros_carga": [
+            "Text.Contains([Name], \"Finandina\")"
+          ],
+          "columnas_quitadas": []
+        }
+      ],
+      "estructura": "Solo censo (no está en el catálogo)",
+      "consulta_sim": "Sim_Finandina_xlsx_BD2",
+      "consulta_real": "Real_Finandina_xlsx_BD2",
+      "consulta_src": "Src_Finandina_xlsx_BD2",
+      "m_real": "let\n    Origen = SharePoint.Files(\"https://casatoro2.sharepoint.com/sites/BellpiData/\"),\n    Nav1_Finandina_xlsx = Origen{[Name=\"Finandina.xlsx\",#\"Folder Path\"=\"https://casatoro2.sharepoint.com/sites/BellpiData/Documentos compartidos/Fuentes de datos/\"]}[Content],\n    Nav2_BD2 = Nav1_Finandina_xlsx{[Item=\"BD2\",Kind=\"Sheet\"]}[Data]\nin\n    Nav2_BD2",
+      "m_simulacion": "// Sin columnas atribuidas: no se puede simular esta tabla."
+    },
+    {
+      "objeto_id": "sharepoint:https://casatoro2.sharepoint.com/sites/BellpiData//Finandina.xlsx/BD3",
+      "conexion_id": "sharepoint:https://casatoro2.sharepoint.com/sites/BellpiData/",
+      "motor": "SharePoint",
+      "conector": "SharePoint.Files",
+      "argumentos": [
+        "https://casatoro2.sharepoint.com/sites/BellpiData/"
+      ],
+      "acceso": "Archivo",
+      "navegacion": [
+        {
+          "Kind": "—",
+          "Name": "Finandina.xlsx"
+        },
+        {
+          "Kind": "Sheet",
+          "Name": "BD3"
+        }
+      ],
+      "pasos_nav": [
+        {
+          "registro": "Name=\"Finandina.xlsx\",#\"Folder Path\"=\"https://casatoro2.sharepoint.com/sites/BellpiData/Documentos compartidos/Fuentes de datos/\"",
+          "campo": "Content",
+          "nombre": "Finandina.xlsx"
+        },
+        {
+          "registro": "Item=\"BD3\",Kind=\"Sheet\"",
+          "campo": "Data",
+          "nombre": "BD3"
+        }
+      ],
+      "sql": null,
+      "origen_nativo": null,
+      "base": null,
+      "nombre": "Finandina.xlsx · BD3",
+      "columnas": {},
+      "usos": [
+        {
+          "bi": "GC - Usados",
+          "census_id": "20261124T184949-gc-usados",
+          "tabla_modelo": "VO (vía la consulta compartida «2026»)",
+          "filtros_carga": [
+            "Text.Contains([Name], \"Finandina\")"
+          ],
+          "columnas_quitadas": []
+        }
+      ],
+      "estructura": "Solo censo (no está en el catálogo)",
+      "consulta_sim": "Sim_Finandina_xlsx_BD3",
+      "consulta_real": "Real_Finandina_xlsx_BD3",
+      "consulta_src": "Src_Finandina_xlsx_BD3",
+      "m_real": "let\n    Origen = SharePoint.Files(\"https://casatoro2.sharepoint.com/sites/BellpiData/\"),\n    Nav1_Finandina_xlsx = Origen{[Name=\"Finandina.xlsx\",#\"Folder Path\"=\"https://casatoro2.sharepoint.com/sites/BellpiData/Documentos compartidos/Fuentes de datos/\"]}[Content],\n    Nav2_BD3 = Nav1_Finandina_xlsx{[Item=\"BD3\",Kind=\"Sheet\"]}[Data]\nin\n    Nav2_BD3",
+      "m_simulacion": "// Sin columnas atribuidas: no se puede simular esta tabla."
     }
   ],
-  "avisos": [],
+  "avisos": [
+    "GC - Usados: «entregas_totales» combina varios orígenes; sus columnas no se atribuyen a amazon_athena:Athena_ODBC2/AwsDataCatalog/bi_materialized_data/entregas_totales",
+    "GC - Usados: «FacturadosNoEntregadosVN_VO» combina varios orígenes; sus columnas no se atribuyen a sql_server:USCVMCPSCB-10\\PSCNOMINABD3/consulta:ba73c5b560",
+    "GC - Usados: «2025» combina varios orígenes; sus columnas no se atribuyen a sharepoint:https://casatoro2.sharepoint.com/sites/BellpiData//Finandina.xlsx/BD2",
+    "GC - Usados: «2026» combina varios orígenes; sus columnas no se atribuyen a sharepoint:https://casatoro2.sharepoint.com/sites/BellpiData//Finandina.xlsx/BD3",
+    "GC - Usados: «runt_final» tiene una conexión desactivada (código comentado): AmazonRedshift.Database · Servidor `nebula-ds-redshift-cluster01.ci4nlgkja79o.us-west-2.redshift.amazonaws.com` · base `runt`; no se registra como fuente activa",
+    "sql_server:USCVMCPSCB-10\\PSCNOMINABD3/consulta:ba73c5b560: sin columnas atribuidas; no se puede simular",
+    "purchase_transfer_view: 1 columna(s) que usan los tableros no están en el catálogo (tipo_de_compra); el catálogo puede estar desactualizado",
+    "sharepoint:https://casatoro2.sharepoint.com/sites/BellpiData//Finandina.xlsx/BD2: sin columnas atribuidas; no se puede simular",
+    "sharepoint:https://casatoro2.sharepoint.com/sites/BellpiData//Finandina.xlsx/BD3: sin columnas atribuidas; no se puede simular"
+  ],
   "hash_catalogo": "9672c0a894956c0c",
   "tablas_en_catalogo": 654
 }

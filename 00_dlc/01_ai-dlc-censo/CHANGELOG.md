@@ -1,5 +1,26 @@
 # CHANGELOG — AI-DLC-CENSO
 
+## v2.3.14 — 2026-11-24
+
+En el tercer censo de GC - Usados hecho por Kiro, el contenido fue correcto pero se perdieron puntos que el anterior sí
+tenía: el bookmark «2 Inventario» que muestra un visual inexistente quedó solo en 12.2; la tarjeta «Facturados No
+Entregados», que cuenta solo consignación, quedó descrita en 10 pero sin fila para el dueño; y faltaron los vacíos sobre el
+motivo de los filtros de carga y sobre quién genera `Finandina.xlsx`. Además, Kiro reemplazó las barras verticales de las
+llaves por «¦» porque no sabía que el validador acepta `\|`.
+
+- **R69 (nueva):** `borrador` registra en 16, sin depender de la IA: bookmarks que aplican su estado a toda la página con
+  visuales que no existen; columnas calculadas que devuelven vacío fuera de una condición y que cuentan o suman las medidas
+  de tarjetas (una fila por columna, con la condición, las medidas y las tarjetas); un vacío con el motivo de todos los
+  filtros de carga (pasos de Power Query y condiciones `WHERE` del SQL); y un vacío con quién mantiene los archivos y las
+  tablas escritas a mano.
+- Marcador de la sección 16: todo asunto que necesite respuesta del dueño tiene su fila, aunque ya se describa en otra
+  sección. Dentro de una celda, la barra vertical se escribe `\|`.
+- Reglas, checklist, criterios, README y guía de Kiro al día; guías reinstaladas.
+
+Efecto en censos existentes: el de GC - Usados se elimina para rehacerlo con Kiro y el diccionario se regenera sin él; los
+de GC - Flotillas y GC - Leads MG siguen válidos y, al repetirlos, ganan los vacíos de filtros de carga y de tablas
+escritas a mano.
+
 ## v2.3.13 — 2026-11-24
 
 En el censo de GC - Usados hecho por Kiro con v2.3.12, la causa de que las filas de `Consignados` se pierdan quedó solo en
