@@ -145,7 +145,8 @@ Diseño corporativo V10.2 (`02_diseno_corporativo.md`) y posiciones exactas del 
   `construir_reporte.py`) y revisión automática (regla 21 y `revisar_tablero.py`).
 - Evidencia: tablero de ensayo `01_bi\01_versiones\01_kiro\Ensayo MCP` (datos escritos a mano, sin conexión), aprobado
   por el equipo en Power BI Desktop. Es solo de prueba: no es un tablero real ni una versión.
-- Siguiente: primera creación real con el tablero de referencia «Cotizaciones». Para empezar se necesitan los dos
-  correos (quien diseña y dueño) y el origen de los datos.
+- Siguiente: primera creación real con un tablero **por definir**. Para empezar se necesitan el nombre, los dos
+  correos (quien diseña y dueño) y el origen de los datos. «Cotizaciones» queda solo como referencia del diseño del
+  cuerpo de la página.
 - Decisiones de diseño aún abiertas: 4.17-2 (colores 6–8 del tema) y 4.17-3 (color de advertencia); se preguntan solo
   si el tablero los necesita.

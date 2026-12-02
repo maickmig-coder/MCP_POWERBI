@@ -193,10 +193,13 @@ Lo que una sesión nueva (otro equipo, Claude Code en la nube o una cuenta empre
 Estado al 2026-12-01 (rama `dlc-creacion-v11-3`):
 - DLC de Creación V11.4 listo para la primera creación real: reglas 16–21, programas `guia_creacion.py`,
   `construir_reporte.py` y `revisar_tablero.py`.
-- Evidencia: `01_bi_versiones_kiro\Ensayo MCP` (tablero de prueba con datos escritos a mano, aprobado por el
+- Evidencia: `01_bi\01_versiones\01_kiro\Ensayo MCP` (tablero de prueba con datos escritos a mano, aprobado por el
   equipo); no es un tablero real ni una versión.
-- Siguiente paso: crear el tablero de referencia «Cotizaciones» (pedir los dos correos y el origen de los datos).
-- Censos registrados: GC - Flotillas, GC - Leads MG, GC - Usados (en `02_censo`).
+- Siguiente paso: primera creación real con un tablero **por definir** (pedir el nombre, los dos correos y el origen
+  de los datos). «Cotizaciones» queda solo como referencia del diseño del cuerpo de la página.
+- Censos registrados: GC - Flotillas, GC - Leads MG, GC - Usados (en `02_censo`), los tres «pendiente de validación
+  del dueño»: Modificación y Depuración bloqueadas hasta que cada dueño valide. Estado de cada uno en
+  `02_censo\REGISTRO_CONTROL_TABLEROS.md` y en el `README.md` de su carpeta.
 - Decisiones de diseño abiertas: 4.17-2 (colores 6–8) y 4.17-3 (color de advertencia).
 
 ---
