@@ -1,6 +1,6 @@
 # 19. CONSTRUCCIÓN CON EL SERVIDOR DE POWER BI (MCP) — DESDE CERO
 
-Versión: 1.1 (2026-12-01). Aplica a Creación y a todo lo nuevo que agregue Modificación.
+Versión: 1.2 (2026-12-01). Aplica a Creación y a todo lo nuevo que agregue Modificación.
 Evidencia: ensayo `01_kiro\Ensayo MCP` (2026-12-01). El tablero se armó desde cero: el modelo con el servidor y el
 reporte escrito por la IA. Abrió, actualizó y guardó en Power BI Desktop sin errores.
 
@@ -40,7 +40,11 @@ Reglas que nunca cambian:
 1. `database_operations Create` (sin conexión): nombre del tablero, `compatibilityLevel` **1606**.
 2. `model_operations Update`: `culture` **es-CO** y `sourceQueryCulture` **es-CO**. El servidor pone `en-US` si no se le
    indica. `discourageImplicitMeasures` **true** (sección 3.3).
-3. `model_operations Rename` → `Model`, como los tableros censados.
+3. `model_operations Rename` → `Model`, como los tableros censados. `model_operations Update` con la anotación
+   `__PBI_TimeIntelligenceEnabled` = `0`: **apaga «Fecha y hora automáticas»** (decisión 2026-12-01). Si queda
+   encendida, Power BI crea al guardar una tabla de fechas oculta por cada columna de fecha (`LocalDateTable_…`,
+   `DateTableTemplate_…`), que satura el modelo y duplica el `Calendario`. Si aparecen, se borran con el servidor:
+   primero su relación, después cada tabla.
 4. Tablas, parámetros, medidas y relaciones con sus herramientas, incluidas `Fecha De Actualización` con su medida
    (17 §2.3) y el `Calendario` estándar (regla 20 §3). En las **tablas calculadas** (como el Calendario), el servidor
    sin Power BI abierto no calcula las columnas: se declaran una por una con su origen entre corchetes, y para quitar
@@ -111,13 +115,10 @@ igual. Por eso:
 
 ### 4.3 Revisión antes de entregar al analista
 
-Antes de pedir al analista que abra el tablero:
-1. cada archivo del reporte se valida contra el esquema oficial de Microsoft (`$schema` de cada archivo);
-2. los campos de cada visual existen en el modelo;
-3. no hay contraseñas, tokens ni rutas personales.
-
-El paso 5 deja estas revisiones en un programa. Mientras tanto se ejecutan a mano y se registra el resultado en el
-levantamiento. Si algo falla, no se entrega.
+Antes de pedir al analista que abra el tablero se ejecuta la **revisión automática**
+(`21_revision_automatica.md`, programa `revisar_tablero.py`): esquema oficial, modelo, campos, solo medidas,
+encabezado y filtros, contraseñas y rutas personales, codificación y cambios fuera de la especificación. Con un solo
+error el tablero **no se entrega**.
 
 ## 5. Consultas con el tablero abierto (forma B)
 

@@ -8,8 +8,12 @@ Los mismos procesos los ejecuta también el agente **Kiro**; aquí se siguen exa
 
 - Responder siempre en **español** y en **lenguaje sencillo**: muchas personas del equipo no son técnicas.
   Decir "tablero", "tabla", "dato", "fuente"; dejar los términos técnicos (IDs, M, TMDL, comandos) como referencia al final.
+- **Antes de modificar cualquier cosa (archivos, reglas, programas, tableros), proponer el cambio y esperar la
+  decisión de la persona.** Lo que ya decidió en su mensaje se puede ejecutar; si su frase admite dos lecturas,
+  preguntar cuál es antes de tocar nada.
 - Antes de cambiar archivos, explicar en una o dos frases qué se va a hacer.
 - Al terminar, decir qué cambió y cuál es el siguiente paso natural.
+- Commits: solo cuando la persona lo pide, en una rama aparte (no directo en `main`); subir (push) solo si lo pide.
 
 ## Mapa de carpetas (raíz `C:\dev\MCP_POWERBI`)
 
@@ -111,7 +115,7 @@ Los disparadores y el menú completo están en el archivo importado a continuaci
 Creación (`00_dlc\02_ai_dlc_bi\01_Creacion\README.md`) y seguir su orden de lectura. Las reglas comunes están en
 `00_dlc\02_ai_dlc_bi\00_Base_Compartida\`.
 
-Reglas clave (V11.1):
+Reglas clave (V11.4):
 - Solo para tableros nuevos. Si se parte de un tablero existente, detenerse: es Modificación o Depuración.
 - Pedir **dos correos**: quién trabaja y quién solicita / es dueño.
 - Crear en `02_censo\[Nombre BI]\` el `README.md` y el `[Nombre BI] - levantamiento.md`; actualizar
@@ -132,7 +136,8 @@ Reglas clave (V11.1):
   `#323131` de 156 de alto; el separador va donde termina el título y «Última actualización» siempre pegada al
   separador; **solo logo Nebula**, sin otros logos; segmentaciones **oscuras** (`#474747`, borde `#323131`, texto blanco), alto 69, **radio 6**, ancho que la
   IA calcula por los caracteres del dato; botones radio 6; letras en pt con el número del diseño; tema
-  `Tema_1_BI_Nebula` con `good` `#4B8435` y `bad` `#B53737`; cuerpo según el tablero de referencia «Cotizaciones».
+  `Tema_1_BI_Nebula` escrito desde cero con `good` `#4B8435` y `bad` `#B53737`; cuerpo según el tablero de
+  referencia «Cotizaciones».
 - Solo siguen pendientes del diseño 4.17-2 (colores 6–8) y 4.17-3 (color de advertencia): se preguntan si el
   tablero los necesita.
 - Ninguna propuesta de IA (KPI, gráfico, filtro) se aplica sin aprobación.
@@ -145,7 +150,11 @@ Reglas clave (V11.1):
 - **Piezas** (`20_construccion_de_piezas.md`): el reporte lo arma `construir_reporte.py` desde
   `[BI] - especificacion.json`; `Calendario` estándar, filtro de fecha siempre primero (Año → Mes → Día, abierto hasta
   el mes), gráficos de tiempo por «Mes Año» («Enero 2026»), logo Nebula de alta resolución 121 × 29.
-- **Antes de modificar cualquier cosa, proponer el cambio y esperar la decisión del usuario.**
+- **«Fecha y hora automáticas» apagada** en todo modelo nuevo (`__PBI_TimeIntelligenceEnabled = 0`): satura el
+  tablero con tablas de fecha ocultas; el `Calendario` estándar las reemplaza.
+- **Revisión automática** (`21_revision_automatica.md`): `revisar_tablero.py` antes de pedir al analista que abra
+  el tablero; con un error no se entrega.
+- Los ajustes del analista van a la especificación y se reconstruye; no se arreglan a mano en Power BI.
 
 Disparadores y menú de Creación (aplicarlos igual que Kiro):
 
@@ -165,6 +174,30 @@ Antes de empezar, leer el `README.md` del proceso y seguir su orden de lectura.
   (tipo `Actualización`, `--origen "DLC de … <ID>"`); el trabajo no se cierra sin ese censo.
 - **Modificación** usa el diccionario (regla 16) si agrega fuentes; conserva el diseño existente y aplica V10 a lo nuevo.
 - **Depuración solo depura:** no agrega fuentes, tablas, columnas de origen, páginas ni visuales, y no rediseña.
+
+---
+
+## 5. Puesta en marcha en un equipo o cuenta nueva
+
+Lo que una sesión nueva (otro equipo, Claude Code en la nube o una cuenta empresarial) necesita saber:
+
+| Qué | Cómo |
+|---|---|
+| Servidores MCP | `.mcp.json` (Claude Code): `powerbi-modeling` (`@microsoft/powerbi-modeling-mcp@latest`) y `microsoft-learn`. Kiro: `.kiro\settings\mcp.json`. Aprobarlos al abrir el proyecto |
+| Licencia del servidor de Power BI | La acepta una persona después de leer https://go.microsoft.com/fwlink/?LinkId=2381247 y pedirlo; **la IA nunca la acepta por su cuenta**. Queda por usuario de Windows en `%LOCALAPPDATA%\Microsoft\powerbi-authoring-mcp\config.json`; luego reconectar el servidor |
+| Python | Python 3 y `pip install -r 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/requirements.txt` (`jsonschema`) |
+| Power BI Desktop | En el equipo Windows del analista: abrir, ingresar credenciales, actualizar, revisar y guardar |
+| Sin Windows ni Power BI (nube) | Se trabajan los archivos (TMDL, especificación, documentación) y los programas; el servidor de Power BI puede no estar disponible (regla 19 §6) y las pruebas en Power BI las hace el analista en su equipo |
+| Memoria de la IA | No viaja entre equipos: las preferencias del equipo están escritas en este archivo y en los README |
+
+Estado al 2026-12-01 (rama `dlc-creacion-v11-3`):
+- DLC de Creación V11.4 listo para la primera creación real: reglas 16–21, programas `guia_creacion.py`,
+  `construir_reporte.py` y `revisar_tablero.py`.
+- Evidencia: `01_bi_versiones_kiro\Ensayo MCP` (tablero de prueba con datos escritos a mano, aprobado por el
+  equipo); no es un tablero real ni una versión.
+- Siguiente paso: crear el tablero de referencia «Cotizaciones» (pedir los dos correos y el origen de los datos).
+- Censos registrados: GC - Flotillas, GC - Leads MG, GC - Usados (en `02_censo`).
+- Decisiones de diseño abiertas: 4.17-2 (colores 6–8) y 4.17-3 (color de advertencia).
 
 ---
 

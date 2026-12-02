@@ -77,7 +77,7 @@ Evaluar RLS, permisos, actualización, puerta de enlace, parámetros por entorno
 
 ## 9. Pruebas y criterios de aceptación
 
-Antes de pasar a la revisión del analista:
+Antes de pasar a la revisión del analista, **revisión automática sin errores** (`../../00_Base_Compartida/21_revision_automatica.md`, `revisar_tablero.py`; informe `[BI] - revision.md`). Además:
 - sin referencias rotas, campos inexistentes ni visuales ocultos heredados;
 - cada KPI y gráfico responde a una pregunta aprobada y usa el gráfico adecuado (18);
 - header, segmentaciones y cuerpo según 17;

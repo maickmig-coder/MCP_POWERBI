@@ -2,8 +2,3 @@ relationship Sim_Ensayo_Fecha_Calendario_Fecha
 	fromColumn: Sim_Ensayo.Fecha
 	toColumn: Calendario.Fecha
 
-relationship 7d14c382-40a1-4ba9-8d71-9008706cdfeb
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'Fecha De Actualización'.'Fecha De Actualización'
-	toColumn: LocalDateTable_88f70a7c-46ed-4aec-af9d-7c93ed11a5fc.Date
-

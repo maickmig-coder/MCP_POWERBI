@@ -40,6 +40,7 @@ integridad, aceptación o censo.
 - [ ] Tipos, nulos, duplicados y relaciones validados.
 - [ ] RLS diseñada y probada cuando aplica.
 - [ ] Modelo hecho desde cero con el servidor de Power BI (Desktop cerrado): es-CO, compatibilidad 1606, nombre `Model`.
+- [ ] «Fecha y hora automáticas» apagada (`__PBI_TimeIntelligenceEnabled = 0`) y sin tablas `LocalDateTable_…` / `DateTableTemplate_…`.
 - [ ] Columnas numéricas sin resumen automático y `discourageImplicitMeasures` activo (19 §3.3).
 - [ ] Modelo exportado a `01_kiro\[BI]\[BI].SemanticModel\definition`.
 
@@ -59,6 +60,7 @@ integridad, aceptación o censo.
 - [ ] Marcadores, botones, navegación e interacciones revisados; sin visuales ocultos ni objetos rotos.
 
 ## F. Validación técnica (fase 6 · 90 %)
+- [ ] Revisión automática sin errores (`revisar_tablero.py`, regla 21); avisos explicados al analista y registrados en el levantamiento.
 - [ ] Sin referencias rotas ni campos inexistentes.
 - [ ] Formato PBIP y estructura de proyecto válidos; archivos de texto en UTF-8 sin BOM cuando corresponde.
 - [ ] Cada archivo del reporte validado contra su esquema oficial de Microsoft; IDs de páginas y visuales únicos; `logicalId` nuevos (19 §4).

@@ -1,0 +1,2 @@
+# Paquetes de Python para los programas de Creación (guia_creacion.py y construir_reporte.py solo usan la biblioteca estándar)
+jsonschema>=4.18   # revisar_tablero.py: validación contra los esquemas oficiales de Microsoft (incluye «referencing»)

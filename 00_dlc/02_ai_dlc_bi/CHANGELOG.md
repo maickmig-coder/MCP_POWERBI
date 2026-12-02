@@ -2,6 +2,17 @@
 
 Los cambios anteriores de cada proceso están en su `04_Control_de_Versiones/`.
 
+## V11.4 — 2026-12-01 · Revisión automática, fechas automáticas apagadas y documentación para equipos nuevos
+
+- Nueva regla `00_Base_Compartida/21_revision_automatica.md` y programa `01_Creacion/scripts/revisar_tablero.py`:
+  esquema oficial, modelo, Calendario, campos, solo medidas, encabezado, filtros, secretos y codificación; con un
+  error no se entrega. Probado con el ensayo (0 errores) y con una copia dañada (detectó los 5 errores puestos).
+- «Fecha y hora automáticas» apagada en todo modelo nuevo (`__PBI_TimeIntelligenceEnabled = 0`): Power BI creaba
+  tablas de fecha ocultas que saturan el tablero (regla 19 1.2).
+- Documentación para un equipo o cuenta nueva: `CLAUDE.md` (sección 5: puesta en marcha y estado), README del
+  proyecto, README de Creación (V11.4) y disparadores de Kiro (DC-06 «revisa tablero»); `scripts/requirements.txt`.
+- Detalle: `01_Creacion/04_Control_de_Versiones/v11_4_revision_y_puesta_en_marcha.md`.
+
 ## V11.3 — 2026-12-01 · Cada pieza del tablero y programa que arma el reporte
 
 - Nueva regla `00_Base_Compartida/20_construccion_de_piezas.md`: el reporte lo arma `01_Creacion/scripts/construir_reporte.py`

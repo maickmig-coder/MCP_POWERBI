@@ -38,7 +38,7 @@ FASE 5 · PÁGINAS ........................................................... 8
   (Tablero abierto solo para consultar datos reales: 19 §5)
 
 FASE 6 · VALIDACIÓN TÉCNICA ................................................ 90 %
-  Reporte validado contra el esquema oficial · campos existentes en el modelo (19 §4.3)
+  Revisión automática: revisar_tablero.py → [BI] - revision.md (regla 21); con un error no se entrega
   Checklist integral · sin referencias rotas · UTF-8 sin BOM
   Confirmar con el analista: «¿Damos por terminado el desarrollo para revisarlo juntos?»
 

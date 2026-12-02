@@ -7,15 +7,9 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
-
-annotation PBI_QueryOrder = ["Sim_Ensayo","Fecha De Actualización"]
-
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation __PBI_TimeIntelligenceEnabled = 0
 
 ref table Sim_Ensayo
 ref table 'Fecha De Actualización'
 ref table Calendario
-ref table DateTableTemplate_ca299db4-097d-4a67-bf9c-d3bcfb11ad70
-ref table LocalDateTable_88f70a7c-46ed-4aec-af9d-7c93ed11a5fc
 

@@ -1,4 +1,4 @@
-# Disparadores de Creación de tableros (MCP_POWERBI) — V11.1
+# Disparadores de Creación de tableros (MCP_POWERBI) — V11.4
 
 Cuando la persona pida crear un tablero nuevo, ver su avance o cerrarlo, sigue el DLC de Creación:
 `00_dlc/02_ai_dlc_bi/01_Creacion/README.md` (leer su orden de lectura antes de construir).
@@ -21,6 +21,7 @@ Si dice «menú de creación», «quiero un tablero nuevo» sin más datos o su 
   3. Actualizar la guía de filtros y formatos .......... «actualiza guía de creación»
   4. Buscar una fuente para el tablero ................. «busca fuente cotizaciones»
   5. Cerrar el tablero (versión + censo obligatorio) ... «cerrar tablero Cotizaciones»
+  6. Revisar el tablero antes de entregarlo ........... «revisa tablero Cotizaciones»
 ```
 
 ## Disparadores
@@ -31,7 +32,15 @@ Si dice «menú de creación», «quiero un tablero nuevo» sin más datos o su 
 | 2 (DC-02) | «avance del tablero X», «¿cómo va X?» | Leer el README de `02_censo\X\` y responder: fase, % (5/20/35/55/80/90/95/100), qué falta y quién debe hacerlo. |
 | 3 (DC-03) | «actualiza guía de creación» (y siempre al iniciar una creación) | `guia_creacion.py estado`; si no es AL_DIA → `generar`. Contar en una línea qué cambió. |
 | 4 (DC-04) | «busca fuente X», «prepara la conexión de X» | Usar el diccionario: disparadores DD-04 / DD-06 (`estado` primero). Excel: camino sencillo de la regla 16 (Paso 0.1). |
-| 5 (DC-05) | «cerrar tablero X», «terminamos» | Confirmar con el analista que el desarrollo terminó (90 %) → revisión del analista: abre, ingresa credenciales, actualiza, revisa cifras (95 %) → guardar `01_versiones\00_original\X\` → **censo `Inicial` obligatorio, sin opción de cancelarlo** (si piden omitirlo: queda en 95 % «Pendiente de censo» y no se entrega) → ofrecer validación con el dueño → README y registro al 100 %. La publicación la hace el analista. |
+| 6 (DC-06) | «revisa tablero X», «revisión automática», y **siempre** antes de pedir al analista que abra el tablero | `revisar_tablero.py --bi "01_bi/01_versiones/01_kiro/X"`. Con errores: corregir (modelo con el servidor; reporte con la especificación y `construir_reporte.py`) y repetir; no entregar. Explicar los avisos en lenguaje sencillo y registrarlos en el levantamiento. |
+| 5 (DC-05) | «cerrar tablero X», «terminamos» | Revisión automática sin errores (DC-06) → confirmar con el analista que el desarrollo terminó (90 %) → revisión del analista: abre, ingresa credenciales, actualiza, revisa cifras (95 %) → guardar `01_versiones\00_original\X\` → **censo `Inicial` obligatorio, sin opción de cancelarlo** (si piden omitirlo: queda en 95 % «Pendiente de censo» y no se entrega) → ofrecer validación con el dueño → README y registro al 100 %. La publicación la hace el analista. |
+
+Construcción de cada tablero (reglas 19, 20 y 21), con el tablero **cerrado** en Power BI:
+1. Modelo con el servidor `powerbi-modeling`: es-CO, compatibilidad 1606, sin sumas automáticas, «Fecha y hora
+   automáticas» apagada, `Calendario` estándar y `Fecha De Actualización`; guardarlo en `01_kiro\X\X.SemanticModel\definition`.
+2. Escribir `01_kiro\X\X - especificacion.json` y ejecutar
+   `python 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/construir_reporte.py construir --bi "01_bi/01_versiones/01_kiro/X"`.
+3. `revisar_tablero.py` (DC-06). Luego el analista abre, actualiza, revisa y guarda.
 
 Comando de la guía (desde la raíz `MCP_POWERBI`):
 `python 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/guia_creacion.py <estado|generar>`
