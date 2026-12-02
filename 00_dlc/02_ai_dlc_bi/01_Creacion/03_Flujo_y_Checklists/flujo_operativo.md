@@ -13,7 +13,8 @@ FASE 2 · LEVANTAMIENTO ..................................................... 20
   ¿De dónde vienen los datos? (Excel/CSV · DWH Athena · SQL de PSC u otra · otra)
   ¿KPIs definidos o propuestos desde la base? → aprobar
   ¿Gráficos definidos o propuestos según cada pregunta? → revisar que sean los adecuados → aprobar
-  Filtros: los da el analista; la IA propone los que existen en la fuente (guía §3) → aprobar
+  Filtro de fecha: ¿uno en jerarquía (Año → Mes → Día, por defecto) o Año, Mes y Día aparte?
+  Demás filtros: los da el analista; la IA propone los que existen en la fuente (guía §3) → aprobar
   Alcance, criterios de aceptación, reglas de negocio
 
 FASE 3 · FUENTES ........................................................... 35 %
@@ -33,7 +34,7 @@ FASE 4 · MODELO ............................................................ 55
 
 FASE 5 · PÁGINAS ........................................................... 80 %
   Power BI cerrado → la IA escribe [BI] - especificacion.json y ejecuta construir_reporte.py (regla 20)
-  Ajustes del analista → a la especificación → reconstruir (no a mano en Power BI)
+  El analista abre, actualiza y revisa SIN GUARDAR · ajustes → a la especificación → reconstruir (no a mano en Power BI)
   Header (17 §2) · segmentaciones con ancho calculado (17 §4) · KPIs y gráficos (17 §3, 18)
   (Tablero abierto solo para consultar datos reales: 19 §5)
 
@@ -44,7 +45,7 @@ FASE 6 · VALIDACIÓN TÉCNICA ................................................ 
 
 FASE 7 · REVISIÓN DEL ANALISTA ............................................. 95 %
   El analista abre en Power BI Desktop, ingresa credenciales, guarda la conexión,
-  (ModoSimulacion = false si aplica), actualiza y guarda en 01_ia
+  (ModoSimulacion = false si aplica), actualiza y GUARDA UNA SOLA VEZ en 01_ia
   Verificar esquema real · conciliar cifras · ajustes · aprobación
 
 FASE 8 · VERSIÓN Y CENSO (OBLIGATORIO, NO SE CANCELA) ..................... 100 %
@@ -61,8 +62,8 @@ FASE 8 · VERSIÓN Y CENSO (OBLIGATORIO, NO SE CANCELA) ..................... 10
 3. **Avance:** informar el porcentaje al cerrar cada fase y cuando la persona lo pregunte; nunca subirlo por estimación.
 4. **Preguntas antes que gráficos:** ningún KPI ni gráfico sin una pregunta del cliente que responda (`18_kpis_y_graficos.md`).
 5. **Origen de los datos:** preguntarlo siempre; Excel por el camino sencillo, Athena/SQL por el diccionario (`16_diccionario_datos_y_simulacion.md`). No crear objetos en la base de datos; no editar el diccionario.
-6. **Conexión:** la IA deja las consultas revisadas; el analista abre, ingresa credenciales, actualiza y guarda. Sin su confirmación la conexión no está verificada.
-7. **Construcción (19):** desde cero, sin plantillas; modelo con el servidor y reporte escrito por la IA, siempre con Power BI cerrado; el analista abre, actualiza, revisa y guarda.
+6. **Conexión:** la IA deja las consultas revisadas; en la revisión final el analista abre, ingresa credenciales, actualiza y guarda. Sin su confirmación la conexión no está verificada.
+7. **Construcción (19):** desde cero, sin plantillas; modelo con el servidor y reporte escrito por la IA, siempre con Power BI cerrado; durante el desarrollo el analista abre, actualiza y revisa **sin guardar**; guarda una sola vez, en la revisión final.
 8. **Formatos:** posiciones y tamaños de `17_diccionario_formatos.md`; la IA calcula el ancho de cada segmentación.
 9. **Aprobaciones:** no convertir propuestas de IA en requisitos ni construir lo pendiente.
 10. **Validación:** registrar pruebas y evidencia. No declarar que una prueba pasó si no fue ejecutada.

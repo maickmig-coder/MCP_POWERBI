@@ -48,7 +48,8 @@ integridad, aceptación o censo.
 - [ ] Reporte armado con `construir_reporte.py` desde `[BI] - especificacion.json` (regla 20), sin arreglos a mano.
 - [ ] Header de 156: título (x 10, 20 px por carácter), separador de 2 px donde termina el título y «Última actualización» estilo A 15 px después del separador (y 7) en todas las páginas.
 - [ ] Solo logo Nebula (x 1144); ningún otro logo.
-- [ ] Filtro de fecha primero, en jerarquía Año → Mes → Día abierta hasta el mes (17 §4.2).
+- [ ] Filtro de fecha primero, según lo que eligió el analista: jerarquía Año → Mes → Día abierta hasta el mes (por defecto) o Año, Mes y Día aparte (17 §4.2); sin filtros sueltos repetidos de Año, Mes o Día.
+- [ ] Durante el desarrollo el analista revisó sin guardar; guardó una sola vez, en la revisión final (regla 19 §2).
 - [ ] Segmentaciones oscuras de 69 de alto, radio 6, ancho 8 × L + 65 (+16 por nivel) (17 §4.1), en una fila desde x 9 y en el orden de la jerarquía.
 - [ ] Gráficos de tiempo con `Calendario[Mes Año]` («Enero 2026»).
 - [ ] Fila de KPI, botones y gráficos en las posiciones de 17 §3 (u otra composición aprobada).

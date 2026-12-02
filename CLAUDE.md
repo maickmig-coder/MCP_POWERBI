@@ -115,7 +115,7 @@ Los disparadores y el menú completo están en el archivo importado a continuaci
 Creación (`00_dlc\02_ai_dlc_bi\01_Creacion\README.md`) y seguir su orden de lectura. Las reglas comunes están en
 `00_dlc\02_ai_dlc_bi\00_Base_Compartida\`.
 
-Reglas clave (V11.4.1):
+Reglas clave (V11.4.2):
 - Solo para tableros nuevos. Si se parte de un tablero existente, detenerse: es Modificación o Depuración.
 - Pedir **dos correos**: quién trabaja y quién solicita / es dueño.
 - Crear en `02_censo\[Nombre BI]\` el `README.md` y el `[Nombre BI] - levantamiento.md`; actualizar
@@ -130,8 +130,11 @@ Reglas clave (V11.4.1):
   `RutaArchivo`, sin simulación). Athena/SQL → diccionario («consulta diccionario»), replicar la conexión si otro
   tablero ya la usa, decidir columnas, datos personales y filtros de carga (nada se hereda en silencio; el SQL de otro
   tablero no se copia con sus filtros), construir en simulación (`ModoSimulacion`, `Sim_` / `Real_` / `Src_`).
-  Fuente nueva → datos de conexión **sin contraseñas** o las columnas. La IA deja las consultas revisadas; **el
-  analista abre, ingresa credenciales, guarda la conexión, actualiza** y guarda en `01_ia`.
+  Fuente nueva → datos de conexión **sin contraseñas** o las columnas. La IA deja las consultas revisadas; **en la
+  revisión final el analista abre, ingresa credenciales, guarda la conexión, actualiza** y guarda en `01_ia`.
+- **El analista no guarda durante el desarrollo** (regla 19 §2): en cada tanda abre, actualiza y revisa sin guardar;
+  guarda una sola vez, en la revisión final. Si guardó antes, preguntar si hizo cambios a mano: si no, reconstruir con
+  `--forzar`; si sí, pasarlos primero a la especificación.
 - **Diseño V10.2** (`02_diseno_corporativo.md`) y **posiciones exactas** (`17_diccionario_formatos.md`): header
   `#323131` de 156 de alto; el separador va donde termina el título y «Última actualización» siempre pegada al
   separador; **solo logo Nebula**, sin otros logos; segmentaciones **oscuras** (`#474747`, borde `#323131`, texto blanco), alto 69, **radio 6**, ancho que la
@@ -150,8 +153,10 @@ Reglas clave (V11.4.1):
   con el servidor `powerbi-modeling` (`.mcp.json` para Claude Code, `.kiro\settings\mcp.json` para Kiro) y el reporte
   escrito por la IA en los archivos; siempre con Power BI Desktop **cerrado** mientras la IA escribe.
 - **Piezas** (`20_construccion_de_piezas.md`): el reporte lo arma `construir_reporte.py` desde
-  `[BI] - especificacion.json`; `Calendario` estándar, filtro de fecha siempre primero (Año → Mes → Día, abierto hasta
-  el mes), gráficos de tiempo por «Mes Año» («Enero 2026»), logo Nebula de alta resolución 121 × 29.
+  `[BI] - especificacion.json`; `Calendario` estándar, filtro de fecha siempre primero (por defecto en jerarquía
+  Año → Mes → Día abierta hasta el mes; en el levantamiento se pregunta si lo prefieren como Año, Mes y Día aparte;
+  no se repiten como filtros sueltos), gráficos de tiempo por «Mes Año» («Enero 2026»), logo Nebula de alta
+  resolución 121 × 29.
 - **«Fecha y hora automáticas» apagada** en todo modelo nuevo (`__PBI_TimeIntelligenceEnabled = 0`): satura el
   tablero con tablas de fecha ocultas; el `Calendario` estándar las reemplaza.
 - **Revisión automática** (`21_revision_automatica.md`): `revisar_tablero.py` antes de pedir al analista que abra
@@ -188,7 +193,7 @@ Lo que una sesión nueva (otro equipo, Claude Code en la nube o una cuenta empre
 | Servidores MCP | `.mcp.json` (Claude Code): `powerbi-modeling` (`@microsoft/powerbi-modeling-mcp@latest`) y `microsoft-learn`. Kiro: `.kiro\settings\mcp.json`. Aprobarlos al abrir el proyecto |
 | Licencia del servidor de Power BI | La acepta una persona después de leer https://go.microsoft.com/fwlink/?LinkId=2381247 y pedirlo; **la IA nunca la acepta por su cuenta**. Queda por usuario de Windows en `%LOCALAPPDATA%\Microsoft\powerbi-authoring-mcp\config.json`; luego reconectar el servidor |
 | Python | Python 3 y `pip install -r 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/requirements.txt` (`jsonschema`) |
-| Power BI Desktop | En el equipo Windows del analista: abrir, ingresar credenciales, actualizar, revisar y guardar |
+| Power BI Desktop | En el equipo Windows del analista: abrir, actualizar y revisar sin guardar durante el desarrollo; en la revisión final, ingresar credenciales, actualizar y guardar una sola vez |
 | Sin Windows ni Power BI (nube) | Se trabajan los archivos (TMDL, especificación, documentación) y los programas; el servidor de Power BI puede no estar disponible (regla 19 §6) y las pruebas en Power BI las hace el analista en su equipo |
 | Memoria de la IA | No viaja entre equipos: las preferencias del equipo están escritas en este archivo y en los README |
 | Kiro | Lee `.kiro\steering\`: `contexto-proyecto.md` (este mismo contexto general, siempre), censo, diccionario y creación. Si cambia algo de este archivo que también aplica a Kiro, actualizar `contexto-proyecto.md` |
@@ -211,7 +216,7 @@ Lo que una sesión nueva (otro equipo, Claude Code en la nube o una cuenta empre
    especificación, documentación) y se dice qué queda pendiente.
 
 Estado al 2026-12-01 (rama `main` del repositorio remoto):
-- DLC de Creación V11.4.1 listo para la primera creación real: reglas 16–21, programas `guia_creacion.py`,
+- DLC de Creación V11.4.2 listo para la primera creación real: reglas 16–21, programas `guia_creacion.py`,
   `construir_reporte.py` y `revisar_tablero.py`. La carpeta de trabajo es `01_bi\01_versiones\01_ia\[BI]\`
   (antes `01_kiro`).
 - Evidencia: «Ensayo MCP» (tablero de prueba con datos escritos a mano, aprobado por el equipo; borrado, se conserva

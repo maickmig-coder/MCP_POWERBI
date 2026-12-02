@@ -73,12 +73,15 @@ Completar lo conocido; dejar explícito `Pendiente`, `No aplica` o `Por confirma
 
 ## 6. Filtros del header (segmentaciones)
 
-El primero es siempre el filtro **Fecha** (Año → Mes → Día, abierto hasta el mes, 17 §4.2): lo pone el programa y no se
-pide. Aquí van los demás, en el orden de la jerarquía del diseño 4.2.
+Primero va siempre el filtro de fecha, que pone el programa (17 §4.2). Preguntar: **«¿Cómo quieres el filtro de fecha:
+uno solo en jerarquía (Año → Mes → Día) o tres filtros aparte (Año, Mes y Día)?»**
+- Respuesta: `Jerarquía (por defecto)` / `Año, Mes y Día aparte` — correo de quien decidió:
+
+Año, Mes y Día no se repiten como filtros sueltos. Aquí van los demás, en el orden de la jerarquía del diseño 4.2.
 
 | Orden | Filtro | Campo (Tabla[columna]) | Propuesto por | Valor más largo (medido con el tablero abierto) | Ancho calculado (17, 4.1) | Decisión |
 |---|---|---|---|---|---|---|
-| 1 | Fecha | `Calendario[Año]` → `[Mes]` → `[Día]` | Estándar (siempre) | Septiembre (10) | 175 | Fijo |
+| 1 | Fecha (jerarquía) — o Año / Mes / Día aparte | `Calendario[Año]` → `[Mes]` → `[Día]` | Estándar (siempre) | Septiembre (10) | 175 (aparte: 110 / 145 / 110) | Según respuesta |
 | 2 | | | `Analista / IA (existe en la fuente; referencia guía §3)` | | | |
 
 ## 7. Modelo semántico

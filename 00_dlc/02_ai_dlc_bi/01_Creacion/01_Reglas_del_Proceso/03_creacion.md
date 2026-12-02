@@ -21,7 +21,7 @@ Orden obligatorio (detalle en `../../00_Base_Compartida/18_kpis_y_graficos.md`):
 2. **De dónde vienen los datos** (sección 6, Paso 0).
 3. **KPIs:** preguntar literalmente **«¿Ya tienes definidos los KPIs o quieres que te proponga opciones a partir de los datos?»**. Si los da el analista, verificar que se pueden calcular con la fuente; si pide propuestas, analizar las columnas de la fuente y proponer solo lo medible (18, sección 2).
 4. **Gráficos:** preguntar **«¿Ya sabes qué gráficos quieres o te propongo según las preguntas?»**. Cada gráfico se elige por el tipo de pregunta (18, sección 3); si el analista pide uno inadecuado (ej.: circular con 15 porciones), advertirlo con la alternativa.
-5. **Filtros (segmentaciones):** los da el analista. La IA propone los que **existen en la fuente** y sirven a las preguntas, tomando como referencia los más usados en los censos (guía, sección 3). Orden según diseño 4.2.
+5. **Filtros (segmentaciones):** primero preguntar **«¿Cómo quieres el filtro de fecha: uno solo en jerarquía (Año → Mes → Día) o tres filtros aparte (Año, Mes y Día)?»**. Por defecto es la jerarquía (17 §4.2); Año, Mes y Día no se proponen además como filtros sueltos. Los demás filtros los da el analista. La IA propone los que **existen en la fuente** y sirven a las preguntas, tomando como referencia los más usados en los censos (guía, sección 3). Orden según diseño 4.2.
 6. Alcance incluido y excluido, criterios de aceptación, reglas de negocio (fechas, estados, duplicados, nulos, monedas), fuente de verdad para conciliar cifras, actualización, seguridad/RLS cuando aplique, riesgos y dependencias.
 7. Decisiones pendientes del diseño que siguen abiertas (4.17-2 colores 6–8 y 4.17-3 color de advertencia) solo si el tablero las necesita.
 
@@ -37,7 +37,7 @@ Aplicar `../../00_Base_Compartida/16_diccionario_datos_y_simulacion.md`:
 - **Consulta SQL de otro tablero:** preferir la tabla original del catálogo; nunca copiar su SQL con filtros sin revisión (Paso 3.1).
 - **Fuente o conexión nueva:** pedir datos de conexión no secretos o las columnas (Paso 6).
 
-**Reparto del trabajo:** la IA deja todas las consultas escritas y revisadas. El analista abre el tablero en Power BI Desktop, ingresa sus credenciales, guarda la conexión, actualiza y guarda el PBIP en `01_ia\[Nombre exacto BI]\`. La conexión queda verificada solo cuando el analista confirma que actualizó sin errores.
+**Reparto del trabajo:** la IA deja todas las consultas escritas y revisadas. Durante el desarrollo el analista abre, actualiza y revisa **sin guardar** (regla 19 §2). En la revisión final (fase 7) abre el tablero en Power BI Desktop, ingresa sus credenciales, guarda la conexión, actualiza y guarda el PBIP en `01_ia\[Nombre exacto BI]\` **una sola vez**. La conexión queda verificada solo cuando el analista confirma que actualizó sin errores.
 
 Nunca pedir ni escribir contraseñas, tokens ni cadenas con credenciales. La IA no crea tablas ni vistas en la base de datos; una tabla inexistente en origen es una dependencia externa. Registrar servidor, motor, base, esquema, tablas o archivo, método de conexión y frecuencia de actualización cuando se conozcan.
 
@@ -50,7 +50,7 @@ Todo tablero lleva la tabla `Fecha De Actualización` con su medida `Última Act
 ## 6. Diseño y formatos
 
 - Colores, letras y estilos: `../../00_Base_Compartida/02_diseno_corporativo.md` (V10.2).
-- Posiciones y tamaños exactos: `../../00_Base_Compartida/17_diccionario_formatos.md`. Header de 156 de alto; título con ancho por caracteres, separador donde termina el título y «Última actualización» siempre pegada al separador; solo logo Nebula (`00_fuentes\Logo_Nebula.png`, alta resolución, 121 × 29); filtro de fecha siempre primero, en jerarquía Año → Mes → Día abierta hasta el mes; segmentaciones oscuras de 69 de alto, radio 6 y ancho calculado por la IA según los caracteres del dato; cuerpo según el tablero de referencia «Cotizaciones».
+- Posiciones y tamaños exactos: `../../00_Base_Compartida/17_diccionario_formatos.md`. Header de 156 de alto; título con ancho por caracteres, separador donde termina el título y «Última actualización» siempre pegada al separador; solo logo Nebula (`00_fuentes\Logo_Nebula.png`, alta resolución, 121 × 29); filtro de fecha siempre primero, en jerarquía Año → Mes → Día abierta hasta el mes (o Año, Mes y Día aparte si el analista lo pide); segmentaciones oscuras de 69 de alto, radio 6 y ancho calculado por la IA según los caracteres del dato; cuerpo según el tablero de referencia «Cotizaciones».
 - Tema Nebula **escrito desde cero** con los colores del diseño (`good` `#4B8435`, `bad` `#B53737`), no copiado de
   otro tablero (`20_construccion_de_piezas.md` §5).
 - Si el logo no está, informar y pedirlo; no sustituirlo.
@@ -67,7 +67,7 @@ El tablero se arma **desde cero**, sin plantillas ni copias del PBIP de otro tab
   PBIR; el servidor no crea gráficos.
 - **Tablero abierto:** solo para consultar datos reales (ancho de segmentaciones, cuadre de cifras), sin cambiar nada.
 - Antes de escribir, la IA pide al analista confirmar que Power BI está cerrado; al terminar, le pide abrir,
-  actualizar, revisar y guardar.
+  actualizar y revisar **sin guardar**. Se guarda una sola vez, en la revisión final (regla 19 §2).
 
 Si el servidor no está disponible, se trabaja sobre los archivos del PBIP y se declara en el levantamiento.
 

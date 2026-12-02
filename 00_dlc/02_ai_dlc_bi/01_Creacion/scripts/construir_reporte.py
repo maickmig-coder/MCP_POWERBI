@@ -68,6 +68,14 @@ FECHA = dict(despues_separador=15, y=7, ancho=226, alto=68, x_max=909, linea_y=3
 # un «(En blanco)» bajo cada mes y se descartó).
 FILTRO_FECHA = dict(titulo="Fecha", campos=["Calendario[Año]", "Calendario[Mes]", "Calendario[Día]"], abrir_hasta=1,
                     valor_mas_largo=10)  # «Septiembre»
+# Alternativa que el analista puede pedir en el levantamiento (decisión 2026-12-02): tres filtros aparte, primeros en
+# la fila. Se pide en la especificación con "filtro_fecha": "separado" (por defecto "jerarquia").
+FILTROS_FECHA_SEPARADOS = [
+    dict(titulo="Año", campos=["Calendario[Año]"], valor_mas_largo=4),
+    dict(titulo="Mes", campos=["Calendario[Mes]"], valor_mas_largo=10),  # «Septiembre»
+    dict(titulo="Día", campos=["Calendario[Día]"], valor_mas_largo=2),
+]
+MODOS_FILTRO_FECHA = ("jerarquia", "separado")
 EJE_TIEMPO = "Calendario[Mes Año]"
 LOGO_POS = dict(x=1144, y=23, ancho=121, alto=29)  # medida de GC - Flotillas, imagen en «Ajustar» (decisión 2026-12-01)
 # Ancho = 8 × L + 65, +16 por nivel extra de jerarquía (decisión 2026-12-01: con 7 × L + 40 la lista se cortaba)
@@ -530,8 +538,8 @@ def tema():
         "maximum": DATA_COLORS[0], "center": C["linea"], "minimum": "#E8F1FD",
         "textClasses": {
             "callout": {"fontSize": 16, "fontFace": "Segoe UI", "color": C["texto"]},
-            "title": {"fontSize": 14, "fontFace": "Segoe UI Semibold", "color": C["texto"]},
-            "header": {"fontSize": 12, "fontFace": "Segoe UI Semibold", "color": C["texto"]},
+            "title": {"fontSize": 14, "fontFace": "Segoe UI", "color": C["texto"]},  # familia única (diseño 4.7);
+            "header": {"fontSize": 12, "fontFace": "Segoe UI", "color": C["texto"]},  # la negrilla la ponen las piezas
             "label": {"fontSize": 10, "fontFace": "Segoe UI", "color": C["texto"]},
         },
         "visualStyles": {
@@ -650,12 +658,18 @@ def construir(bi: Path, forzar: bool) -> list[str]:
         piezas += [v_titulo, separador(pid, x_sep), fecha_actualizacion(pid, x_fecha, medida_fecha),
                    linea_fecha(pid, x_fecha), logo(pid, "Logo_Nebula.png")]
 
+        modo_fecha = espec.get("filtro_fecha", "jerarquia")
+        if modo_fecha not in MODOS_FILTRO_FECHA:
+            raise ErrorEspecificacion(f"«filtro_fecha» debe ser {' o '.join(MODOS_FILTRO_FECHA)} (17 §4.2).")
         try:
-            cols_fecha = [modelo.columna(c) for c in FILTRO_FECHA["campos"]]
+            if modo_fecha == "jerarquia":
+                segs = [{"columnas": [modelo.columna(c) for c in FILTRO_FECHA["campos"]], "titulo": FILTRO_FECHA["titulo"],
+                         "valor_mas_largo": FILTRO_FECHA["valor_mas_largo"], "abrir_hasta": FILTRO_FECHA["abrir_hasta"]}]
+            else:
+                segs = [{"columnas": [modelo.columna(c) for c in f["campos"]], "titulo": f["titulo"],
+                         "valor_mas_largo": f["valor_mas_largo"]} for f in FILTROS_FECHA_SEPARADOS]
         except ErrorEspecificacion as e:
             raise ErrorEspecificacion(f"{e} Todo tablero lleva la tabla Calendario estándar (regla 20) para el filtro de fecha.")
-        segs = [{"columnas": cols_fecha, "titulo": FILTRO_FECHA["titulo"],
-                 "valor_mas_largo": FILTRO_FECHA["valor_mas_largo"], "abrir_hasta": FILTRO_FECHA["abrir_hasta"]}]
         for s in p.get("segmentaciones", []):
             segs.append({**s, "columnas": [modelo.columna(s["campo"])]})
         if len(segs) > SEG["max_cantidad"]:

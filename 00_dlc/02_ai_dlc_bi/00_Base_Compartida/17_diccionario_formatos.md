@@ -156,7 +156,8 @@ Centro con «Medellín Centro» (15) → **185**.
 
 ### 4.2 Filtro de fecha (siempre)
 
-Todo tablero nuevo lleva, **primero en la fila de filtros de cada página**, un filtro «Fecha» en jerarquía:
+Todo tablero nuevo lleva, **primero en la fila de filtros de cada página**, un filtro «Fecha» en jerarquía (forma por
+defecto; la alternativa está al final de esta sección):
 
 | Nivel | Columna | Se ve |
 |---|---|---|
@@ -168,6 +169,14 @@ Todo tablero nuevo lleva, **primero en la fila de filtros de cada página**, un 
 - Se descartó dejar días solo en el mes actual: Power BI mostraba «(En blanco)» bajo cada mes (ensayo 2026-12-01).
 - Ancho por 4.1 (175 con la jerarquía de 3 niveles).
 - Requiere la tabla `Calendario` estándar (regla 20 §3); sin ella el programa se detiene.
+
+**Se pregunta en el levantamiento** (decisión 2026-12-02): «¿Cómo quieres el filtro de fecha: uno solo en jerarquía
+(Año → Mes → Día) o tres filtros aparte (Año, Mes y Día)?». La jerarquía es la opción **por defecto**. Si el analista
+pide la alternativa, van **tres filtros aparte, primeros en la fila**: «Año» (110), «Mes» (145, nombre completo) y
+«Día» (110). En la especificación: `"filtro_fecha": "jerarquia"` (por defecto) o `"separado"`.
+
+En las dos formas, Año, Mes y Día ya están cubiertos: **no se proponen además como filtros sueltos**. Otro corte de
+tiempo (por ejemplo, trimestre) va como filtro adicional solo si el analista lo pide.
 
 ## 5. Tarjetas de KPI
 

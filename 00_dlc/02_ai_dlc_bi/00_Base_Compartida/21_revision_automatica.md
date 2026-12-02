@@ -29,7 +29,7 @@ esquemas de Microsoft se descargan la primera vez y quedan guardados en la carpe
 | 4 | Campos | Un visual usa una tabla, columna o medida que no existe en el modelo | 19 §4.2 |
 | 5 | Solo medidas | Un KPI o gráfico usa una suma automática de columna | 19 §3.3 |
 | 6 | Encabezado | Fondo, título (ancho por caracteres), separador, «Última actualización» con su línea o logo fuera de lugar | 17 §2 |
-| 7 | Filtros | El primero no es Fecha (Año → Mes → Día abierto hasta el mes), alguno no tiene alto 69, radio 6 o fondo `#474747`, o se salen del lienzo | 17 §4 |
+| 7 | Filtros | El filtro de fecha no es el primero en la forma elegida en la especificación (jerarquía Año → Mes → Día abierta hasta el mes, o Año, Mes y Día aparte), alguno no tiene alto 69, radio 6 o fondo `#474747`, o se salen del lienzo | 17 §4 |
 | 8 | Contraseñas y tokens | Aparece algo como `password=`, `pwd=`, `token=`, `secret=` o `api_key=` con un valor | Prohibido en el proyecto |
 | 9 | Codificación | Un archivo de texto no está en UTF-8 o tiene BOM | 04 |
 

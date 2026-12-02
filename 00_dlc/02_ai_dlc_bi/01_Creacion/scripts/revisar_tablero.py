@@ -214,6 +214,10 @@ def _lit(obj, *ruta):
 
 
 def revisar_encabezado(rep: Path, inf: Informe):
+    bi = rep.parent
+    espec = bi / f"{bi.name} - especificacion.json"
+    modo_fecha = (json.loads(espec.read_text(encoding="utf-8-sig")).get("filtro_fecha", "jerarquia")
+                  if espec.exists() else "jerarquia")
     paginas = {}
     for f, d in visuales(rep):
         paginas.setdefault(f.parents[2].name, []).append(d)
@@ -258,12 +262,19 @@ def revisar_encabezado(rep: Path, inf: Informe):
         if not segs:
             problemas.append("filtro de fecha en la fila de filtros")
         else:
-            refs = [p.get("queryRef") for p in segs[0]["visual"]["query"]["queryState"]["Values"]["projections"]]
-            esperado = [c.replace("[", ".").rstrip("]") for c in cr.FILTRO_FECHA["campos"]]
-            if refs != esperado:
-                problemas.append(f"primer filtro = Fecha en jerarquía {' → '.join(esperado)} (hay {refs})")
-            elif not segs[0]["visual"].get("expansionStates"):
-                problemas.append("filtro de fecha abierto hasta el mes")
+            ref = lambda c: c.replace("[", ".").rstrip("]")
+            refs_de = lambda s: [p.get("queryRef") for p in s["visual"]["query"]["queryState"]["Values"]["projections"]]
+            if modo_fecha == "separado":
+                esperado = [[ref(c) for c in f["campos"]] for f in cr.FILTROS_FECHA_SEPARADOS]
+                hay = [refs_de(s) for s in segs[:len(esperado)]]
+                if hay != esperado:
+                    problemas.append(f"primeros filtros = Año, Mes y Día por separado (hay {hay})")
+            else:
+                esperado = [ref(c) for c in cr.FILTRO_FECHA["campos"]]
+                if refs_de(segs[0]) != esperado:
+                    problemas.append(f"primer filtro = Fecha en jerarquía {' → '.join(esperado)} (hay {refs_de(segs[0])})")
+                elif not segs[0]["visual"].get("expansionStates"):
+                    problemas.append("filtro de fecha abierto hasta el mes")
             for s in segs:
                 p, v = s["position"], s["visual"]
                 if not _cerca(p["y"], cr.SEG["y"]) or not _cerca(p["height"], cr.SEG["alto"]):

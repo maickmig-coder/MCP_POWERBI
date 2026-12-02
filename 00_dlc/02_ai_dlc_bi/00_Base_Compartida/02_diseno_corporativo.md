@@ -109,7 +109,9 @@ Nota: esta jerarquía proviene del dominio Leads. En otros dominios se usa el or
 categoría, campaña) → **específicos** del tablero.
 
 **Filtro de fecha (siempre, decisión 2026-12-01):** primero en la fila, en jerarquía Año → Mes → Día, abierto hasta
-el mes (`17_diccionario_formatos.md` 4.2).
+el mes; si el analista lo pide en el levantamiento, Año, Mes y Día como tres filtros aparte (`17_diccionario_formatos.md`
+4.2). Por eso «Año» y «Mes» de la jerarquía de arriba y el «tiempo» del orden genérico **ya están cubiertos**: no se
+proponen como filtros sueltos; otro corte de tiempo (trimestre) va solo si el analista lo pide.
 
 Qué filtros lleva un tablero lo decide el analista. La IA propone filtros que **existan en la fuente** y sean útiles
 para las preguntas del tablero, apoyándose en los filtros más usados de los censos

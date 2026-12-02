@@ -1,6 +1,6 @@
 # AI-DLC — CREACIÓN
 
-Versión V11.4.1 (2026-12-01).
+Versión V11.4.2 (2026-12-02).
 
 ## Propósito
 Construir un BI nuevo **desde cero** que responda las preguntas del cliente, con fuentes, modelo, KPIs, gráficos,
@@ -40,8 +40,9 @@ Levantamiento aprobado
    ├─ REVISIÓN AUTOMÁTICA ─ revisar_tablero.py → [BI] - revision.md ─────────────────────── regla 21
    │            con un error no se entrega
    │
-   └─ ANALISTA ─ abre, ingresa credenciales, actualiza, revisa y guarda en 01_ia
+   └─ ANALISTA ─ en cada tanda: abre, actualiza y revisa SIN GUARDAR
                  ajustes → a la especificación → se reconstruye (no se arregla a mano en Power BI)
+                 revisión final: credenciales, conexión real, actualiza y GUARDA UNA SOLA VEZ en 01_ia
 ```
 
 Programas (desde la raíz `MCP_POWERBI`):
@@ -139,8 +140,8 @@ Diseño corporativo V10.2 (`02_diseno_corporativo.md`) y posiciones exactas del 
 - encabezado de 156 con el título, un separador de 2 px donde termina el título y la «Última actualización» con su
   línea, siempre pegada al separador;
 - solo el logo Nebula de alta resolución;
-- filtro de fecha siempre primero (Año → Mes → Día, abierto hasta el mes) y filtros oscuros de radio 6 con ancho
-  calculado por la IA;
+- filtro de fecha siempre primero (por defecto Año → Mes → Día, abierto hasta el mes; o Año, Mes y Día aparte si el
+  analista lo pide) y filtros oscuros de radio 6 con ancho calculado por la IA;
 - gráficos de tiempo por «Mes Año»;
 - cuerpo según el tablero de referencia «Cotizaciones».
 

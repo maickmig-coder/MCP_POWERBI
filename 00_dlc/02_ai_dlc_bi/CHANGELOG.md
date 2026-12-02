@@ -2,6 +2,23 @@
 
 Los cambios anteriores de cada proceso están en su `04_Control_de_Versiones/`.
 
+## V11.4.2 — 2026-12-02 · Guardado del analista, forma del filtro de fecha y lecciones del ensayo
+
+- **El analista no guarda durante el desarrollo** (regla 19 §2): en cada tanda abre, actualiza y revisa sin guardar;
+  guarda una sola vez, en la revisión final. Si guardó antes, la IA pregunta si hubo cambios a mano (sin cambios →
+  reconstruir con `--forzar`; con cambios → pasarlos primero a la especificación). Motivo: al guardar, Power BI
+  reescribe el reporte y el programa ya no puede aplicar ajustes sin forzar. Actualizado en reglas 19 y 20, reglas de
+  Creación, flujo, checklist, README, disparadores, `CLAUDE.md` y guía de Kiro.
+- **Filtro de fecha:** por defecto en jerarquía; en el levantamiento se pregunta si lo prefieren como Año, Mes y Día
+  aparte (`"filtro_fecha": "separado"`). Año, Mes y Día no se proponen además como filtros sueltos (17 §4.2, diseño
+  4.2, plantilla, reglas de Creación, disparadores). `construir_reporte.py` y `revisar_tablero.py` soportan las dos
+  formas (probadas: 0 errores y 0 avisos en cada una).
+- Tema Nebula: letra Segoe UI en todos los textos (antes «Segoe UI Semibold» en títulos y encabezados), como pide el
+  diseño 4.7.
+- Registro de lecciones aprendidas (`09`): lecciones del tablero de ensayo.
+- Sin cambio por decisión del equipo: la prueba con una fuente real será la primera creación; Modificación aún no
+  adopta las reglas 19–21.
+
 ## V11.4.1 — 2026-12-01 · Auditoría final de la documentación
 
 - Cierre de Creación: la versión `00_original` guarda, junto con el PBIP, la especificación, el registro de

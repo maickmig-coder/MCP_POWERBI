@@ -51,7 +51,7 @@ Ciclo: **Censo → Diccionario de datos → Creación / Modificación / Depuraci
 | Servidores MCP | `.kiro\settings\mcp.json`: `powerbi-modeling` (`@microsoft/powerbi-modeling-mcp@latest`), `microsoft-learn` y la documentación de AWS |
 | Licencia del servidor de Power BI | La acepta una persona después de leer https://go.microsoft.com/fwlink/?LinkId=2381247 y pedirlo; **la IA nunca la acepta por su cuenta**. Queda por usuario de Windows en `%LOCALAPPDATA%\Microsoft\powerbi-authoring-mcp\config.json`; luego reconectar el servidor o reiniciar Kiro |
 | Python | Python 3 y `pip install -r 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/requirements.txt` |
-| Power BI Desktop | En el equipo Windows del analista: abrir, ingresar credenciales, actualizar, revisar y guardar |
+| Power BI Desktop | En el equipo Windows del analista: abrir, actualizar y revisar sin guardar durante el desarrollo; en la revisión final, ingresar credenciales, actualizar y guardar una sola vez (regla 19 §2) |
 | Sin Windows ni Power BI | Se trabajan los archivos y los programas; las pruebas en Power BI las hace el analista en su equipo |
 
 ### Servidores MCP y licencia: avisar y guiar a la persona
@@ -73,7 +73,7 @@ Ciclo: **Censo → Diccionario de datos → Creación / Modificación / Depuraci
 
 ## Estado (2026-12-01)
 
-- DLC de Creación V11.4.1 listo: reglas 16–21 y programas `guia_creacion.py`, `construir_reporte.py` y
+- DLC de Creación V11.4.2 listo: reglas 16–21 y programas `guia_creacion.py`, `construir_reporte.py` y
   `revisar_tablero.py`. Carpeta de trabajo: `01_bi\01_versiones\01_ia\[BI]\` (antes `01_kiro`).
 - Evidencia: «Ensayo MCP» (tablero de prueba, aprobado por el equipo; borrado, se conserva en el historial de git,
   commit `07bf5e5`).

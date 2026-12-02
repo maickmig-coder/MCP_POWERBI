@@ -15,7 +15,7 @@ tablero. Los censos y la guía de creación son **evidencia de medidas y formato
 |---|---|---|
 | Modelo: tablas, consultas M, parámetros (`ModoSimulacion`, `RutaArchivo`), columnas, tipos, medidas, relaciones, calendario, `Fecha De Actualización` | La IA | Servidor `powerbi-modeling` |
 | Reporte: archivo `.pbip`, páginas, encabezado, segmentaciones, tarjetas, gráficos, tema, logo | La IA | Escribiendo los archivos PBIR (sección 4); el servidor **no** crea páginas ni gráficos |
-| Abrir, ingresar credenciales, guardar la conexión, actualizar, revisar y **guardar** | El analista | Power BI Desktop |
+| Abrir, actualizar y revisar en cada tanda (**sin guardar**); en la revisión final: ingresar credenciales, dejar la conexión real, actualizar y **guardar una sola vez** | El analista | Power BI Desktop |
 
 ## 2. Dos formas de trabajar
 
@@ -31,7 +31,15 @@ Reglas que nunca cambian:
   nombre del tablero); otros tableros abiertos no estorban.
 - En la forma B, la IA **no cambia el modelo** salvo que el analista lo pida. Si lo cambia, el cambio vive en
   Desktop hasta que el analista guarde (Ctrl + S); avisarlo siempre.
-- Al terminar una tanda de cambios, la IA pide al analista abrir, actualizar, revisar y guardar.
+- **El analista no guarda durante el desarrollo** (decisión 2026-12-02). Al terminar una tanda de cambios, la IA le
+  pide abrir, actualizar y revisar **sin guardar** y cerrar sin guardar. Motivo: al guardar, Power BI reescribe los
+  archivos del reporte (sube versiones y agrega datos propios) y el programa de la regla 20 ya no puede aplicar el
+  siguiente ajuste sin forzar, con riesgo de borrar cambios.
+- **Se guarda una sola vez, en la revisión final** (fase 7), después de la última construcción y de la última revisión
+  automática: el analista ingresa credenciales, deja la conexión real (`ModoSimulacion = false` si aplica), actualiza,
+  revisa cifras y guarda en `01_ia`.
+- Si el analista guardó antes de tiempo, la IA le pregunta si hizo cambios a mano: si **no**, reconstruye con
+  `--forzar`; si **sí**, primero los pasa a la especificación (o al modelo con el servidor) y después reconstruye.
 
 ## 3. Modelo con el servidor (forma A)
 

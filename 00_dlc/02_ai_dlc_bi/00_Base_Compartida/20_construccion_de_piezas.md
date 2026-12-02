@@ -18,9 +18,10 @@ usan el **mismo programa**, `01_Creacion/scripts/construir_reporte.py`, para que
    `01_ia\[Nombre exacto BI]\`, con lo aprobado en el levantamiento (sección 2).
 3. **Reporte:** con el tablero **cerrado** en Power BI, la IA ejecuta (desde la raíz `MCP_POWERBI`):
    `python 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/construir_reporte.py construir --bi "01_bi/01_versiones/01_ia/[Nombre exacto BI]"`
-4. **Revisión del analista:** abre, actualiza y revisa. Los ajustes se piden a la IA, que los pasa a la descripción y
-   vuelve a construir (paso 3). **No se arreglan a mano en Power BI**: el programa se detiene si encuentra cambios
-   que no vienen de la descripción, para no borrarlos.
+4. **Revisión del analista:** abre, actualiza y revisa **sin guardar** (regla 19 §2). Los ajustes se piden a la IA,
+   que los pasa a la descripción y vuelve a construir (paso 3). **No se arreglan a mano en Power BI**: el programa se
+   detiene si encuentra cambios que no vienen de la descripción, para no borrarlos. El analista guarda una sola vez,
+   en la revisión final, después de la última construcción.
 
 Qué hace el programa:
 - verifica que cada campo y medida exista en el modelo y que los gráficos usen medidas;
@@ -62,7 +63,7 @@ Códigos de salida (internos): 0 listo · 2 error en la descripción o en el mod
 |---|---|
 | Campos | Siempre `Tabla[Columna]` o `Tabla[Medida]`, con el nombre exacto del modelo |
 | `titulo` de la página | Texto del encabezado; si falta, se usa `nombre` |
-| `segmentaciones` | Las que aprobó el analista, en el orden de la jerarquía (diseño 4.2). **El filtro de fecha no se escribe**: el programa lo pone siempre primero (17 §4.2). `valor_mas_largo` se mide con el tablero abierto (regla 19 §5); si no se conoce, se omite y se usa la guía |
+| `segmentaciones` | Las que aprobó el analista, en el orden de la jerarquía (diseño 4.2). **El filtro de fecha no se escribe aquí**: el programa lo pone siempre primero (17 §4.2), en jerarquía o, con `"filtro_fecha": "separado"` en la raíz de la especificación, como Año, Mes y Día aparte. `valor_mas_largo` se mide con el tablero abierto (regla 19 §5); si no se conoce, se omite y se usa la guía |
 | `kpis` | Hasta 6; `color`: `neutro`, `informativo`, `positivo` o `negativo` (diseño 4.6) |
 | `botones` | Hasta 3; `pagina` debe existir en la descripción; `variante`: `menu`, `primario` o `texto` |
 | `graficos` | `tipo`: `lineas`, `barras`, `columnas`, `circular`, `anillo`, `tabla`, `matriz`. `fila` 1–2, `columna` 1–3, `columnas` 1–3 (ancho). Tabla: `columnas_tabla`; matriz: `filas_matriz` y `columnas_matriz`; opcional `serie` |
