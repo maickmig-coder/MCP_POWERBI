@@ -139,7 +139,13 @@ Reglas clave (V11.1):
 - **Cierre:** confirmar con el analista el fin del desarrollo → revisión del analista → guardar `00_original` →
   **censo `Inicial` obligatorio, sin opción de cancelarlo** → ofrecer validación con el dueño. La publicación la
   hace el analista. No declarar listo con bloqueantes, validaciones sin ejecutar o sin censo.
-- Herramienta de modelado: servidor `powerbi-modeling` (`.mcp.json` para Claude Code, `.kiro\settings\mcp.json` para Kiro).
+- **Construcción desde cero** (`19_construccion_con_mcp.md`), sin plantillas ni copias de otro tablero: el modelo
+  con el servidor `powerbi-modeling` (`.mcp.json` para Claude Code, `.kiro\settings\mcp.json` para Kiro) y el reporte
+  escrito por la IA en los archivos; siempre con Power BI Desktop **cerrado** mientras la IA escribe.
+- **Piezas** (`20_construccion_de_piezas.md`): el reporte lo arma `construir_reporte.py` desde
+  `[BI] - especificacion.json`; `Calendario` estándar, filtro de fecha siempre primero (Año → Mes → Día, abierto hasta
+  el mes), gráficos de tiempo por «Mes Año» («Enero 2026»), logo Nebula de alta resolución 121 × 29.
+- **Antes de modificar cualquier cosa, proponer el cambio y esperar la decisión del usuario.**
 
 Disparadores y menú de Creación (aplicarlos igual que Kiro):
 

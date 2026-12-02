@@ -28,12 +28,17 @@ FASE 3 · FUENTES ........................................................... 35
   Consultas escritas y revisadas por la IA
 
 FASE 4 · MODELO ............................................................ 55 %
-  Tablas, relaciones, calendario, Fecha De Actualización, medidas aprobadas
+  Power BI cerrado → servidor de Power BI: modelo desde cero (es-CO · 1606 · solo medidas)
+  Tablas, relaciones, calendario, Fecha De Actualización, medidas aprobadas → exportar a 01_kiro (19 §3)
 
 FASE 5 · PÁGINAS ........................................................... 80 %
+  Power BI cerrado → la IA escribe [BI] - especificacion.json y ejecuta construir_reporte.py (regla 20)
+  Ajustes del analista → a la especificación → reconstruir (no a mano en Power BI)
   Header (17 §2) · segmentaciones con ancho calculado (17 §4) · KPIs y gráficos (17 §3, 18)
+  (Tablero abierto solo para consultar datos reales: 19 §5)
 
 FASE 6 · VALIDACIÓN TÉCNICA ................................................ 90 %
+  Reporte validado contra el esquema oficial · campos existentes en el modelo (19 §4.3)
   Checklist integral · sin referencias rotas · UTF-8 sin BOM
   Confirmar con el analista: «¿Damos por terminado el desarrollo para revisarlo juntos?»
 
@@ -57,10 +62,11 @@ FASE 8 · VERSIÓN Y CENSO (OBLIGATORIO, NO SE CANCELA) ..................... 10
 4. **Preguntas antes que gráficos:** ningún KPI ni gráfico sin una pregunta del cliente que responda (`18_kpis_y_graficos.md`).
 5. **Origen de los datos:** preguntarlo siempre; Excel por el camino sencillo, Athena/SQL por el diccionario (`16_diccionario_datos_y_simulacion.md`). No crear objetos en la base de datos; no editar el diccionario.
 6. **Conexión:** la IA deja las consultas revisadas; el analista abre, ingresa credenciales, actualiza y guarda. Sin su confirmación la conexión no está verificada.
-7. **Formatos:** posiciones y tamaños de `17_diccionario_formatos.md`; la IA calcula el ancho de cada segmentación.
-8. **Aprobaciones:** no convertir propuestas de IA en requisitos ni construir lo pendiente.
-9. **Validación:** registrar pruebas y evidencia. No declarar que una prueba pasó si no fue ejecutada.
-10. **Cierre:** versión `00_original` + censo `Inicial` obligatorios; sin censo el tablero queda en 95 % «Pendiente de censo».
+7. **Construcción (19):** desde cero, sin plantillas; modelo con el servidor y reporte escrito por la IA, siempre con Power BI cerrado; el analista abre, actualiza, revisa y guarda.
+8. **Formatos:** posiciones y tamaños de `17_diccionario_formatos.md`; la IA calcula el ancho de cada segmentación.
+9. **Aprobaciones:** no convertir propuestas de IA en requisitos ni construir lo pendiente.
+10. **Validación:** registrar pruebas y evidencia. No declarar que una prueba pasó si no fue ejecutada.
+11. **Cierre:** versión `00_original` + censo `Inicial` obligatorios; sin censo el tablero queda en 95 % «Pendiente de censo».
 
 ## Cierre
 

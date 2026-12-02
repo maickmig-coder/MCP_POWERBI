@@ -47,6 +47,13 @@ Comando de la guía (desde la raíz `MCP_POWERBI`):
   y guarda en `01_kiro`. Nunca pedir ni guardar contraseñas, tokens ni cadenas con credenciales.
 - No copiar el SQL de otro tablero con sus filtros sin decisión del analista. No crear tablas ni vistas en la base.
 - Ninguna propuesta de la IA (KPI, gráfico, filtro) se construye sin aprobación registrada.
-- Herramienta de modelado: servidor `powerbi-modeling` (si no responde, trabajar sobre los archivos del PBIP y decirlo).
+- Construcción desde cero, sin plantillas ni copias de otro tablero (`00_Base_Compartida/19_construccion_con_mcp.md`):
+  el modelo lo haces con el servidor `powerbi-modeling` y el reporte (páginas, encabezado, filtros, gráficos, tema)
+  lo escribes en los archivos. Antes de escribir, pide al analista cerrar Power BI; al terminar, pídele abrir,
+  actualizar, revisar y guardar. Si el servidor no responde, trabaja sobre los archivos del PBIP y dilo.
+- El reporte lo escribe `construir_reporte.py` a partir de `[BI] - especificacion.json` (`20_construccion_de_piezas.md`):
+  filtro de fecha siempre primero (Año → Mes → Día), tabla `Calendario` estándar, gráficos de tiempo por «Mes Año».
+  Los ajustes del analista van a la especificación y se reconstruye; no se arreglan a mano en Power BI.
+- Antes de modificar cualquier cosa, propón el cambio y espera la decisión del analista.
 
 Al terminar cada respuesta, ofrece en una línea el siguiente paso natural o volver al menú.

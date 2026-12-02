@@ -1,0 +1,55 @@
+/// Tabla de práctica del ensayo: filas escritas a mano, sin conexión a ninguna base.
+table Sim_Ensayo
+	lineageTag: f8e5fb7d-fc14-4fcb-bcb5-de7f49766448
+
+	measure 'Total Valor' = SUM ( Sim_Ensayo[Valor] )
+		formatString: #,0
+		lineageTag: e254c97f-ca93-4b22-bf87-cc1c0062459e
+
+	measure 'Cantidad Registros' = COUNTROWS ( Sim_Ensayo )
+		formatString: #,0
+		lineageTag: a63bda34-e576-4f87-b2a4-efad7674dae3
+
+	measure 'Promedio Valor' = AVERAGE ( Sim_Ensayo[Valor] )
+		formatString: #,0.0
+		lineageTag: 84186ba4-322c-4a59-ad07-0265fea06847
+
+	column Categoria
+		dataType: string
+		lineageTag: 3abe1199-3822-4438-a7e8-7dd38e4dd782
+		summarizeBy: none
+		sourceColumn: Categoria
+
+	column Valor
+		dataType: double
+		formatString: #,0
+		lineageTag: 624d183b-1889-4836-b419-39197def5a02
+		summarizeBy: none
+		sourceColumn: Valor
+
+	column Fecha
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: d7de734d-4415-4f49-8cdc-b637e12e392c
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Centro
+		dataType: string
+		lineageTag: 48d8119b-43c7-4e38-ad00-ca7a282eb3b8
+		summarizeBy: none
+		sourceColumn: Centro
+
+	partition Sim_Ensayo = m
+		mode: import
+		source =
+				let
+				    Meses = List.Transform({0..5}, each Date.AddMonths(#date(2026, 1, 1), _)),
+				    Categorias = {{"Nuevos", 1.0, "Bogotá Norte"}, {"Usados", 0.6, "Medellín Centro"}, {"Posventa", 0.3, "Bogotá Norte"}},
+				    Filas = List.Combine(List.Transform(Meses, (m) => List.Transform(Categorias, (c) => {m, c{0}, c{2}, Number.Round(100 * c{1} * (1 + Date.Month(m) / 10))}))),
+				    Tabla = #table(type table [Fecha = date, Categoria = text, Centro = text, Valor = number], Filas)
+				in
+				    Tabla
+

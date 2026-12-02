@@ -1,0 +1,73 @@
+/// Calendario estándar (regla 20): Fecha, Año, Mes, Día, Mes Año («Enero 2026») y columnas de orden. Cubre los años completos de la tabla de hechos.
+table Calendario
+	lineageTag: 1e6114c7-e17e-4fc8-b27c-68d145cde0d0
+	dataCategory: Time
+
+	column Fecha
+		dataType: dateTime
+		isUnique
+		formatString: dd/MM/yyyy
+		lineageTag: 4058ff2d-17ec-4690-abea-7d0019c4e430
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	column Año
+		dataType: int64
+		formatString: 0
+		lineageTag: 355c272f-b0d4-4553-9cad-bfbdedf83525
+		summarizeBy: none
+		sourceColumn: [Año]
+
+	column 'Número Mes'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e98174d7-84a7-42a4-a3e8-1ca8f189be28
+		summarizeBy: none
+		sourceColumn: [Número Mes]
+
+	column Mes
+		dataType: string
+		lineageTag: 80a82130-1cec-4293-bac5-4e412a093290
+		summarizeBy: none
+		sourceColumn: [Mes]
+		sortByColumn: 'Número Mes'
+
+	column Día
+		dataType: int64
+		formatString: 0
+		lineageTag: d0a7484f-5e93-49e9-961b-757bba63fba8
+		summarizeBy: none
+		sourceColumn: [Día]
+
+	column 'Orden Mes Año'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6fff7cd8-9bc2-4c9a-9d36-8e500fced3a5
+		summarizeBy: none
+		sourceColumn: [Orden Mes Año]
+
+	column 'Mes Año'
+		dataType: string
+		lineageTag: 5b48fa7c-81c4-421e-8bb6-5e2877260b12
+		summarizeBy: none
+		sourceColumn: [Mes Año]
+		sortByColumn: 'Orden Mes Año'
+
+	partition Calendario = calculated
+		mode: import
+		source =
+				VAR _Inicio = DATE ( YEAR ( MIN ( Sim_Ensayo[Fecha] ) ), 1, 1 )
+				VAR _Fin = DATE ( YEAR ( MAX ( Sim_Ensayo[Fecha] ) ), 12, 31 )
+				RETURN
+				    ADDCOLUMNS (
+				        CALENDAR ( _Inicio, _Fin ),
+				        "Año", YEAR ( [Date] ),
+				        "Número Mes", MONTH ( [Date] ),
+				        "Mes", VAR _m = FORMAT ( [Date], "MMMM" ) RETURN UPPER ( LEFT ( _m, 1 ) ) & MID ( _m, 2, 20 ),
+				        "Día", DAY ( [Date] ),
+				        "Mes Año", VAR _m = FORMAT ( [Date], "MMMM" ) RETURN UPPER ( LEFT ( _m, 1 ) ) & MID ( _m, 2, 20 ) & " " & YEAR ( [Date] ),
+				        "Orden Mes Año", YEAR ( [Date] ) * 100 + MONTH ( [Date] )
+				    )
+

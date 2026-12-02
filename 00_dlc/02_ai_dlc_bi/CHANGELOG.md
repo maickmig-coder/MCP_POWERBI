@@ -2,6 +2,31 @@
 
 Los cambios anteriores de cada proceso están en su `04_Control_de_Versiones/`.
 
+## V11.3 — 2026-12-01 · Cada pieza del tablero y programa que arma el reporte
+
+- Nueva regla `00_Base_Compartida/20_construccion_de_piezas.md`: el reporte lo arma `01_Creacion/scripts/construir_reporte.py`
+  desde `[BI] - especificacion.json` (Kiro y Claude usan el mismo programa); tabla `Calendario` estándar; tema Nebula
+  escrito desde cero; ajustes del analista se pasan a la especificación y se reconstruye.
+- Diccionario de formatos 1.1 (aprobado por el equipo con el ensayo): título 20 px por carácter; separador rectángulo
+  de 2 px; «Última actualización» estilo A (etiqueta, línea y fecha centrada) con medida y formato `AM/PM`; logo de
+  alta resolución 121 × 29 «Ajustar»; filtros 8 × L + 65 (+16 por nivel); filtro de fecha siempre primero, Año → Mes →
+  Día abierto hasta el mes; gráficos de tiempo por «Mes Año» («Enero 2026»); 6 KPI se angostan a 178.
+- Regla 19 1.1: versiones de esquema publicadas (report 3.3.0, visualContainer 2.13.0); tablas calculadas con el
+  servidor; el programa detecta si el tablero está abierto.
+- Logo oficial reemplazado por la versión de alta resolución (320 × 71); el anterior queda como respaldo.
+- Nueva forma de trabajo: antes de modificar cualquier cosa, la IA propone y el analista decide.
+- Detalle: `01_Creacion/04_Control_de_Versiones/v11_3_piezas_y_programa.md`.
+
+## V11.2 — 2026-12-01 · Creación desde cero con el servidor de Power BI
+
+- Nueva regla `00_Base_Compartida/19_construccion_con_mcp.md`: el tablero se arma desde cero, sin plantillas. El
+  modelo se hace con el servidor `powerbi-modeling` (es-CO, compatibilidad 1606, solo medidas) y el reporte PBIR lo
+  escribe la IA (archivos mínimos y versiones de esquema). Power BI Desktop permanece cerrado mientras la IA escribe;
+  con el tablero abierto solo se consulta. El reporte se valida contra el esquema oficial.
+- Evidencia: ensayo `01_kiro\Ensayo MCP` (abrió, actualizó y guardó sin errores).
+- El tema Nebula se escribe desde cero (antes: «partir de `Tema_1_BI_Nebula`»).
+- Detalle: `01_Creacion/04_Control_de_Versiones/v11_2_construccion_mcp.md`.
+
 ## V11.1 — 2026-11-20 · Creación: formatos, origen de los datos, KPIs/gráficos, avance y censo obligatorio
 
 - Nuevos en la base: `17_diccionario_formatos.md` (posiciones exactas; «Última actualización» siempre en el mismo

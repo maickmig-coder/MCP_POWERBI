@@ -15,10 +15,14 @@ MCP_POWERBI\
 │   ├── 01_ai-dlc-censo\                  ← DLC del censo
 │   └── 02_ai_dlc_bi\
 │       ├── 00_Base_Compartida\           ← reglas comunes a los tres procesos (este archivo)
+│       │   ├── 17_diccionario_formatos.md · 18_kpis_y_graficos.md
+│       │   ├── 19_construccion_con_mcp.md    (construcción desde cero con el servidor de Power BI)
+│       │   └── 20_construccion_de_piezas.md  (cada pieza, Calendario y programa construir_reporte.py)
 │       ├── 00_fuentes\
 │       │   └── Logo_Nebula.png
 │       ├── 01_Creacion\
 │       │   ├── scripts\guia_creacion.py      (genera la guía de filtros y formatos)
+│       │   ├── scripts\construir_reporte.py  (arma el reporte desde [BI] - especificacion.json)
 │       │   ├── guia\guia-filtros-y-formatos.md (generada; no se edita a mano)
 │       │   └── kiro\steering\                (disparadores de Creación para Kiro)
 │       ├── 02_Modificacion\

@@ -35,25 +35,34 @@ integridad, aceptación o censo.
 
 ## D. Modelo (fase 4 · 55 %)
 - [ ] Granularidad, hechos/dimensiones, claves y relaciones justificadas.
-- [ ] Calendario y tabla `Fecha De Actualización` (patrón 17 §2.3).
+- [ ] `Calendario` estándar (regla 20 §3: Año, Mes, Día, Mes Año, órdenes, relación, marcada como tabla de fechas) y `Fecha De Actualización` con la medida `Última Actualización` en `AM/PM` (17 §2.3).
 - [ ] Medidas reutilizables revisadas antes de crear lógica nueva; medidas aprobadas.
 - [ ] Tipos, nulos, duplicados y relaciones validados.
 - [ ] RLS diseñada y probada cuando aplica.
+- [ ] Modelo hecho desde cero con el servidor de Power BI (Desktop cerrado): es-CO, compatibilidad 1606, nombre `Model`.
+- [ ] Columnas numéricas sin resumen automático y `discourageImplicitMeasures` activo (19 §3.3).
+- [ ] Modelo exportado a `01_kiro\[BI]\[BI].SemanticModel\definition`.
 
 ## E. Páginas y diseño (fase 5 · 80 %)
-- [ ] Header de 156: título (x 10, ancho por caracteres), separador donde termina el título y «Última actualización» 15 px después del separador (y 7) en todas las páginas.
+- [ ] Reporte armado con `construir_reporte.py` desde `[BI] - especificacion.json` (regla 20), sin arreglos a mano.
+- [ ] Header de 156: título (x 10, 20 px por carácter), separador de 2 px donde termina el título y «Última actualización» estilo A 15 px después del separador (y 7) en todas las páginas.
 - [ ] Solo logo Nebula (x 1144); ningún otro logo.
-- [ ] Segmentaciones oscuras de 69 de alto, radio 6, ancho calculado por caracteres (17 §4.1), en una fila desde x 9 y en el orden de la jerarquía.
+- [ ] Filtro de fecha primero, en jerarquía Año → Mes → Día abierta hasta el mes (17 §4.2).
+- [ ] Segmentaciones oscuras de 69 de alto, radio 6, ancho 8 × L + 65 (+16 por nivel) (17 §4.1), en una fila desde x 9 y en el orden de la jerarquía.
+- [ ] Gráficos de tiempo con `Calendario[Mes Año]` («Enero 2026»).
 - [ ] Fila de KPI, botones y gráficos en las posiciones de 17 §3 (u otra composición aprobada).
 - [ ] Circulares/anillos con porcentaje y máximo 6 porciones; barras ordenadas con valor; tiempo en orden cronológico.
 - [ ] Títulos de gráficos y filtros corresponden al contenido real.
-- [ ] Tema basado en `Tema_1_BI_Nebula` con `good` `#4B8435` y `bad` `#B53737`; dataColors en orden corporativo.
+- [ ] Tema Nebula escrito desde cero con `good` `#4B8435` y `bad` `#B53737`; dataColors en orden corporativo.
+- [ ] Cada KPI y gráfico usa una medida aprobada (ninguna suma automática de columnas).
 - [ ] Letras en pt con el número del diseño; contraste revisado.
 - [ ] Marcadores, botones, navegación e interacciones revisados; sin visuales ocultos ni objetos rotos.
 
 ## F. Validación técnica (fase 6 · 90 %)
 - [ ] Sin referencias rotas ni campos inexistentes.
 - [ ] Formato PBIP y estructura de proyecto válidos; archivos de texto en UTF-8 sin BOM cuando corresponde.
+- [ ] Cada archivo del reporte validado contra su esquema oficial de Microsoft; IDs de páginas y visuales únicos; `logicalId` nuevos (19 §4).
+- [ ] Power BI Desktop estuvo cerrado durante todas las escrituras de la IA.
 - [ ] Desarrollo confirmado como terminado con el analista.
 
 ## G. Revisión del analista (fase 7 · 95 %)

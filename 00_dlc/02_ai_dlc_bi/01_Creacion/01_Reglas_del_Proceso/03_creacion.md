@@ -45,18 +45,31 @@ Nunca pedir ni escribir contraseñas, tokens ni cadenas con credenciales. La IA 
 
 Definir con el analista la granularidad, tablas de hechos/dimensiones, claves, relaciones (cardinalidad y dirección de filtro), calendario, medidas, columnas/tablas calculadas y transformaciones. Usar estrella cuando aplique, sin imponerla si el caso pide otra estructura justificada.
 
-Todo tablero lleva la tabla `Fecha De Actualización` con el patrón de `17_diccionario_formatos.md` (2.3). Antes de crear lógica nueva, revisar si existe una medida o transformación reutilizable en los censos de otros BI; no reutilizar objetos con referencia rota o hallazgos abiertos. Validar tipos, claves, nulos, duplicados y relaciones.
+Todo tablero lleva la tabla `Fecha De Actualización` con su medida `Última Actualización` (`17_diccionario_formatos.md` 2.3) y la tabla `Calendario` estándar unida a la fecha principal de los hechos (`20_construccion_de_piezas.md` §3); los gráficos de tiempo usan `Calendario[Mes Año]` («Enero 2026»). Antes de crear lógica nueva, revisar si existe una medida o transformación reutilizable en los censos de otros BI; no reutilizar objetos con referencia rota o hallazgos abiertos. Validar tipos, claves, nulos, duplicados y relaciones.
 
 ## 6. Diseño y formatos
 
 - Colores, letras y estilos: `../../00_Base_Compartida/02_diseno_corporativo.md` (V10.2).
-- Posiciones y tamaños exactos: `../../00_Base_Compartida/17_diccionario_formatos.md`. Header de 156 de alto; título con ancho por caracteres, separador donde termina el título y «Última actualización» siempre pegada al separador; solo logo Nebula (`00_fuentes\Logo_Nebula.png`); segmentaciones oscuras de 69 de alto, radio 6 y ancho calculado por la IA según los caracteres del dato; cuerpo según el tablero de referencia «Cotizaciones».
-- Tema: partir de `Tema_1_BI_Nebula` y cambiar `good` / `bad` a `#4B8435` / `#B53737`.
+- Posiciones y tamaños exactos: `../../00_Base_Compartida/17_diccionario_formatos.md`. Header de 156 de alto; título con ancho por caracteres, separador donde termina el título y «Última actualización» siempre pegada al separador; solo logo Nebula (`00_fuentes\Logo_Nebula.png`, alta resolución, 121 × 29); filtro de fecha siempre primero, en jerarquía Año → Mes → Día abierta hasta el mes; segmentaciones oscuras de 69 de alto, radio 6 y ancho calculado por la IA según los caracteres del dato; cuerpo según el tablero de referencia «Cotizaciones».
+- Tema Nebula **escrito desde cero** con los colores del diseño (`good` `#4B8435`, `bad` `#B53737`), no copiado de
+  otro tablero (`20_construccion_de_piezas.md` §5).
 - Si el logo no está, informar y pedirlo; no sustituirlo.
+
+Cómo se arma cada pieza y el programa que escribe el reporte (`construir_reporte.py`, a partir de `[BI] - especificacion.json`): `../../00_Base_Compartida/20_construccion_de_piezas.md`.
 
 ## 7. Herramienta de modelado
 
-Kiro y Claude Code usan el servidor de modelado de Power BI (`@microsoft/powerbi-modeling-mcp`, configurado en `.kiro\settings\mcp.json` y `.mcp.json`) para crear tablas, medidas y relaciones y para consultar el modelo cuando el analista tiene el tablero abierto en Power BI Desktop (ej.: medir el largo de los valores de una segmentación). Si el servidor no está disponible, se trabaja sobre los archivos del PBIP y se declara en el levantamiento.
+El tablero se arma **desde cero**, sin plantillas ni copias del PBIP de otro tablero, según
+`../../00_Base_Compartida/19_construccion_con_mcp.md`:
+- **Modelo:** lo hace la IA con el servidor de Power BI (`powerbi-modeling`, en `.mcp.json` y `.kiro\settings\mcp.json`),
+  con Power BI Desktop **cerrado**, y lo guarda en `01_kiro` (es-CO, compatibilidad 1606, solo medidas en los gráficos).
+- **Reporte** (páginas, encabezado, segmentaciones, tarjetas, gráficos, tema, logo): lo escribe la IA en los archivos
+  PBIR; el servidor no crea gráficos.
+- **Tablero abierto:** solo para consultar datos reales (ancho de segmentaciones, cuadre de cifras), sin cambiar nada.
+- Antes de escribir, la IA pide al analista confirmar que Power BI está cerrado; al terminar, le pide abrir,
+  actualizar, revisar y guardar.
+
+Si el servidor no está disponible, se trabaja sobre los archivos del PBIP y se declara en el levantamiento.
 
 ## 8. Seguridad y operación
 
@@ -68,6 +81,8 @@ Antes de pasar a la revisión del analista:
 - sin referencias rotas, campos inexistentes ni visuales ocultos heredados;
 - cada KPI y gráfico responde a una pregunta aprobada y usa el gráfico adecuado (18);
 - header, segmentaciones y cuerpo según 17;
+- archivos del reporte validados contra el esquema oficial de Microsoft y campos existentes en el modelo (19 §4.3);
+- KPIs y gráficos con medidas, nunca con sumas automáticas de columnas (19 §3.3);
 - archivos en UTF-8 sin BOM cuando corresponda;
 - checklist `03_Flujo_y_Checklists/checklist_integral.md` completo (los puntos que no aplican, con motivo).
 

@@ -1,6 +1,6 @@
 # AI-DLC — CREACIÓN
 
-Versión V11.1 (2026-11-20).
+Versión V11.3 (2026-12-01).
 
 ## Propósito
 Construir un BI nuevo que responda las preguntas del cliente, con fuentes, modelo, KPIs, gráficos, filtros, diseño, validaciones y documentación trazables, avance en porcentaje y cierre con censo obligatorio.
@@ -22,11 +22,12 @@ Las reglas comunes están en `../00_Base_Compartida/` (una sola base para Creaci
 5. `../00_Base_Compartida/18_kpis_y_graficos.md` (preguntas del cliente, KPIs y elección de gráficos)
 6. `../00_Base_Compartida/16_diccionario_datos_y_simulacion.md` (origen de los datos; requiere el diccionario de `MCP_POWERBI\00_dlc\00_diccionario_datos` para Athena/SQL)
 7. `../00_Base_Compartida/02_diseno_corporativo.md` y `../00_Base_Compartida/17_diccionario_formatos.md`
-8. `guia/guia-filtros-y-formatos.md` (generada; regenerarla al iniciar)
-9. `../00_Base_Compartida/03_integridad_validacion.md` y `04_archivos_y_encoding.md`
-10. `../00_Base_Compartida/05_control_trazabilidad_tableros.md` y plantillas `10_plantilla_readme_tablero.md`, `11_plantilla_registro_central.md`, `12_plantilla_registro_cambio.md`
-11. `../00_Base_Compartida/15_rendimiento_y_DAX.md` cuando aplique
-12. `03_Flujo_y_Checklists/flujo_operativo.md` y `checklist_integral.md`
+8. `../00_Base_Compartida/19_construccion_con_mcp.md` (construcción desde cero: modelo con el servidor de Power BI, reporte escrito por la IA) y `20_construccion_de_piezas.md` (cada pieza, Calendario, descripción del tablero y programa `construir_reporte.py`)
+9. `guia/guia-filtros-y-formatos.md` (generada; regenerarla al iniciar)
+10. `../00_Base_Compartida/03_integridad_validacion.md` y `04_archivos_y_encoding.md`
+11. `../00_Base_Compartida/05_control_trazabilidad_tableros.md` y plantillas `10_plantilla_readme_tablero.md`, `11_plantilla_registro_central.md`, `12_plantilla_registro_cambio.md`
+12. `../00_Base_Compartida/15_rendimiento_y_DAX.md` cuando aplique
+13. `03_Flujo_y_Checklists/flujo_operativo.md` y `checklist_integral.md`
 
 ## Inicio obligatorio
 1. Confirmar que se trata de un BI nuevo.
@@ -44,6 +45,8 @@ Las reglas comunes están en `../00_Base_Compartida/` (una sola base para Creaci
 ## Reglas de bloqueo
 - No construir como creación si la solicitud realmente es modificación/depuración de un BI existente.
 - No desarrollar en `01_versiones` (ni en `00_original`); el trabajo ocurre en `01_kiro`.
+- No partir de plantillas ni copiar el PBIP de otro tablero: se arma desde cero (regla 19).
+- No escribir archivos del tablero con Power BI Desktop abierto.
 - No elegir KPIs ni gráficos sin la pregunta del cliente que responden; no construir propuestas sin aprobación.
 - No definir una conexión de Athena/SQL fuera del diccionario de datos vigente (salvo fuente nueva declarada); no copiar el SQL de otro tablero con sus filtros sin decisión.
 - No dar por verificada una conexión sin la confirmación del analista; no guardar secretos o credenciales.
@@ -56,6 +59,7 @@ Las reglas comunes están en `../00_Base_Compartida/` (una sola base para Creaci
 - `02_Plantillas/`: levantamiento.
 - `03_Flujo_y_Checklists/`: flujo por fases con avance y checklist integral (único).
 - `scripts/guia_creacion.py` y `guia/`: guía de filtros y formatos medida en los censos.
+- `scripts/construir_reporte.py`: arma el reporte desde cero a partir de `[BI] - especificacion.json` (regla 20).
 - `kiro/steering/`: disparadores para Kiro (copia instalada en `.kiro\steering\`).
 - `04_Control_de_Versiones/`: historial de auditoría y evolución.
 

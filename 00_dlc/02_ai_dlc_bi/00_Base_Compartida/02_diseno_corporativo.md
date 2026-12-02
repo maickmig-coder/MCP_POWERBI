@@ -57,7 +57,8 @@ el estándar solo sirve para detectar inconsistencias que afecten la integridad 
 ### Logo
 - Se usa **únicamente el logo Nebula**, como en el mockup corporativo.
 - Fuente oficial: `MCP_POWERBI\00_dlc\02_ai_dlc_bi\00_fuentes\Logo_Nebula.png`
-- Ubicación: parte superior derecha del header.
+- Ubicación: parte superior derecha del header, 121 × 29 en x 1144, y 23, escala «Ajustar» (`17_diccionario_formatos.md` 2.2).
+- Archivo de alta resolución (320 × 71); el de 160 × 36 se veía borroso y quedó como respaldo sin uso.
 - No agregar logos de marca (CasaToro, Motorysa u otros) en un BI nuevo (decisión del equipo, 2026-11-20: solo Nebula).
 - No sustituirlo ni moverlo de lado. Si la fuente no está disponible, informar y solicitar la fuente o autorización.
 
@@ -102,6 +103,9 @@ Reglas:
 Nota: esta jerarquía proviene del dominio Leads. En otros dominios se usa el orden genérico (4.17-5):
 **tiempo** (año, trimestre, mes) → **organización** (empresa, centro, región, asesor) → **negocio** (marca, línea,
 categoría, campaña) → **específicos** del tablero.
+
+**Filtro de fecha (siempre, decisión 2026-12-01):** primero en la fila, en jerarquía Año → Mes → Día, abierto hasta
+el mes (`17_diccionario_formatos.md` 4.2).
 
 Qué filtros lleva un tablero lo decide el analista. La IA propone filtros que **existan en la fuente** y sean útiles
 para las preguntas del tablero, apoyándose en los filtros más usados de los censos
@@ -305,14 +309,14 @@ header, título, última actualización, logo, segmentaciones, KPI, botones, ley
 
 ## 4.15 Theme JSON
 
-- Tema base corporativo: `Tema_1_BI_Nebula` (registrado en los BI existentes; ver sección «Tema» de sus censos).
-  Para un BI nuevo, reutilizar ese archivo como punto de partida y ajustar solo lo que este estándar cambie.
+- Tema corporativo: `Tema_1_BI_Nebula`. En un BI nuevo **se escribe desde cero** con los valores de este estándar
+  (lo hace el programa de la regla 20); no se copia el archivo de los BI existentes (decisión 2026-12-01).
 - Valores mínimos que debe contener el tema:
   - `dataColors` en el orden de 4.8;
   - `foreground` `#323131`, `foregroundNeutralTertiary` `#898C93`, `background` `#FFFFFF`,
     `backgroundLight` `#F6F6F5`, `tableAccent` `#B8D4F8`;
   - `good` `#4B8435`, `bad` `#B53737` (tono 700, decisión 4.17-4). El `Tema_1_BI_Nebula` de los tableros actuales
-    trae `#6ABA4B` / `#FF4E4E`: al reutilizarlo en un BI nuevo, cambiar esos dos valores;
+    trae `#6ABA4B` / `#FF4E4E`: esos valores no pasan a los BI nuevos;
   - familia tipográfica Segoe UI;
   - fondo de página `#F6F6F5`; fondo de visuales `#FFFFFF`.
 - Las capturas de "Customize theme" del material de referencia son de un tutorial externo: sus valores
