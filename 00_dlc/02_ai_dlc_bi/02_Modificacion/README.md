@@ -1,7 +1,7 @@
 # AI-DLC — MODIFICACIÓN
 
 ## Propósito
-Aplicar cambios solicitados sobre un BI existente, partiendo de un CENSO que describe el tablero final, con una copia de trabajo Kiro, ejecución limitada al alcance aprobado y cierre con una versión nueva censada.
+Aplicar cambios solicitados sobre un BI existente, partiendo de un CENSO que describe el tablero final, con una copia de trabajo de la IA (`01_ia`), ejecución limitada al alcance aprobado y cierre con una versión nueva censada.
 
 ## Uso autónomo
 Este DLC no requiere ejecutar el de Creación ni el de Depuración. Si la solicitud incluye un objetivo distinto de la modificación, registrar la necesidad y acordar un proceso separado antes de ejecutar ese alcance adicional.

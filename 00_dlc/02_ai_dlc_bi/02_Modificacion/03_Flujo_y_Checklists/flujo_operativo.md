@@ -22,5 +22,5 @@
 18. Actualizar README histórico, Registro de Cambio y registro central.
 19. Confirmar estado `Listo para entrega` solo si las validaciones requeridas se completaron; de lo contrario, dejar el estado y pendientes explícitos.
 
-## Regla de copia de trabajo Kiro
-La copia de `01_ia` es el único destino de trabajo del agente. Las versiones guardadas en `01_versiones` no se editan; al cerrar se guarda la versión nueva `NN_modificacion_<ID>` y se censa. Documentar ambas rutas en el README y en el Registro de Cambio cuando corresponda.
+## Regla de copia de trabajo de la IA (`01_ia`)
+La copia de `01_ia` es el único destino de trabajo de la IA (Kiro o Claude). Las versiones guardadas en `01_versiones` no se editan; al cerrar se guarda la versión nueva `NN_modificacion_<ID>` y se censa. Documentar ambas rutas en el README y en el Registro de Cambio cuando corresponda.
