@@ -50,5 +50,5 @@ La documentación técnica, cambios, decisiones, validaciones, alertas y pendien
 ## Rutas de trabajo y de versión
 
 El README y el registro viven en `02_censo`; los artefactos en construcción, en
-`MCP_POWERBI\01_bi\01_versiones\01_kiro\[Nombre exacto BI]\`; la versión aprobada se guarda como versión nueva en
+`MCP_POWERBI\01_bi\01_versiones\01_ia\[Nombre exacto BI]\`; la versión aprobada se guarda como versión nueva en
 `01_versiones` según `01_rutas_y_censo.md` y se censa antes de cerrar el trabajo.

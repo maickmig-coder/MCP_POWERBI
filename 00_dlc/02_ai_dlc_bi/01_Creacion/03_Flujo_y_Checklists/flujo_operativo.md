@@ -5,7 +5,7 @@ FASE 1 · INICIO ............................................................. 5
   Solicitud de BI nuevo → ¿es nuevo? (si parte de uno existente: reclasificar)
   Nombre exacto + correo de quien diseña + correo del dueño
   Crear README, levantamiento y fila en el registro central (02_censo)
-  Crear carpeta de trabajo 01_kiro\[BI]
+  Crear carpeta de trabajo 01_ia\[BI]
   Actualizar la guía de filtros y formatos (guia_creacion.py)
 
 FASE 2 · LEVANTAMIENTO ..................................................... 20 %
@@ -29,7 +29,7 @@ FASE 3 · FUENTES ........................................................... 35
 
 FASE 4 · MODELO ............................................................ 55 %
   Power BI cerrado → servidor de Power BI: modelo desde cero (es-CO · 1606 · solo medidas)
-  Tablas, relaciones, calendario, Fecha De Actualización, medidas aprobadas → exportar a 01_kiro (19 §3)
+  Tablas, relaciones, calendario, Fecha De Actualización, medidas aprobadas → exportar a 01_ia (19 §3)
 
 FASE 5 · PÁGINAS ........................................................... 80 %
   Power BI cerrado → la IA escribe [BI] - especificacion.json y ejecuta construir_reporte.py (regla 20)
@@ -44,11 +44,11 @@ FASE 6 · VALIDACIÓN TÉCNICA ................................................ 
 
 FASE 7 · REVISIÓN DEL ANALISTA ............................................. 95 %
   El analista abre en Power BI Desktop, ingresa credenciales, guarda la conexión,
-  (ModoSimulacion = false si aplica), actualiza y guarda en 01_kiro
+  (ModoSimulacion = false si aplica), actualiza y guarda en 01_ia
   Verificar esquema real · conciliar cifras · ajustes · aprobación
 
 FASE 8 · VERSIÓN Y CENSO (OBLIGATORIO, NO SE CANCELA) ..................... 100 %
-  Guardar 01_versiones\00_original\[BI]
+  Guardar 01_versiones\00_original\[BI] (PBIP + especificación, construcción y revisión)
   Censo Inicial con el DLC del censo → actualiza el diccionario
   Ofrecer validación del censo con el dueño
   README y registro central al 100 % · publicación: la hace el analista

@@ -13,7 +13,8 @@ Completar lo conocido; dejar explícito `Pendiente`, `No aplica` o `Por confirma
 - CENSO del BI: `No aplica` (BI nuevo) / `Reclasificar solicitud` si parte de un BI existente.
 - Guía de filtros y formatos usada: `guia_id`
 - Diccionario de datos usado: `diccionario_id` / `No aplica (solo Excel)`
-- Ruta de trabajo: `MCP_POWERBI\01_bi\01_versiones\01_kiro\[Nombre exacto BI]\`
+- Ruta de trabajo: `MCP_POWERBI\01_bi\01_versiones\01_ia\[Nombre exacto BI]\`
+- Especificación del reporte: `01_ia\[Nombre exacto BI]\[Nombre exacto BI] - especificacion.json` (regla 20)
 
 ## 2. Qué quiere saber el cliente
 - ¿Qué decisiones va a tomar con el tablero?
@@ -72,16 +73,21 @@ Completar lo conocido; dejar explícito `Pendiente`, `No aplica` o `Por confirma
 
 ## 6. Filtros del header (segmentaciones)
 
-| Orden | Filtro | Campo (Tabla[columna]) | Propuesto por | Ancho calculado (17, 4.1) | Decisión |
-|---|---|---|---|---|---|
-| 1 | | | `Analista / IA (existe en la fuente; referencia guía §3)` | | |
+El primero es siempre el filtro **Fecha** (Año → Mes → Día, abierto hasta el mes, 17 §4.2): lo pone el programa y no se
+pide. Aquí van los demás, en el orden de la jerarquía del diseño 4.2.
+
+| Orden | Filtro | Campo (Tabla[columna]) | Propuesto por | Valor más largo (medido con el tablero abierto) | Ancho calculado (17, 4.1) | Decisión |
+|---|---|---|---|---|---|---|
+| 1 | Fecha | `Calendario[Año]` → `[Mes]` → `[Día]` | Estándar (siempre) | Septiembre (10) | 175 | Fijo |
+| 2 | | | `Analista / IA (existe en la fuente; referencia guía §3)` | | | |
 
 ## 7. Modelo semántico
 - Granularidad de cada tabla:
 - Hechos / dimensiones / claves:
 - Relaciones (cardinalidad y dirección):
-- Calendario:
-- Tabla `Fecha De Actualización` (patrón 17, 2.3): `Sí`
+- Calendario estándar (regla 20 §3): `Sí`; columna de fecha principal de los hechos que se une a `Calendario[Fecha]`:
+- Tabla `Fecha De Actualización` con la medida `Última Actualización` en `AM/PM` (17, 2.3): `Sí`
+- «Fecha y hora automáticas» apagada (regla 19 §3.1): `Sí`
 - Medidas reutilizadas de otros censos:
 - Transformaciones Power Query/SQL:
 - Volumen aproximado:
@@ -103,9 +109,10 @@ Completar lo conocido; dejar explícito `Pendiente`, `No aplica` o `Por confirma
 | | | | | `Aprobado / Rechazado / Pendiente` | | |
 
 ## 11. Revisión y cierre
+- Revisión automática (`revisar_tablero.py`, regla 21): fecha, resultado (`0 errores`) y avisos explicados al analista:
 - Desarrollo terminado y confirmado con el analista (90 %): fecha
 - Revisión del analista: conexión verificada, cifras conciliadas, ajustes (95 %): fecha
-- Versión guardada en `01_versiones\00_original\[BI]\`:
+- Versión guardada en `01_versiones\00_original\[BI]\` (con especificación, construcción y revisión):
 - Censo `Inicial` registrado (obligatorio): census_id
 - Validación del censo con el dueño: `Hecha / Pendiente (Modificación y Depuración bloqueadas hasta hacerla)`
 - Publicación: a cargo del analista

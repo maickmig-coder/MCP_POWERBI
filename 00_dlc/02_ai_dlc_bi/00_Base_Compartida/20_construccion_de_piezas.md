@@ -1,7 +1,7 @@
 # 20. CONSTRUCCIÓN DE CADA PIEZA DEL TABLERO
 
 Versión: 1.0 (2026-12-01). Aplica a Creación y a lo nuevo que agregue Modificación.
-Evidencia: ensayo `01_kiro\Ensayo MCP` (2026-12-01). Dos páginas armadas desde cero con este procedimiento abrieron
+Evidencia: ensayo «Ensayo MCP» (borrado; se conserva en el historial de git, commit `07bf5e5`) (2026-12-01). Dos páginas armadas desde cero con este procedimiento abrieron
 y actualizaron sin errores, y el equipo aprobó cómo se veían.
 
 Esta regla dice **cómo se arma cada pieza** del tablero. Las medidas están en `17_diccionario_formatos.md`, los colores
@@ -15,9 +15,9 @@ usan el **mismo programa**, `01_Creacion/scripts/construir_reporte.py`, para que
 1. **Modelo** con el servidor de Power BI (regla 19 §3): tablas de la fuente (o de simulación), medidas aprobadas,
    `Fecha De Actualización` con su medida (17 §2.3) y `Calendario` estándar (sección 3).
 2. **Descripción del tablero:** la IA escribe `[Nombre exacto BI] - especificacion.json` en la raíz de
-   `01_kiro\[Nombre exacto BI]\`, con lo aprobado en el levantamiento (sección 2).
+   `01_ia\[Nombre exacto BI]\`, con lo aprobado en el levantamiento (sección 2).
 3. **Reporte:** con el tablero **cerrado** en Power BI, la IA ejecuta (desde la raíz `MCP_POWERBI`):
-   `python 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/construir_reporte.py construir --bi "01_bi/01_versiones/01_kiro/[Nombre exacto BI]"`
+   `python 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/construir_reporte.py construir --bi "01_bi/01_versiones/01_ia/[Nombre exacto BI]"`
 4. **Revisión del analista:** abre, actualiza y revisa. Los ajustes se piden a la IA, que los pasa a la descripción y
    vuelve a construir (paso 3). **No se arreglan a mano en Power BI**: el programa se detiene si encuentra cambios
    que no vienen de la descripción, para no borrarlos.

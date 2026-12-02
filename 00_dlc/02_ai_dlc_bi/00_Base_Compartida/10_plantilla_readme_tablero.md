@@ -22,7 +22,7 @@
 ## 2. RUTAS
 
 - Este README y el censo: `MCP_POWERBI\02_censo\[Nombre exacto BI]\`
-- Copia de trabajo: `MCP_POWERBI\01_bi\01_versiones\01_kiro\[Nombre exacto BI]\`
+- Copia de trabajo: `MCP_POWERBI\01_bi\01_versiones\01_ia\[Nombre exacto BI]\`
 - Versión entregada: `MCP_POWERBI\01_bi\01_versiones\[versión]\[Nombre exacto BI]\` (`00_original` en Creación;
   `NN_<proceso>_<ID>` en Modificación y Depuración)
 

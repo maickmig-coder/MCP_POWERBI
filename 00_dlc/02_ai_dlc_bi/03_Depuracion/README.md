@@ -21,7 +21,7 @@ Las reglas comunes están en `../00_Base_Compartida/` (una sola base para Creaci
 2. Registrar únicamente el correo de quien trabaja/modifica y el correo de quien solicita/es dueño.
 3. Abrir el README del tablero en `MCP_POWERBI\02_censo\[Nombre exacto BI]\README.md` y actualizar `MCP_POWERBI\02_censo\REGISTRO_CONTROL_TABLEROS.md`; no crear historial paralelo.
 4. **Puerta del censo:** `censo.py vigencia` debe responder **VIGENTE** y **APTO**. Si no, bloquear según `01_rutas_y_censo.md`.
-5. Preparar la copia de trabajo en `MCP_POWERBI\01_bi\01_versiones\01_kiro\[Nombre exacto BI]` desde la última versión guardada. El agente nunca trabaja dentro de `01_versiones`.
+5. Preparar la copia de trabajo en `MCP_POWERBI\01_bi\01_versiones\01_ia\[Nombre exacto BI]` desde la última versión guardada. El agente nunca trabaja dentro de `01_versiones`.
 6. Capturar línea base, dependencias, riesgos, pruebas y rollback.
 7. Detectar y documentar; proponer; obtener decisión del analista; ejecutar solo acciones aprobadas.
 8. Comparar antes/después, guardar la versión nueva `01_versiones\NN_depuracion_<ID>\[Nombre exacto BI]\` y censarla (tipo `Actualización`, `--origen "DLC de depuración <ID>"`).
@@ -40,7 +40,7 @@ La V9.5 incorpora un protocolo obligatorio para evitar eliminaciones accidentale
 
 ## Bloqueos y límites
 - Censo vigente y validado obligatorio (`vigencia` = VIGENTE y APTO).
-- Trabajo exclusivamente en `01_kiro`; las versiones guardadas no se editan.
+- Trabajo exclusivamente en `01_ia`; las versiones guardadas no se editan.
 - No eliminar ni modificar automáticamente elementos por parecer no usados.
 - No agregar fuentes, tablas, columnas de origen, páginas ni visuales (eso es Modificación).
 - No ejecutar propuestas rechazadas o pendientes.

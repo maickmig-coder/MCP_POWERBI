@@ -70,7 +70,7 @@ la ruta o, si es intencional, se usa `--sin-catalogo`.
 ### Censos que no describen el tablero final
 
 Al actualizar, cada censo se revisa con el mismo control que usa `censo.py vigencia` (última versión guardada en
-`01_versiones` y misma huella del PBIP; la copia de trabajo `01_kiro` no cuenta). Si un censo ya no describe el
+`01_versiones` y misma huella del PBIP; la copia de trabajo `01_ia` no cuenta). Si un censo ya no describe el
 tablero final (por ejemplo, se guardó una versión nueva sin censar), el diccionario lo marca «⚠ NO describe el
 tablero final» y muestra un aviso: sus fuentes pueden estar desactualizadas hasta que se vuelva a censar. `estado`
 detecta ese cambio aunque el censo no se haya tocado.

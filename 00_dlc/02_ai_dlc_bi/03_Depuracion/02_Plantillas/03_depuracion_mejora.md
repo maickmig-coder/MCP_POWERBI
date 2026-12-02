@@ -11,7 +11,7 @@
 - Criterios de aceptación:
 - Versión/referencia analizada:
 - Última versión guardada (ruta en `01_versiones`) y census_id de partida:
-- Ruta de la copia de trabajo (`01_kiro`):
+- Ruta de la copia de trabajo (`01_ia`):
 - README histórico actualizado: Sí / No
 - Registro central actualizado: Sí / No
 

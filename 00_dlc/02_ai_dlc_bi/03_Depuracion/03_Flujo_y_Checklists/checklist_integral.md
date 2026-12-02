@@ -10,7 +10,7 @@ Este checklist es específico de Depuración. Para los controles transversales d
 - [ ] `censo.py vigencia` = VIGENTE (describe el tablero final) y APTO (validado por el dueño).
 - [ ] Si no, estado `BLOQUEADO — CENSO REQUERIDO / DESACTUALIZADO / SIN VALIDAR` y ningún cambio ejecutado.
 - [ ] Ninguna versión guardada en `01_versiones` fue editada.
-- [ ] Copia de trabajo preparada en `01_kiro` desde la última versión guardada.
+- [ ] Copia de trabajo preparada en `01_ia` desde la última versión guardada.
 - [ ] Alcance, exclusiones, criterios de aceptación, riesgo y rollback documentados.
 
 ## 2. Línea base y evidencia

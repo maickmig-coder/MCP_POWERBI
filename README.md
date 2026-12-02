@@ -14,7 +14,7 @@ MCP_POWERBI/
 ├── diccionario-datos.md            ← catálogo de Athena (copia del repositorio nbp033-ingenieria-inversa-tableros)
 ├── .kiro/
 │   ├── settings/mcp.json           ← servidores MCP de Kiro (Power BI, documentación de AWS y Microsoft)
-│   └── steering/                   ← guías instaladas para Kiro (censo, diccionario y creación)
+│   └── steering/                   ← guías de Kiro: contexto-proyecto.md (equivale a CLAUDE.md), censo, diccionario y creación
 ├── 00_dlc/                         ← metodología AI-DLC
 │   ├── 00_diccionario_datos/       ← DLC del diccionario de datos + diccionario generado
 │   ├── 01_ai-dlc-censo/            ← DLC del censo (radiografía de un tablero, sin modificarlo)
@@ -27,7 +27,7 @@ MCP_POWERBI/
 ├── 01_bi/01_versiones/             ← versiones guardadas de cada tablero (no se editan)
 │   ├── 00_original/<BI>/           ← primera versión aprobada
 │   ├── NN_<proceso>_<ID>/<BI>/     ← versiones siguientes (01_modificacion_MOD-001…)
-│   └── 01_kiro/<BI>/               ← copia de trabajo del agente (no es una versión)
+│   └── 01_ia/<BI>/               ← copia de trabajo del agente (no es una versión)
 └── 02_censo/
     ├── REGISTRO_CONTROL_TABLEROS.md  ← quién trabaja cada tablero y en qué estado está
     └── <BI>/                         ← censo vigente, cambios, historial y README del tablero
@@ -50,7 +50,7 @@ Censo  ──►  Diccionario de datos  ──►  Creación / Modificación / D
 ## Principios
 
 - Toda afirmación lleva certeza: **Encontrado**, **Inferido** o **Desconocido**; no se inventan fuentes, tipos ni reglas.
-- Se trabaja en la copia `01_kiro`; las versiones guardadas no se editan. Cada trabajo termina en una versión nueva censada.
+- Se trabaja en la copia `01_ia`; las versiones guardadas no se editan. Cada trabajo termina en una versión nueva censada.
 - Nada se elimina de un tablero sin la aprobación registrada del dueño; el censo solo lista candidatos.
 - Las propuestas de la IA no se aplican sin aprobación del analista: antes de modificar cualquier cosa, la IA propone y el analista decide.
 - Control de personas: solo dos correos (quien trabaja y quien solicita/es dueño).

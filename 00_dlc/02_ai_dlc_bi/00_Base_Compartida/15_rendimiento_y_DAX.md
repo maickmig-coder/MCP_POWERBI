@@ -1,4 +1,4 @@
-# 9. RENDIMIENTO, DAX Y OPTIMIZACIÓN
+# 15. RENDIMIENTO, DAX Y OPTIMIZACIÓN
 
 ## Cadena de optimización
 

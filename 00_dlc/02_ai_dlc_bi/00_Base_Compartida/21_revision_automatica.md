@@ -11,10 +11,10 @@ error, el tablero no se entrega**: se corrige (modelo con el servidor, reporte c
 Desde la raíz `MCP_POWERBI` (solo lee el tablero; no cambia nada y no importa si Power BI está abierto):
 
 ```bash
-python 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/revisar_tablero.py --bi "01_bi/01_versiones/01_kiro/[Nombre exacto BI]"
+python 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/revisar_tablero.py --bi "01_bi/01_versiones/01_ia/[Nombre exacto BI]"
 ```
 
-Deja el informe en `01_kiro\[Nombre exacto BI]\[Nombre exacto BI] - revision.md`.
+Deja el informe en `01_ia\[Nombre exacto BI]\[Nombre exacto BI] - revision.md`.
 Códigos de salida (internos): 0 sin errores · 1 hay errores, no se entrega · 2 error de uso.
 Requisito: `pip install -r 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/requirements.txt` (paquete `jsonschema`). Los
 esquemas de Microsoft se descargan la primera vez y quedan guardados en la carpeta temporal del equipo.

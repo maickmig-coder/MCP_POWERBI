@@ -37,12 +37,12 @@ def huella(pbip: Path) -> tuple[str, int]:
 
 
 # Carpetas de 01_versiones que son trabajo en curso, no versiones guardadas del tablero (no cuentan para la vigencia)
-CARPETAS_TRABAJO = {"01_kiro"}
+CARPETAS_TRABAJO = {"01_ia", "01_kiro"}  # 01_ia desde 2026-12-01; 01_kiro, nombre anterior
 
 
 def versiones_guardadas(versiones: Path, bi: str) -> list[str]:
     """Versiones guardadas del tablero, de la más antigua a la más reciente (orden por nombre: 00_, 01_, 02_…).
-    Excluye las copias de trabajo (01_kiro)."""
+    Excluye las copias de trabajo (01_ia; antes 01_kiro)."""
     if not versiones.is_dir():
         return []
     return sorted(d.name for d in versiones.iterdir()

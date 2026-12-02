@@ -1,5 +1,12 @@
 # CHANGELOG — AI-DLC-CENSO
 
+## Ajuste 2026-12-01 (sin cambio de versión del ritual)
+
+- La copia de trabajo de los DLC de tableros se llama ahora `01_versiones\01_ia\` (antes `01_kiro`).
+  `censo_versiones.py` reconoce las dos (`CARPETAS_TRABAJO = {"01_ia", "01_kiro"}`), y el texto de R53/R54 y el
+  README del diccionario hablan de `01_ia`. No cambia cómo se censa ni los censos existentes; el ritual sigue en
+  v2.3.14. El resto del DLC del censo se revisará cuando se trabaje ese DLC.
+
 ## v2.3.14 — 2026-11-24
 
 En el tercer censo de GC - Usados hecho por Kiro, el contenido fue correcto pero se perdieron puntos que el anterior sí

@@ -1,4 +1,0 @@
-relationship Sim_Ensayo_Fecha_Calendario_Fecha
-	fromColumn: Sim_Ensayo.Fecha
-	toColumn: Calendario.Fecha
-

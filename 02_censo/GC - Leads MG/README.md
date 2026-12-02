@@ -23,7 +23,7 @@
 ## 2. RUTAS
 
 - Este README y el censo: `MCP_POWERBI\02_censo\GC - Leads MG\` (`GC - Leads MG - censo.md`, `GC - Leads MG - cambios.md`, `historial-censos.md`, `revisiones-censo.md`)
-- Copia de trabajo: `MCP_POWERBI\01_bi\01_versiones\01_kiro\GC - Leads MG\` (se prepara al iniciar una Modificación o Depuración)
+- Copia de trabajo: `MCP_POWERBI\01_bi\01_versiones\01_ia\GC - Leads MG\` (se prepara al iniciar una Modificación o Depuración)
 - Versión vigente: `MCP_POWERBI\01_bi\01_versiones\00_original\GC - Leads MG\`
 
 ## 3. OBJETIVO DEL TRABAJO ACTUAL

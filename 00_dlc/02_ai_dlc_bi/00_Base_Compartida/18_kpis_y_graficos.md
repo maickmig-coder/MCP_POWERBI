@@ -58,7 +58,7 @@ la IA revisa que cada uno sea el adecuado para su pregunta y, si no lo es, lo ad
 |---|---|---|
 | ¿Cuánto es? (un valor) | **Tarjeta** (fila de KPI) | Valor grande; color por significado (diseño 4.6) |
 | ¿Cómo va contra la meta? | **Tarjeta con objetivo** o medidor | Real, meta y % de cumplimiento |
-| ¿Cómo evoluciona en el tiempo? | **Líneas** | Eje de fecha en orden cronológico (no alfabético); etiquetas de valor si hay 12 puntos o menos |
+| ¿Cómo evoluciona en el tiempo? | **Líneas** | Eje `Calendario[Mes Año]` («Enero 2026»), en orden cronológico (no alfabético) y nunca la fecha suelta (`20_construccion_de_piezas.md` §3); etiquetas de valor si hay 12 puntos o menos |
 | ¿Qué parte del total es cada uno? (participación, distribución, **cuartiles**, rangos, segmentos) | **Circular (pie)** o **anillo (donut)** | Etiquetas con **categoría y porcentaje**; máximo 6 porciones (el resto se agrupa en «Otros»); de mayor a menor |
 | ¿Quién está primero? (ranking, comparar muchas categorías) | **Barras horizontales** | Ordenadas de mayor a menor, etiquetas de valor, top 10 con desplazamiento si hay más |
 | ¿Cómo se comparan pocas categorías en el tiempo? | **Columnas agrupadas** | Máximo 4 series |

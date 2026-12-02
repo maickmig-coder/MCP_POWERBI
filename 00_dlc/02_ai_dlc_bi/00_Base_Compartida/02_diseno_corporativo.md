@@ -1,4 +1,6 @@
-# 4. DISEÑO CORPORATIVO
+# 02. DISEÑO CORPORATIVO
+
+> Las secciones conservan su numeración 4.x (4.1 Header, 4.2 Segmentaciones… 4.17), que es la que citan las demás reglas (por ejemplo «diseño 4.2»).
 
 Versión del estándar: V10.2 (decisiones del 2026-11-09 y del 2026-11-20).
 Las medidas de posición y tamaño están en px del lienzo; los tamaños de letra se aplican en **pt con el mismo número**
@@ -43,15 +45,17 @@ el estándar solo sirve para detectar inconsistencias que afecten la integridad 
 - Debe identificar claramente BI, módulo o sección.
 
 ### Separador
-- Forma: línea vertical, remate plano.
-- Borde: `#FFFFFF`.
+- Forma: rectángulo blanco (`#FFFFFF`) de 2 × 55, sin borde ni fondo (`17_diccionario_formatos.md`, 2). La «línea»
+  vertical girada de Power BI se descartó: se veía gruesa y con un bloque gris (ensayo 2026-12-01).
 - Ubicación: limitado a donde termina el título (5 px después), entre el título y el bloque de última actualización.
 
-### Última actualización (dos líneas)
-- Etiqueta "Última actualización:": Segoe UI regular, 10 px, `#FFFFFF`.
-- Valor (fecha y hora): Segoe UI negrilla, 12 px, `#FFFFFF`.
+### Última actualización (estilo A)
+- Etiqueta "Última actualización:": Segoe UI regular, 10 px, `#FFFFFF`, a la izquierda.
+- Línea blanca delgada (226 × 1) debajo de la etiqueta.
+- Valor (fecha y hora): Segoe UI negrilla, 12 px, `#FFFFFF`, centrado; formato `dd/MM/yyyy hh:mm:ss AM/PM`
+  (se ve «01/12/2026 05:03:14 p. m.»).
 - Bloque: alto 68, ancho 226, en y 7, siempre 15 px después del separador.
-- El valor proviene de la tabla auxiliar `Fecha De Actualización`
+- El valor es la medida `Última Actualización` de la tabla auxiliar `Fecha De Actualización`
   (`DateTimeZone.SwitchZone(DateTimeZone.LocalNow(), -5, 0)`; patrón completo en `17_diccionario_formatos.md`, 2.3).
 
 ### Logo

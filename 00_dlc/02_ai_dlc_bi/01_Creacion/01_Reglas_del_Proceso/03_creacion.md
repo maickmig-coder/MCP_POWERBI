@@ -9,7 +9,7 @@ Aplicar este proceso solo cuando se construya un BI nuevo. Si se parte de un BI 
 1. Confirmar que es un BI nuevo y su nombre exacto.
 2. Pedir únicamente el correo de quien trabaja/diseña y el correo de quien solicita/es dueño. Guardarlos en el README y en el registro central. No pedir nombre, cargo, teléfono ni otros datos personales.
 3. Crear `MCP_POWERBI\02_censo\[Nombre exacto BI]\` con su `README.md` y su `[Nombre exacto BI] - levantamiento.md` (plantilla `02_Plantillas/01_levantamiento_creacion.md`); actualizar `02_censo\REGISTRO_CONTROL_TABLEROS.md`.
-4. Crear la carpeta de trabajo `MCP_POWERBI\01_bi\01_versiones\01_kiro\[Nombre exacto BI]\`. Todo se construye ahí.
+4. Crear la carpeta de trabajo `MCP_POWERBI\01_bi\01_versiones\01_ia\[Nombre exacto BI]\`. Todo se construye ahí.
 5. Actualizar la guía de filtros y formatos (`guia_creacion.py estado`; si no está `AL_DIA`, `generar`).
 6. Informar el avance: **5 %** (sección 11).
 
@@ -37,7 +37,7 @@ Aplicar `../../00_Base_Compartida/16_diccionario_datos_y_simulacion.md`:
 - **Consulta SQL de otro tablero:** preferir la tabla original del catálogo; nunca copiar su SQL con filtros sin revisión (Paso 3.1).
 - **Fuente o conexión nueva:** pedir datos de conexión no secretos o las columnas (Paso 6).
 
-**Reparto del trabajo:** la IA deja todas las consultas escritas y revisadas. El analista abre el tablero en Power BI Desktop, ingresa sus credenciales, guarda la conexión, actualiza y guarda el PBIP en `01_kiro\[Nombre exacto BI]\`. La conexión queda verificada solo cuando el analista confirma que actualizó sin errores.
+**Reparto del trabajo:** la IA deja todas las consultas escritas y revisadas. El analista abre el tablero en Power BI Desktop, ingresa sus credenciales, guarda la conexión, actualiza y guarda el PBIP en `01_ia\[Nombre exacto BI]\`. La conexión queda verificada solo cuando el analista confirma que actualizó sin errores.
 
 Nunca pedir ni escribir contraseñas, tokens ni cadenas con credenciales. La IA no crea tablas ni vistas en la base de datos; una tabla inexistente en origen es una dependencia externa. Registrar servidor, motor, base, esquema, tablas o archivo, método de conexión y frecuencia de actualización cuando se conozcan.
 
@@ -62,7 +62,7 @@ Cómo se arma cada pieza y el programa que escribe el reporte (`construir_report
 El tablero se arma **desde cero**, sin plantillas ni copias del PBIP de otro tablero, según
 `../../00_Base_Compartida/19_construccion_con_mcp.md`:
 - **Modelo:** lo hace la IA con el servidor de Power BI (`powerbi-modeling`, en `.mcp.json` y `.kiro\settings\mcp.json`),
-  con Power BI Desktop **cerrado**, y lo guarda en `01_kiro` (es-CO, compatibilidad 1606, solo medidas en los gráficos).
+  con Power BI Desktop **cerrado**, y lo guarda en `01_ia` (es-CO, compatibilidad 1606, solo medidas en los gráficos).
 - **Reporte** (páginas, encabezado, segmentaciones, tarjetas, gráficos, tema, logo): lo escribe la IA en los archivos
   PBIR; el servidor no crea gráficos.
 - **Tablero abierto:** solo para consultar datos reales (ancho de segmentaciones, cuadre de cifras), sin cambiar nada.
@@ -91,8 +91,8 @@ Con el analista (tablero abierto y actualizado): conciliar KPIs y totales con la
 ## 10. Cierre: versión y censo obligatorio
 
 1. Al terminar el desarrollo (90 %), la IA **confirma con el analista** que el tablero está terminado: «¿Damos por terminado el desarrollo para revisarlo juntos?».
-2. Revisión del analista (abre, actualiza, revisa cifras y diseño). Los ajustes se hacen en `01_kiro`. Con su aprobación: 95 %.
-3. Guardar la versión base en `01_versiones\00_original\[Nombre exacto BI]\` (copia del PBIP aprobado, sin `.pbi\localSettings.json` ni `cache.abf`).
+2. Revisión del analista (abre, actualiza, revisa cifras y diseño). Los ajustes se hacen en `01_ia`. Con su aprobación: 95 %.
+3. Guardar la versión base en `01_versiones\00_original\[Nombre exacto BI]\` (copia del PBIP aprobado, sin `.pbi\localSettings.json` ni `cache.abf`). Se guardan **junto con el PBIP** los archivos de trabajo de la IA, como documentación de cómo se armó el tablero (decisión 2026-12-01): `[BI] - especificacion.json`, `[BI] - construccion.json` y `[BI] - revision.md` (la última revisión automática, sin errores). El censo los cuenta como parte de la versión.
 4. **Censar esa versión es obligatorio y no se puede cancelar ni posponer**: se ejecuta en seguida con el DLC del censo (tipo `Inicial`, los mismos dos correos). Si el analista pide omitirlo, la IA explica que el tablero queda en 95 % «Pendiente de censo», no se entrega y no puede modificarse ni depurarse después. Al registrarse, el censo lleva las fuentes al diccionario de datos.
 5. Si quien censa no es el dueño, el censo queda «pendiente de validación». La IA ofrece de inmediato la validación con el dueño (`iniciar-validacion` + `guia-validacion`); si no se hace en ese momento, se registra como pendiente en el README con la advertencia de que Modificación y Depuración quedarán bloqueadas hasta validarlo.
 6. Actualizar README (census_id de cierre, versión entregada, 100 %) y registro central. Publicación: a cargo del analista.
@@ -105,7 +105,7 @@ Kiro (o Claude) informa el avance al terminar cada fase y cuando la persona preg
 
 | Fase | Qué queda hecho | Avance |
 |---:|---|---:|
-| 1 | Inicio: BI nuevo confirmado, correos, README, levantamiento creado, registro central, carpeta `01_kiro`, guía al día | 5 % |
+| 1 | Inicio: BI nuevo confirmado, correos, README, levantamiento creado, registro central, carpeta `01_ia`, guía al día | 5 % |
 | 2 | Levantamiento aprobado: preguntas, KPIs, gráficos, filtros, alcance y criterios de aceptación | 20 % |
 | 3 | Fuentes: origen definido, columnas y filtros de carga decididos, consultas escritas y revisadas | 35 % |
 | 4 | Modelo: tablas, relaciones, calendario, `Fecha De Actualización` y medidas aprobadas | 55 % |

@@ -111,7 +111,7 @@ Que los archivos JSON sean válidos o que no haya referencias rotas no demuestra
 
 ## 9. Ejecución por etapas y reversibilidad
 
-Trabajar en la copia `01_kiro`, nunca en una versión guardada de `01_versiones`. Aplicar cambios en grupos pequeños y rastreables:
+Trabajar en la copia `01_ia`, nunca en una versión guardada de `01_versiones`. Aplicar cambios en grupos pequeños y rastreables:
 
 1. guardar inventario/línea base;
 2. validar lista de acciones aprobadas;

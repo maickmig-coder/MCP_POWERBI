@@ -9,7 +9,7 @@ No usa plantillas ni copia archivos de otros tableros. El modelo (tablas, medida
 (regla 19); este programa solo verifica que los campos que pide la especificación existan en el modelo.
 
 Uso (desde la raíz MCP_POWERBI):
-    python 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/construir_reporte.py construir --bi "01_bi/01_versiones/01_kiro/[BI]"
+    python 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/construir_reporte.py construir --bi "01_bi/01_versiones/01_ia/[BI]"
 
 Códigos de salida: 0 ok · 2 error de uso o de la especificación · 3 Power BI Desktop abierto ·
 4 el reporte tiene cambios hechos fuera de la especificación (se detiene para no borrarlos).
@@ -709,14 +709,14 @@ def main(argv=None) -> int:
     ap =argparse.ArgumentParser(description="Construye desde cero el reporte PBIR de un tablero nuevo (regla 20).")
     sub = ap.add_subparsers(dest="comando", required=True)
     c = sub.add_parser("construir")
-    c.add_argument("--bi", required=True, help="Carpeta de trabajo: 01_bi/01_versiones/01_kiro/[Nombre exacto BI]")
+    c.add_argument("--bi", required=True, help="Carpeta de trabajo: 01_bi/01_versiones/01_ia/[Nombre exacto BI]")
     c.add_argument("--forzar", action="store_true", help="Reconstruir aunque el reporte tenga cambios hechos fuera")
     a = ap.parse_args(argv)
     bi = Path(a.bi)
     if not bi.is_absolute():
         bi = (Path.cwd() / bi).resolve()
-    if "01_kiro" not in bi.parts:
-        print("ERROR: solo se construye en la carpeta de trabajo 01_kiro (nunca en una versión guardada).")
+    if "01_ia" not in bi.parts:
+        print("ERROR: solo se construye en la carpeta de trabajo 01_ia (nunca en una versión guardada).")
         return 2
     if desktop_abierto(bi.name):
         print(f"DETENIDO: «{bi.name}» está abierto en Power BI Desktop. Ciérralo antes de que la IA escriba archivos (regla 19 §2).")

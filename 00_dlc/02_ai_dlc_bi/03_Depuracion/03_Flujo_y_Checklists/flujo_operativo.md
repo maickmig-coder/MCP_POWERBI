@@ -13,7 +13,7 @@ Buscar CENSO en MCP_POWERBI\02_censo
   ↓
 Verificar censo con vigencia (VIGENTE y APTO) y tomar la última versión guardada
   ↓
-Preparar copia de trabajo en 01_kiro
+Preparar copia de trabajo en 01_ia
   ↓
 Capturar línea base y evidencia
   ↓
@@ -31,9 +31,9 @@ Clasificar hallazgos + causa + impacto + riesgo + beneficio esperado
   ↓
 Proponer acciones y rollback; obtener decisión del analista
   ├─ Rechazado/Pendiente → documentar; no ejecutar
-  └─ Aprobado → ejecutar solo la acción aprobada sobre 01_kiro
+  └─ Aprobado → ejecutar solo la acción aprobada sobre 01_ia
   ↓
-Ejecutar por etapas en 01_kiro; validar tras cada grupo
+Ejecutar por etapas en 01_ia; validar tras cada grupo
   ↓
 Comparar inventarios antes/después por ID y página; conciliar toda diferencia
   ↓
@@ -50,7 +50,7 @@ Listo para entrega si no quedan bloqueantes
 
 ## Reglas de ejecución
 1. Las versiones guardadas en `01_versiones` son de solo referencia; no editarlas. Al cerrar, guardar la versión nueva `NN_depuracion_<ID>` y censarla.
-2. La copia de trabajo se ubica en `MCP_POWERBI\01_bi\01_versiones\01_kiro\[Nombre exacto BI]`.
+2. La copia de trabajo se ubica en `MCP_POWERBI\01_bi\01_versiones\01_ia\[Nombre exacto BI]`.
 3. El CENSO es requisito bloqueante para cualquier depuración de BI existente.
 4. El CENSO describe estado actual; no constituye aprobación de cambios.
 5. No eliminar ni reemplazar campos, medidas, consultas o visuales sin aprobación explícita.

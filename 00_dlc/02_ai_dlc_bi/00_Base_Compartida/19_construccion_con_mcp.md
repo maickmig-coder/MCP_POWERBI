@@ -1,7 +1,7 @@
 # 19. CONSTRUCCIÓN CON EL SERVIDOR DE POWER BI (MCP) — DESDE CERO
 
 Versión: 1.2 (2026-12-01). Aplica a Creación y a todo lo nuevo que agregue Modificación.
-Evidencia: ensayo `01_kiro\Ensayo MCP` (2026-12-01). El tablero se armó desde cero: el modelo con el servidor y el
+Evidencia: ensayo «Ensayo MCP» (borrado; se conserva en el historial de git, commit `07bf5e5`) (2026-12-01). El tablero se armó desde cero: el modelo con el servidor y el
 reporte escrito por la IA. Abrió, actualizó y guardó en Power BI Desktop sin errores.
 
 **Regla base: Kiro y Claude arman el tablero desde cero.** No se parte de plantillas ni se copia el PBIP de otro
@@ -51,9 +51,9 @@ Reglas que nunca cambian:
    una columna se borra la tabla y se vuelve a crear. Siguen la regla 16: simulación con `Sim_` / `Real_`
    / `Src_` y `ModoSimulacion`, o el camino sencillo de Excel.
 5. `database_operations ExportToTmdlFolder` →
-   `01_kiro\[Nombre exacto BI]\[Nombre exacto BI].SemanticModel\definition`.
+   `01_ia\[Nombre exacto BI]\[Nombre exacto BI].SemanticModel\definition`.
 
-### 3.2 Seguir trabajando un modelo que ya está en `01_kiro`
+### 3.2 Seguir trabajando un modelo que ya está en `01_ia`
 
 `database_operations ImportFromTmdlFolder` sobre esa carpeta → cambios → `ExportToTmdlFolder`. El servidor recuerda
 la ruta. Antes de importar, confirmar que Power BI está cerrado y que el analista guardó sus últimos cambios.

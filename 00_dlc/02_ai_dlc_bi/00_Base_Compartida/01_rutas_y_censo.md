@@ -33,7 +33,7 @@ MCP_POWERBI\
 │   └── 01_versiones\                     ← SOLO versiones guardadas del tablero (el PBIP nunca se edita aquí)
 │       ├── 00_original\[Nombre exacto BI]\          primera versión aprobada
 │       ├── NN_<proceso>_<ID>\[Nombre exacto BI]\     versiones siguientes (01_modificacion_MOD-001, 02_depuracion_DEP-001…)
-│       └── 01_kiro\[Nombre exacto BI]\               copia de trabajo del agente (NO es una versión)
+│       └── 01_ia\[Nombre exacto BI]\               copia de trabajo del agente (NO es una versión)
 └── 02_censo\
     ├── REGISTRO_CONTROL_TABLEROS.md      ← registro central de todos los tableros
     └── [Nombre exacto BI]\
@@ -50,14 +50,18 @@ esperada y solicitarlo; no sustituirlo.
 ## Regla de nombre
 
 Solicitar y confirmar el nombre exacto del BI antes de crear carpetas o archivos. Usar el mismo nombre en
-`01_versiones`, `01_kiro`, `02_censo`, el README, el registro central y la documentación. No asumir equivalencias
+`01_versiones`, `01_ia`, `02_censo`, el README, el registro central y la documentación. No asumir equivalencias
 entre nombres parecidos. En una creación, si el nombre aún no está definido, registrar un nombre provisional aprobado.
 
 ## Versiones y copia de trabajo
 
 - `01_versiones` guarda **solo versiones terminadas y aprobadas** del tablero. Nunca se edita un PBIP allí.
-- `01_kiro\[Nombre exacto BI]\` es la **copia de trabajo** del agente: todo se construye o cambia ahí. No cuenta como
-  versión: el censo la ignora y bloquea censarla (R54).
+- `01_ia\[Nombre exacto BI]\` es la **copia de trabajo** de la IA (Kiro o Claude): todo se construye o cambia ahí.
+  No cuenta como versión: el censo la ignora y bloquea censarla (R54). Se llamaba `01_kiro` hasta el 2026-12-01.
+- En Creación, la IA deja además en la raíz de `01_ia\[Nombre exacto BI]\` tres archivos de trabajo:
+  `[BI] - especificacion.json` (lo que arma el reporte, regla 20), `[BI] - construccion.json` (huella del reporte
+  construido) y `[BI] - revision.md` (última revisión automática, regla 21). Al cerrar, se guardan **junto con el
+  PBIP** en `00_original`, como documentación de cómo se armó el tablero.
 - Al aprobarse el trabajo, el resultado se guarda como **versión nueva**, sin sobrescribir las anteriores:
   - Creación: `01_versiones\00_original\[Nombre exacto BI]\`;
   - Modificación / Depuración: `01_versiones\NN_<proceso>_<ID>\[Nombre exacto BI]\`, donde `NN` es el número siguiente
@@ -101,4 +105,4 @@ Cada tablero tiene, desde el inicio del trabajo:
 - Fecha, tipo de trabajo, estado, decisiones, validaciones, `census_id` de partida y versión entregada.
 
 Un tablero mantiene el mismo README toda su vida: cada intervención se agrega al historial; no se crea un README
-nuevo. Estos archivos son la única escritura permitida fuera de `01_kiro`, junto con la versión nueva aprobada.
+nuevo. Estos archivos son la única escritura permitida fuera de `01_ia`, junto con la versión nueva aprobada.

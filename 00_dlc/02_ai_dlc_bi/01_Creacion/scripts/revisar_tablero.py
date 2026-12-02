@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Revisión automática de un tablero en construcción antes de entregarlo al analista (regla 21).
 
-Solo lee el tablero (`01_kiro\\[BI]`); no cambia nada. Revisa:
+Solo lee el tablero (`01_ia\\[BI]`); no cambia nada. Revisa:
   1. archivos del reporte contra el esquema oficial de Microsoft;
   2. modelo: idioma, compatibilidad, sumas automáticas bloqueadas, «Fecha y hora automáticas» apagada,
      Calendario estándar y medida de la última actualización;
@@ -12,9 +12,9 @@ Solo lee el tablero (`01_kiro\\[BI]`); no cambia nada. Revisa:
   7. que el reporte no tenga cambios hechos fuera de la especificación.
 
 Uso (desde la raíz MCP_POWERBI):
-    python 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/revisar_tablero.py --bi "01_bi/01_versiones/01_kiro/[BI]"
+    python 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/revisar_tablero.py --bi "01_bi/01_versiones/01_ia/[BI]"
 
-Deja el resultado en `01_kiro\\[BI]\\[BI] - revision.md`.
+Deja el resultado en `01_ia\\[BI]\\[BI] - revision.md`.
 Códigos de salida: 0 sin errores (puede haber avisos) · 1 hay errores: no se entrega · 2 error de uso.
 Requiere el paquete `jsonschema` (pip install jsonschema) para validar los esquemas; sin él, o sin conexión la
 primera vez, esa revisión queda «No verificada» (aviso).
@@ -354,7 +354,7 @@ def main(argv=None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description="Revisión automática de un tablero en construcción (regla 21).")
-    ap.add_argument("--bi", required=True, help="Carpeta de trabajo: 01_bi/01_versiones/01_kiro/[Nombre exacto BI]")
+    ap.add_argument("--bi", required=True, help="Carpeta de trabajo: 01_bi/01_versiones/01_ia/[Nombre exacto BI]")
     a = ap.parse_args(argv)
     bi = Path(a.bi)
     if not bi.is_absolute():

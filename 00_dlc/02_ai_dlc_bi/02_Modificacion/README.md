@@ -26,7 +26,7 @@ Las reglas comunes están en `../00_Base_Compartida/` (una sola base para Creaci
 2. Registrar únicamente el correo de quien trabaja/modifica y el correo de quien solicita/es dueño.
 3. Abrir el README del tablero en `MCP_POWERBI\02_censo\[Nombre exacto BI]\README.md` (crearlo si no existe) y actualizar `MCP_POWERBI\02_censo\REGISTRO_CONTROL_TABLEROS.md`.
 4. **Puerta del censo:** `censo.py vigencia` debe responder **VIGENTE** (el censo describe la última versión guardada y su huella coincide) y **APTO** (validado por el dueño). Si no, bloquear según `01_rutas_y_censo.md`.
-5. Preparar la copia de trabajo en `MCP_POWERBI\01_bi\01_versiones\01_kiro\[Nombre exacto BI]\` desde la última versión guardada.
+5. Preparar la copia de trabajo en `MCP_POWERBI\01_bi\01_versiones\01_ia\[Nombre exacto BI]\` desde la última versión guardada.
 6. Analizar alcance, dependencias y riesgo; presentar propuesta y registrar la decisión del analista.
 7. Ejecutar únicamente cambios aprobados sobre Kiro. Fuentes nuevas solo desde el diccionario de datos.
 8. Validar, documentar y guardar el resultado como versión nueva `01_versiones\NN_modificacion_<ID>\[Nombre exacto BI]\`.

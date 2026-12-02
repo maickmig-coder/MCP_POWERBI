@@ -10,7 +10,7 @@ Origen de cada medida:
 - **Tablero de referencia «Cotizaciones»**: composición del cuerpo (fila de KPI, botones, 2 filas × 3 gráficos).
 - **Censos**: alto del encabezado, segmentaciones y tarjetas, medidos por `guia_creacion.py` en
   `01_Creacion/guia/guia-filtros-y-formatos.md` (se regenera al iniciar cada creación).
-- **Ensayo `01_kiro\Ensayo MCP` (2026-12-01)**: medidas corregidas al verlas en Power BI y aprobadas por el equipo
+- **Ensayo «Ensayo MCP» (borrado; se conserva en el historial de git, commit `07bf5e5`) (2026-12-01)**: medidas corregidas al verlas en Power BI y aprobadas por el equipo
   (título, separador, «Última actualización», logo, ancho de filtros, filtro de fecha). Ningún tablero nuevo depende
   de otro tablero ni de una versión guardada: las medidas quedan escritas aquí y en el programa.
 

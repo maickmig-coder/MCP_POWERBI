@@ -1,4 +1,6 @@
-# 1. AI-DLC PRINCIPAL
+# 06. AI-DLC PRINCIPAL
+
+> Las secciones conservan su numeración 1.x, que es la que citan las demás reglas.
 
 ## 1.1 Principios generales
 

@@ -2,6 +2,30 @@
 
 Los cambios anteriores de cada proceso están en su `04_Control_de_Versiones/`.
 
+## V11.4.1 — 2026-12-01 · Auditoría final de la documentación
+
+- Cierre de Creación: la versión `00_original` guarda, junto con el PBIP, la especificación, el registro de
+  construcción y la última revisión automática (reglas de Creación §10, DC-05, flujo, checklist, README).
+- Kiro: nueva guía `.kiro/steering/contexto-proyecto.md` (siempre activa) con el contexto general que Claude lee en
+  `CLAUDE.md`: forma de trabajar, mapa, puesta en marcha, estado y prohibiciones.
+- Diseño corporativo: separador como rectángulo de 2 px; «Última actualización» estilo A con medida y `AM/PM`.
+- Regla 18: los gráficos de tiempo usan `Calendario[Mes Año]`.
+- Plantilla del levantamiento: especificación, filtro de fecha fijo, columna de fecha principal para el Calendario,
+  fechas automáticas apagadas y resultado de la revisión automática.
+- Títulos de la base compartida con el número de su archivo (02, 03, 04, 06, 07, 08, 09, 13, 15); el diseño y los
+  principios conservan su numeración interna 4.x y 1.x.
+- Sin cambio: Modificación aún no adopta las reglas 19–21 (se revisará cuando se trabaje ese DLC).
+- **Carpeta de trabajo renombrada:** `01_bi\01_versiones\01_kiro\` → `01_bi\01_versiones\01_ia\` en Creación,
+  Modificación, Depuración, `CLAUDE.md`, guías de Kiro, README y programas (`construir_reporte.py` solo construye
+  en `01_ia`). El censo reconoce `01_ia` como copia de trabajo (R53/R54 y `censo_versiones.py`; ver su CHANGELOG).
+  El historial no se reescribe.
+- Tablero de ensayo borrado (se conserva en el historial de git, commit `07bf5e5`).
+- Mapa de rutas: archivos de trabajo de la IA en `01_ia` y su paso a `00_original`.
+- Servidores MCP y licencia: si no están aprobados o la licencia no está aceptada, la IA avisa y guía a la persona
+  paso a paso (`CLAUDE.md` sección 5, `.kiro/steering/contexto-proyecto.md`, README de Creación); prohibición de
+  aceptarla sin que una persona la haya leído y lo pida en las dos listas de «Prohibido».
+- Versión V11.4.1 en `CLAUDE.md`, README de Creación, disparadores y guía de contexto de Kiro.
+
 ## V11.4 — 2026-12-01 · Revisión automática, fechas automáticas apagadas y documentación para equipos nuevos
 
 - Nueva regla `00_Base_Compartida/21_revision_automatica.md` y programa `01_Creacion/scripts/revisar_tablero.py`:

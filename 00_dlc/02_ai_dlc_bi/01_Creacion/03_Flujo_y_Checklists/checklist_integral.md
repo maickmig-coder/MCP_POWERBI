@@ -9,7 +9,7 @@ integridad, aceptación o censo.
 - [ ] Nombre exacto del BI aprobado y título del header acordado (título corto solo si pasa de ~40 caracteres).
 - [ ] Correo de quien trabaja/diseña y correo de quien solicita/es dueño registrados.
 - [ ] README, levantamiento (`[BI] - levantamiento.md`) y fila del registro central creados en `02_censo`.
-- [ ] Carpeta de trabajo `01_kiro\[Nombre exacto BI]\` creada y ruta verificada.
+- [ ] Carpeta de trabajo `01_ia\[Nombre exacto BI]\` creada y ruta verificada.
 - [ ] Guía de filtros y formatos al día (`guia_creacion.py estado` = AL_DIA) y su `guia_id` registrado.
 - [ ] Avance informado y registrado en el README.
 
@@ -42,7 +42,7 @@ integridad, aceptación o censo.
 - [ ] Modelo hecho desde cero con el servidor de Power BI (Desktop cerrado): es-CO, compatibilidad 1606, nombre `Model`.
 - [ ] «Fecha y hora automáticas» apagada (`__PBI_TimeIntelligenceEnabled = 0`) y sin tablas `LocalDateTable_…` / `DateTableTemplate_…`.
 - [ ] Columnas numéricas sin resumen automático y `discourageImplicitMeasures` activo (19 §3.3).
-- [ ] Modelo exportado a `01_kiro\[BI]\[BI].SemanticModel\definition`.
+- [ ] Modelo exportado a `01_ia\[BI]\[BI].SemanticModel\definition`.
 
 ## E. Páginas y diseño (fase 5 · 80 %)
 - [ ] Reporte armado con `construir_reporte.py` desde `[BI] - especificacion.json` (regla 20), sin arreglos a mano.
@@ -72,10 +72,10 @@ integridad, aceptación o censo.
 - [ ] `ModoSimulacion = false` (si se usó); esquema real verificado; diferencias reportadas para el censo/diccionario.
 - [ ] Cifras conciliadas con la fuente de verdad; filtros, periodos e interacciones probados.
 - [ ] Anchos de segmentación recalculados con los datos reales (17 §4.1).
-- [ ] Ajustes hechos en `01_kiro` y aprobación registrada.
+- [ ] Ajustes hechos en `01_ia` y aprobación registrada.
 
 ## H. Versión, censo y cierre (fase 8 · 100 %)
-- [ ] Versión guardada en `01_versiones\00_original\[Nombre exacto BI]\`.
+- [ ] Versión guardada en `01_versiones\00_original\[Nombre exacto BI]\`, con la especificación, el registro de construcción y la última revisión automática (sin `.pbi\localSettings.json` ni `cache.abf`).
 - [ ] Censo `Inicial` registrado (obligatorio, no se canceló ni pospuso); el censo actualizó el diccionario.
 - [ ] Validación del censo con el dueño hecha, o registrada como pendiente con su advertencia.
 - [ ] README (census_id de cierre, versión, 100 %) y registro central actualizados.

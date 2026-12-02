@@ -7,7 +7,7 @@
 5. Identificar dependencias (y, si hay fuentes nuevas, el diccionario de datos).
 6. Clasificar riesgo.
 7. Registrar propuesta/decisión.
-8. Modificar en `01_kiro`.
+8. Modificar en `01_ia`.
 9. Validar.
 10. Revisar integridad completa.
 11. Guardar la versión nueva y censarla.
@@ -164,7 +164,7 @@ Aplicar `../../00_Base_Compartida/01_rutas_y_censo.md`, sección «Entrada del c
      versión guardada, tipo `Actualización`);
    - `VIGENTE` pero `NO APTO` → `BLOQUEADO — CENSO SIN VALIDAR` (validación con el dueño);
    - `VIGENTE` y `APTO` → continuar y registrar el `census_id` de partida en el README.
-4. Preparar la copia de trabajo en `01_kiro\[BI]\` **desde la última versión guardada** que indica `vigencia`.
+4. Preparar la copia de trabajo en `01_ia\[BI]\` **desde la última versión guardada** que indica `vigencia`.
 
 El AI-DLC no puede saltarse esta puerta ni reconstruir el estado del tablero por inferencia. Un bloqueo queda
 registrado en el README (y en el Registro de Cambio cuando corresponda) con su causa y la fecha en que se habilitó.
@@ -193,7 +193,7 @@ usan, consultar antes «¿qué tableros usan X?».
 Además de la ausencia de CENSO, detener la ejecución (sin modificar archivos) si:
 - no se puede identificar de forma inequívoca el BI;
 - la última versión guardada del tablero no está disponible en `01_versiones`;
-- no se puede preparar una copia de trabajo separada en `01_kiro`;
+- no se puede preparar una copia de trabajo separada en `01_ia`;
 - faltan permisos o herramientas para validar un cambio que puede afectar resultados;
 - hay una decisión obligatoria del analista pendiente.
 

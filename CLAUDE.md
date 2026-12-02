@@ -30,7 +30,7 @@ MCP_POWERBI\
 ├── 01_bi\01_versiones\                      ← SOLO versiones guardadas: nunca se edita un PBIP aquí
 │   ├── 00_original\[Nombre exacto BI]\      ← primera versión aprobada
 │   ├── NN_<proceso>_<ID>\[Nombre exacto BI]\ ← versiones siguientes (01_modificacion_MOD-001…)
-│   └── 01_kiro\[Nombre exacto BI]\          ← copia de trabajo: aquí se construye (NO es una versión)
+│   └── 01_ia\[Nombre exacto BI]\          ← copia de trabajo: aquí se construye (NO es una versión)
 └── 02_censo\
     ├── REGISTRO_CONTROL_TABLEROS.md         ← registro central de tableros
     └── [Nombre BI]\
@@ -69,7 +69,7 @@ Al cerrar un censo (`registrar`), el propio censo actualiza el diccionario de da
 censos» aparte. Si `registrar` muestra «AVISO (R60)», informarlo y sugerir «actualiza censos» para repetirlo.
 
 **¿El censo describe el tablero final?** Lo responde `censo.py vigencia` (R53): el censo debe ser de la última
-versión guardada en `01_versiones` y su huella debe coincidir. La copia de trabajo `01_kiro` no cuenta como versión
+versión guardada en `01_versiones` y su huella debe coincidir. La copia de trabajo `01_ia` no cuenta como versión
 y no se puede censar (R54): primero se guarda como versión `NN_<proceso>_<ID>`.
 
 ---
@@ -115,12 +115,12 @@ Los disparadores y el menú completo están en el archivo importado a continuaci
 Creación (`00_dlc\02_ai_dlc_bi\01_Creacion\README.md`) y seguir su orden de lectura. Las reglas comunes están en
 `00_dlc\02_ai_dlc_bi\00_Base_Compartida\`.
 
-Reglas clave (V11.4):
+Reglas clave (V11.4.1):
 - Solo para tableros nuevos. Si se parte de un tablero existente, detenerse: es Modificación o Depuración.
 - Pedir **dos correos**: quién trabaja y quién solicita / es dueño.
 - Crear en `02_censo\[Nombre BI]\` el `README.md` y el `[Nombre BI] - levantamiento.md`; actualizar
   `02_censo\REGISTRO_CONTROL_TABLEROS.md`. Al iniciar, regenerar la guía de filtros y formatos (`guia_creacion.py`).
-- Construir **solo** en `01_bi\01_versiones\01_kiro\[Nombre BI]\`. Informar el **avance en %** al cerrar cada fase
+- Construir **solo** en `01_bi\01_versiones\01_ia\[Nombre BI]\`. Informar el **avance en %** al cerrar cada fase
   (5 · 20 · 35 · 55 · 80 · 90 · 95 · 100).
 - **Levantamiento en este orden:** preguntas del cliente → origen de los datos → KPIs (los da el analista o se
   proponen desde las columnas de la fuente) → gráficos (el adecuado para cada pregunta, `18_kpis_y_graficos.md`) →
@@ -131,7 +131,7 @@ Reglas clave (V11.4):
   tablero ya la usa, decidir columnas, datos personales y filtros de carga (nada se hereda en silencio; el SQL de otro
   tablero no se copia con sus filtros), construir en simulación (`ModoSimulacion`, `Sim_` / `Real_` / `Src_`).
   Fuente nueva → datos de conexión **sin contraseñas** o las columnas. La IA deja las consultas revisadas; **el
-  analista abre, ingresa credenciales, guarda la conexión, actualiza** y guarda en `01_kiro`.
+  analista abre, ingresa credenciales, guarda la conexión, actualiza** y guarda en `01_ia`.
 - **Diseño V10.2** (`02_diseno_corporativo.md`) y **posiciones exactas** (`17_diccionario_formatos.md`): header
   `#323131` de 156 de alto; el separador va donde termina el título y «Última actualización» siempre pegada al
   separador; **solo logo Nebula**, sin otros logos; segmentaciones **oscuras** (`#474747`, borde `#323131`, texto blanco), alto 69, **radio 6**, ancho que la
@@ -141,9 +141,11 @@ Reglas clave (V11.4):
 - Solo siguen pendientes del diseño 4.17-2 (colores 6–8) y 4.17-3 (color de advertencia): se preguntan si el
   tablero los necesita.
 - Ninguna propuesta de IA (KPI, gráfico, filtro) se aplica sin aprobación.
-- **Cierre:** confirmar con el analista el fin del desarrollo → revisión del analista → guardar `00_original` →
-  **censo `Inicial` obligatorio, sin opción de cancelarlo** → ofrecer validación con el dueño. La publicación la
-  hace el analista. No declarar listo con bloqueantes, validaciones sin ejecutar o sin censo.
+- **Cierre:** revisión automática sin errores (`revisar_tablero.py`) → confirmar con el analista el fin del
+  desarrollo → revisión del analista → guardar `00_original` (el PBIP con `[BI] - especificacion.json`,
+  `[BI] - construccion.json` y `[BI] - revision.md`) → **censo `Inicial` obligatorio, sin opción de cancelarlo** →
+  ofrecer validación con el dueño. La publicación la hace el analista. No declarar listo con bloqueantes,
+  validaciones sin ejecutar o sin censo.
 - **Construcción desde cero** (`19_construccion_con_mcp.md`), sin plantillas ni copias de otro tablero: el modelo
   con el servidor `powerbi-modeling` (`.mcp.json` para Claude Code, `.kiro\settings\mcp.json` para Kiro) y el reporte
   escrito por la IA en los archivos; siempre con Power BI Desktop **cerrado** mientras la IA escribe.
@@ -169,7 +171,7 @@ Antes de empezar, leer el `README.md` del proceso y seguir su orden de lectura.
 - **Puerta del censo:** `censo.py vigencia` debe dar **VIGENTE** (el censo describe el tablero final) y **APTO**
   (validado por el dueño). Si no: `BLOQUEADO — CENSO REQUERIDO / DESACTUALIZADO / SIN VALIDAR`.
 - Pedir **dos correos**; continuar el README del tablero en `02_censo\[Nombre BI]\README.md` y el registro central.
-- Copia de trabajo en `01_kiro` desde la última versión guardada; ejecutar solo lo aprobado.
+- Copia de trabajo en `01_ia` desde la última versión guardada; ejecutar solo lo aprobado.
 - **Cierre:** guardar la versión nueva `01_versiones\NN_modificacion_<ID>\` o `NN_depuracion_<ID>\` y censarla
   (tipo `Actualización`, `--origen "DLC de … <ID>"`); el trabajo no se cierra sin ese censo.
 - **Modificación** usa el diccionario (regla 16) si agrega fuentes; conserva el diseño existente y aplica V10 a lo nuevo.
@@ -189,12 +191,31 @@ Lo que una sesión nueva (otro equipo, Claude Code en la nube o una cuenta empre
 | Power BI Desktop | En el equipo Windows del analista: abrir, ingresar credenciales, actualizar, revisar y guardar |
 | Sin Windows ni Power BI (nube) | Se trabajan los archivos (TMDL, especificación, documentación) y los programas; el servidor de Power BI puede no estar disponible (regla 19 §6) y las pruebas en Power BI las hace el analista en su equipo |
 | Memoria de la IA | No viaja entre equipos: las preferencias del equipo están escritas en este archivo y en los README |
+| Kiro | Lee `.kiro\steering\`: `contexto-proyecto.md` (este mismo contexto general, siempre), censo, diccionario y creación. Si cambia algo de este archivo que también aplica a Kiro, actualizar `contexto-proyecto.md` |
 
-Estado al 2026-12-01 (rama `dlc-creacion-v11-3`):
-- DLC de Creación V11.4 listo para la primera creación real: reglas 16–21, programas `guia_creacion.py`,
-  `construir_reporte.py` y `revisar_tablero.py`.
-- Evidencia: `01_bi\01_versiones\01_kiro\Ensayo MCP` (tablero de prueba con datos escritos a mano, aprobado por el
-  equipo); no es un tablero real ni una versión.
+### Servidores MCP y licencia: avisar y guiar a la persona
+
+1. **Servidores sin aprobar:** si el servidor `powerbi-modeling` o `microsoft-learn` no está disponible, avisar en
+   lenguaje sencillo y guiar: «Al abrir el proyecto, Claude Code (o Kiro, en su panel de servidores MCP) pide aprobar
+   los servidores del proyecto; apruébalos y, si ya estaba abierto, reinicia o reconecta el servidor».
+2. **Licencia sin aceptar:** si el servidor de Power BI responde que la licencia (EULA) no está aceptada, **avisarlo
+   de inmediato** y no seguir con tareas que lo necesiten. Guiar así:
+   1. «El servidor de Power BI necesita que aceptes la licencia de Microsoft antes de usarlo. Léela aquí:
+      https://go.microsoft.com/fwlink/?LinkId=2381247».
+   2. «Si estás de acuerdo, escríbeme: **acepto la licencia**».
+   3. Solo con esa respuesta, la IA la registra (herramienta `accept_eula` del servidor) y confirma con una consulta
+      que solo lee (por ejemplo, listar las instancias de Power BI abiertas).
+   4. Si el servidor sigue pidiéndola, pedir a la persona que reconecte el servidor o reinicie Claude Code / Kiro.
+   La aceptación queda guardada por usuario de Windows; en otro equipo o usuario hay que repetirla.
+3. Mientras la licencia no esté aceptada, se puede avanzar en lo que no necesita el servidor (levantamiento,
+   especificación, documentación) y se dice qué queda pendiente.
+
+Estado al 2026-12-01 (rama `main` del repositorio remoto):
+- DLC de Creación V11.4.1 listo para la primera creación real: reglas 16–21, programas `guia_creacion.py`,
+  `construir_reporte.py` y `revisar_tablero.py`. La carpeta de trabajo es `01_bi\01_versiones\01_ia\[BI]\`
+  (antes `01_kiro`).
+- Evidencia: «Ensayo MCP» (tablero de prueba con datos escritos a mano, aprobado por el equipo; borrado, se conserva
+  en el historial de git, commit `07bf5e5`).
 - Siguiente paso: primera creación real con un tablero **por definir** (pedir el nombre, los dos correos y el origen
   de los datos). «Cotizaciones» queda solo como referencia del diseño del cuerpo de la página.
 - Censos registrados: GC - Flotillas, GC - Leads MG, GC - Usados (en `02_censo`), los tres «pendiente de validación
@@ -207,7 +228,8 @@ Estado al 2026-12-01 (rama `dlc-creacion-v11-3`):
 ## Prohibido en todo el proyecto
 
 - Pedir, escribir o guardar contraseñas, tokens o cadenas de conexión con secretos.
-- Modificar censos, versiones guardadas en `01_versiones` (salvo `01_kiro`) o el diccionario generado a mano.
+- Modificar censos, versiones guardadas en `01_versiones` (salvo `01_ia`) o el diccionario generado a mano.
 - Crear, modificar o borrar tablas o vistas en las bases de datos.
 - Inventar fuentes, tipos, reglas de negocio o datos: lo que no tenga evidencia se marca `Desconocido`.
 - Eliminar objetos de un tablero sin la aprobación registrada del dueño.
+- Aceptar la licencia del servidor de Power BI sin que una persona la haya leído y lo pida (sección 5).

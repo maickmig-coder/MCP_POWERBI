@@ -17,8 +17,8 @@ Marcar cada control como `Cumple`, `No cumple`, `No aplica` o `Pendiente`, adjun
 - [ ] Si no existe/no corresponde/no está accesible, el estado es `BLOQUEADO — CENSO REQUERIDO`; no se ejecutaron cambios.
 - [ ] `censo.py vigencia` = VIGENTE y APTO; `census_id` de partida registrado; copia de trabajo hecha desde la última versión guardada.
 - [ ] Al cerrar: versión nueva guardada en `01_versiones\NN_depuracion_<ID>\[Nombre exacto BI]\` y censada (tipo `Actualización`).
-- [ ] Existe copia de trabajo en `MCP_POWERBI\01_bi\01_versiones\01_kiro\[Nombre exacto BI]`.
-- [ ] Se verificó que el trabajo se realiza sobre `01_kiro`, nunca sobre una versión guardada de `01_versiones`.
+- [ ] Existe copia de trabajo en `MCP_POWERBI\01_bi\01_versiones\01_ia\[Nombre exacto BI]`.
+- [ ] Se verificó que el trabajo se realiza sobre `01_ia`, nunca sobre una versión guardada de `01_versiones`.
 - [ ] Se registraron versión/commit/referencia, rutas y mecanismo de reversión.
 
 ## C. Línea base antes de cambios

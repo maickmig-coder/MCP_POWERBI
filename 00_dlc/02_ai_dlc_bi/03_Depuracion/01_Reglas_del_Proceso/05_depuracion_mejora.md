@@ -196,7 +196,7 @@ Aplicar `../../00_Base_Compartida/01_rutas_y_censo.md`, sección «Entrada del c
      versión guardada, tipo `Actualización`);
    - `VIGENTE` pero `NO APTO` → `BLOQUEADO — CENSO SIN VALIDAR` (validación con el dueño);
    - `VIGENTE` y `APTO` → continuar y registrar el `census_id` de partida en el README.
-4. Preparar la copia de trabajo en `01_kiro\[BI]\` **desde la última versión guardada** que indica `vigencia`.
+4. Preparar la copia de trabajo en `01_ia\[BI]\` **desde la última versión guardada** que indica `vigencia`.
 
 El AI-DLC no puede saltarse esta puerta ni reconstruir el estado del tablero por inferencia. Un bloqueo queda
 registrado en el README (y en el Registro de Cambio cuando corresponda) con su causa y la fecha en que se habilitó.

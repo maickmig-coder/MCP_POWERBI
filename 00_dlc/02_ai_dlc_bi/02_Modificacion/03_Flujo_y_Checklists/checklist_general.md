@@ -21,7 +21,7 @@ Marcar cada punto como **Cumple / No cumple / No aplica**, con evidencia cuando 
 - [ ] `censo.py vigencia` = VIGENTE y APTO; `census_id` de partida registrado; copia de trabajo hecha desde la última versión guardada.
 - [ ] Al cerrar: versión nueva guardada en `01_versiones\NN_modificacion_<ID>\[Nombre exacto BI]\` y censada (tipo `Actualización`).
 - [ ] El original no fue utilizado como destino de edición.
-- [ ] Solo después de validar el CENSO, copia de trabajo preparada en `MCP_POWERBI\01_bi\01_versiones\01_kiro\[Nombre exacto BI]\`.
+- [ ] Solo después de validar el CENSO, copia de trabajo preparada en `MCP_POWERBI\01_bi\01_versiones\01_ia\[Nombre exacto BI]\`.
 - [ ] Rutas de original y copia Kiro registradas en el README y en el Registro de Cambio cuando corresponda.
 
 ## C. Análisis de impacto de la solicitud

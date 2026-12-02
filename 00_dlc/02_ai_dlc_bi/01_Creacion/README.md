@@ -1,6 +1,6 @@
 # AI-DLC — CREACIÓN
 
-Versión V11.4 (2026-12-01).
+Versión V11.4.1 (2026-12-01).
 
 ## Propósito
 Construir un BI nuevo **desde cero** que responda las preguntas del cliente, con fuentes, modelo, KPIs, gráficos,
@@ -32,15 +32,15 @@ Levantamiento aprobado
    │            es-CO · compatibilidad 1606 · sin sumas automáticas · «Fecha y hora automáticas» apagada
    │            tablas de la fuente (o de simulación) · medidas aprobadas
    │            Calendario estándar · Fecha De Actualización con su medida
-   │            → se guarda en 01_kiro\[BI]\[BI].SemanticModel\definition
+   │            → se guarda en 01_ia\[BI]\[BI].SemanticModel\definition
    │
-   ├─ REPORTE ─ la IA escribe 01_kiro\[BI]\[BI] - especificacion.json ──────────────────── regla 20
+   ├─ REPORTE ─ la IA escribe 01_ia\[BI]\[BI] - especificacion.json ──────────────────── regla 20
    │            y ejecuta construir_reporte.py (encabezado, filtros, KPI, gráficos, tema, logo)
    │
    ├─ REVISIÓN AUTOMÁTICA ─ revisar_tablero.py → [BI] - revision.md ─────────────────────── regla 21
    │            con un error no se entrega
    │
-   └─ ANALISTA ─ abre, ingresa credenciales, actualiza, revisa y guarda en 01_kiro
+   └─ ANALISTA ─ abre, ingresa credenciales, actualiza, revisa y guarda en 01_ia
                  ajustes → a la especificación → se reconstruye (no se arregla a mano en Power BI)
 ```
 
@@ -49,8 +49,8 @@ Programas (desde la raíz `MCP_POWERBI`):
 | Programa | Para qué | Comando |
 |---|---|---|
 | `scripts/guia_creacion.py` | Guía de filtros y formatos medida en los censos (al iniciar cada creación) | `python 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/guia_creacion.py generar` |
-| `scripts/construir_reporte.py` | Arma el reporte desde la especificación | `python 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/construir_reporte.py construir --bi "01_bi/01_versiones/01_kiro/[BI]"` |
-| `scripts/revisar_tablero.py` | Revisión automática antes de entregar | `python 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/revisar_tablero.py --bi "01_bi/01_versiones/01_kiro/[BI]"` |
+| `scripts/construir_reporte.py` | Arma el reporte desde la especificación | `python 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/construir_reporte.py construir --bi "01_bi/01_versiones/01_ia/[BI]"` |
+| `scripts/revisar_tablero.py` | Revisión automática antes de entregar | `python 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/revisar_tablero.py --bi "01_bi/01_versiones/01_ia/[BI]"` |
 
 ## Requisitos de un equipo o cuenta nueva
 
@@ -62,6 +62,9 @@ Programas (desde la raíz `MCP_POWERBI`):
    https://go.microsoft.com/fwlink/?LinkId=2381247, y pedirle a la IA que la acepte. La IA no la acepta sola.
    Queda guardada por usuario de Windows en `%LOCALAPPDATA%\Microsoft\powerbi-authoring-mcp\config.json`. Después,
    reconectar el servidor o reiniciar Kiro / Claude Code.
+   **Si no está aceptada**, la IA lo avisa de inmediato y guía a la persona paso a paso: enlace para leerla, escribir
+   «acepto la licencia», la IA la registra y confirma, y si hace falta se reconecta el servidor (`CLAUDE.md` sección 5
+   y `.kiro\steering\contexto-proyecto.md`). Mientras tanto se avanza en lo que no necesita el servidor.
 3. **Python 3** y `pip install -r 00_dlc/02_ai_dlc_bi/01_Creacion/scripts/requirements.txt`.
 4. **Power BI Desktop** en el equipo del analista, para abrir, ingresar credenciales, actualizar y revisar.
 5. Para que la IA lo arme sola, el servidor de Power BI necesita el equipo Windows del analista. En un entorno en la
@@ -94,19 +97,20 @@ Las reglas comunes están en `../00_Base_Compartida/` (una sola base para Creaci
 2. Confirmar nombre exacto y solicitar únicamente los dos correos: quien trabaja/diseña y quien solicita/es dueño.
 3. Crear en `MCP_POWERBI\02_censo\[Nombre exacto BI]\` el `README.md` y el `[Nombre exacto BI] - levantamiento.md`;
    actualizar `02_censo\REGISTRO_CONTROL_TABLEROS.md`.
-4. Crear la copia de trabajo en `MCP_POWERBI\01_bi\01_versiones\01_kiro\[Nombre exacto BI]\`.
+4. Crear la copia de trabajo en `MCP_POWERBI\01_bi\01_versiones\01_ia\[Nombre exacto BI]\`.
 5. Regenerar la guía de filtros y formatos (`guia_creacion.py generar`).
 6. Levantamiento en este orden: preguntas del cliente → origen de los datos → KPIs → gráficos → filtros.
 7. Construir (modelo con el servidor, especificación, `construir_reporte.py`) informando el avance por fase.
 8. Revisión automática (`revisar_tablero.py`): sin errores antes de entregar.
 9. Confirmar con el analista el fin del desarrollo; el analista abre, ingresa credenciales, actualiza y revisa.
-10. Guardar la versión base en `01_versiones\00_original\[Nombre exacto BI]\` y **censarla (tipo `Inicial`),
+10. Guardar la versión base en `01_versiones\00_original\[Nombre exacto BI]\` (el PBIP con su especificación, su
+    registro de construcción y su última revisión automática) y **censarla (tipo `Inicial`),
     obligatorio y sin opción de cancelarlo**.
 11. Actualizar README y registro central al 100 %. La publicación la hace el analista.
 
 ## Reglas de bloqueo
 - No construir como creación si la solicitud realmente es modificación/depuración de un BI existente.
-- No desarrollar en `01_versiones` (ni en `00_original`); el trabajo ocurre en `01_kiro`.
+- No desarrollar en `01_versiones` (ni en `00_original`); el trabajo ocurre en `01_ia`.
 - No partir de plantillas ni copiar el PBIP de otro tablero: se arma desde cero (reglas 19 y 20).
 - No escribir archivos del tablero con ese tablero abierto en Power BI Desktop.
 - No arreglar el reporte a mano en Power BI: los ajustes van a la especificación y se reconstruye.
@@ -143,8 +147,9 @@ Diseño corporativo V10.2 (`02_diseno_corporativo.md`) y posiciones exactas del 
 ## Estado actual (2026-12-01)
 - Pasos 1 a 5 del plan de puesta en marcha hechos: herramientas, prueba mínima, regla 19, piezas (regla 20 y
   `construir_reporte.py`) y revisión automática (regla 21 y `revisar_tablero.py`).
-- Evidencia: tablero de ensayo `01_bi\01_versiones\01_kiro\Ensayo MCP` (datos escritos a mano, sin conexión), aprobado
-  por el equipo en Power BI Desktop. Es solo de prueba: no es un tablero real ni una versión.
+- Evidencia: tablero de ensayo «Ensayo MCP» (datos escritos a mano, sin conexión), aprobado por el equipo en Power BI
+  Desktop. Era solo de prueba: se borró y se conserva en el historial de git (commit `07bf5e5`).
+- Carpeta de trabajo: `01_bi\01_versiones\01_ia\[Nombre exacto BI]\` (se llamaba `01_kiro` hasta el 2026-12-01).
 - Siguiente: primera creación real con un tablero **por definir**. Para empezar se necesitan el nombre, los dos
   correos (quien diseña y dueño) y el origen de los datos. «Cotizaciones» queda solo como referencia del diseño del
   cuerpo de la página.

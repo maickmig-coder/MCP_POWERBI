@@ -1,4 +1,4 @@
-# 17. REGISTRO DE ERRORES Y LECCIONES APRENDIDAS
+# 09. REGISTRO DE ERRORES Y LECCIONES APRENDIDAS
 
 Toda nueva incidencia relevante debe convertirse en conocimiento reutilizable.
 
@@ -47,6 +47,6 @@ Formato:
 - **Validación automática:** detectar diferencias de inventario; bloquear cierre si un ID desaparece sin acción aprobada; comprobar que el número de objetos eliminados coincide con la lista aprobada; validar JSON/codificación y separar controles técnicos de funcionales.
 
 ## Lección: un censo de una versión anterior no describe el tablero final (2026-11-12)
-- **Caso:** la copia de trabajo `01_kiro` se ordenaba después de `00_original` y el censo la tomaba como «versión más reciente sin censar»; por el contrario, un tablero cambiado y guardado sin censar podía seguir usándose con su censo viejo.
-- **Regla preventiva:** `01_kiro` no es una versión; Modificación y Depuración solo parten de un censo que `censo.py vigencia` declare VIGENTE y APTO; cada versión entregada se guarda como versión nueva y se censa antes de cerrar. El diccionario marca los censos que no describen el tablero final.
-- **Validación automática:** `censo.py vigencia` (versión y huella del PBIP); `censo.py borrador` bloquea censar `01_kiro`; `diccionario.py` avisa «NO describe el tablero final».
+- **Caso:** la copia de trabajo `01_kiro` (hoy `01_ia`) se ordenaba después de `00_original` y el censo la tomaba como «versión más reciente sin censar»; por el contrario, un tablero cambiado y guardado sin censar podía seguir usándose con su censo viejo.
+- **Regla preventiva:** `01_ia` no es una versión; Modificación y Depuración solo parten de un censo que `censo.py vigencia` declare VIGENTE y APTO; cada versión entregada se guarda como versión nueva y se censa antes de cerrar. El diccionario marca los censos que no describen el tablero final.
+- **Validación automática:** `censo.py vigencia` (versión y huella del PBIP); `censo.py borrador` bloquea censar `01_ia`; `diccionario.py` avisa «NO describe el tablero final».

@@ -9,7 +9,7 @@
 7. ¿Existe y corresponde al BI exacto?
    - **No:** estado `BLOQUEADO — CENSO REQUERIDO`; ejecutar `MCP_POWERBI\00_dlc\01_ai-dlc-censo`, guardar el resultado en `MCP_POWERBI\02_censo` y verificarlo. No avanzar con la modificación hasta completar esta validación.
    - **Sí:** cargarlo como contexto del estado actual.
-8. Preparar la copia de trabajo en `MCP_POWERBI\01_bi\01_versiones\01_kiro\[Nombre exacto BI]`.
+8. Preparar la copia de trabajo en `MCP_POWERBI\01_bi\01_versiones\01_ia\[Nombre exacto BI]`.
 9. Analizar solicitud, alcance y criterios de aceptación.
 10. Identificar dependencias: fuentes/consultas, tablas, columnas, relaciones, medidas/DAX, filtros, visuales, marcadores, botones, navegación y estados alternativos, cuando apliquen.
 11. Evaluar riesgo y documentar el estado anterior.
@@ -23,4 +23,4 @@
 19. Confirmar estado `Listo para entrega` solo si las validaciones requeridas se completaron; de lo contrario, dejar el estado y pendientes explícitos.
 
 ## Regla de copia de trabajo Kiro
-La copia de `01_kiro` es el único destino de trabajo del agente. Las versiones guardadas en `01_versiones` no se editan; al cerrar se guarda la versión nueva `NN_modificacion_<ID>` y se censa. Documentar ambas rutas en el README y en el Registro de Cambio cuando corresponda.
+La copia de `01_ia` es el único destino de trabajo del agente. Las versiones guardadas en `01_versiones` no se editan; al cerrar se guarda la versión nueva `NN_modificacion_<ID>` y se censa. Documentar ambas rutas en el README y en el Registro de Cambio cuando corresponda.
