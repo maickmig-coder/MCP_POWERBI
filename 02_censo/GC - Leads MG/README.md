@@ -32,9 +32,9 @@ Documentar el tablero tal como está (censo `Inicial`) como fuente de verdad par
 
 ## 4. HISTÓRICO DE TRABAJOS
 
-| Fecha | Tipo | Correo quien trabaja/modifica | Correo quien solicita/es dueño | Versión | Cambio realizado | Decisión | Estado |
-|---|---|---|---|---|---|---|---|
-| 2026-11-20 | Censo Inicial | miguel.b@nebula.com.co | paola@nebula.com.co | 00_original | Censo completo `20261120T143932-gc-leads-mg` (ritual 2.3.10); el diccionario de datos lo incorporó | — | Censado — pendiente de validación del dueño |
+| Fecha | Tipo de trabajo | Correo quien trabaja/modifica | Correo quien solicita/es dueño | census_id de partida | Versión entregada | Cambio realizado | Decisión | Estado |
+|---|---|---|---|---|---|---|---|---|
+| 2026-11-20 | Censo Inicial | miguel.b@nebula.com.co | paola@nebula.com.co | No aplica (primer censo) | No aplica: el censo no cambia el tablero (versión censada `00_original`) | Censo completo `20261120T143932-gc-leads-mg` (ritual 2.3.10); el diccionario de datos lo incorporó | — | Censado — pendiente de validación del dueño |
 
 ## 5. CAMBIOS REALIZADOS
 

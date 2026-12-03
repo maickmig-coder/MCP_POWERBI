@@ -2,6 +2,55 @@
 
 Los cambios anteriores de cada proceso están en su `04_Control_de_Versiones/`.
 
+## V11.4.3 — 2026-12-02 · Auditoría a fondo: boceto del analista, perfil de los datos, gráficos, cierre y organización flexible
+
+- **Organización flexible, sin cantidades máximas** (decisión del equipo con los ejemplos «NPS» y «Flujo Comercial»):
+  - filtros en una sola fila siempre que se pueda; solo en casos atípicos pasan a otra fila y el encabezado crece 75
+    por fila (con aviso para confirmarlo);
+  - KPI siempre al centro, repartidos a lo ancho de la franja;
+  - botones de navegación a otras páginas siempre a la derecha, uno debajo del otro, los que hagan falta;
+  - nota opcional para aclarar una regla de negocio o la fuente;
+  - filas de gráficos con los que necesite cada una, según el volumen de datos, con peso de ancho; la página no
+    crece (1280 × 720): si un gráfico quedaría de menos de 300 × 180, el programa se detiene y se reparte en más
+    páginas o vistas con marcadores;
+  - la revisión automática deja de contar piezas y revisa que nada se monte sobre otra cosa ni se salga de la página;
+  - corrige que el tercer botón se montaba 9 px sobre los gráficos;
+  - **vistas con marcadores** (marcadores que no tocan los filtros; activo azul lleno, demás blancos), en dos niveles:
+    de un gráfico (botones dentro del gráfico arriba a la derecha; en tablas y matrices, encima) y de hoja completa
+    (botones a la izquierda de los KPI que cambian todo el cuerpo), también combinadas; la revisión comprueba botones
+    y marcadores (17 §3.2, 20, 21, plantilla);
+  - nota de 26 de alto y sin relleno interno (con 22 la letra salía cortada).
+- **Ajustes del ensayo «Ensayo Organización»:** cifras de los KPI completas por defecto (sin «12 mil»; solo el dinero
+  se resume si el analista lo decide, `"valor": "resumido"`) y filtros sincronizados en todas las páginas
+  (17 §4 y §5, 20, 21, plantilla, checklist, programas). Etiquetas de los ejes completas: alto máximo del eje 50 y
+  eje de tiempo en dos niveles abiertos (meses cortos arriba, año debajo; columna nueva `Mes Corto` del Calendario;
+  `Mes Año` pasa a «Ene 26»), con 45 de ancho por mes; aviso si un gráfico de tiempo queda angosto (17 §6, 20 §3).
+  Programas `construir_reporte.py` 1.1.0 y `revisar_tablero.py` 1.1.0; reglas 17 §2–§5, 18, 20, 21, diseño 4.0,
+  plantilla, checklist, disparadores, README y `CLAUDE.md`.
+
+- **Modelo o boceto del analista:** el levantamiento empieza preguntando si trae un modelo, boceto o imagen. Si lo
+  trae, la propuesta parte de él, ajustada al diseño corporativo; si no, el analista da las preguntas y la IA propone
+  (reglas de Creación §3, regla 18 §1, plantilla, flujo, disparadores, README, `CLAUDE.md`).
+- **Perfil de los datos:** antes de proponer KPI, gráficos y filtros, la IA consulta los datos reales sin cambiar nada
+  (filas, rango de fechas, vacíos, valores de filtros); con Athena o SQL el analista abre con la conexión real sin
+  guardar (regla 19 §5, plantilla §3.1, regla 18 §2.2).
+- **Gráficos:** la IA propone el más adecuado y fácil de leer entre los que arma el programa (tarjeta, líneas,
+  barras, columnas, circular, anillo, tabla, matriz); los demás de la regla 18 y las piezas con imagen o ícono del
+  diseño se agregan cuando un tablero los necesite.
+- **Orden automático** de barras y columnas: eje de tiempo en orden cronológico; ranking de mayor a menor
+  (`construir_reporte.py`, 17 §6, regla 18). Corrige que las columnas por mes se ordenaban por valor.
+- **KPI por tema:** cada página agrupa los KPI de su tema; la plantilla pide página/tema y color del valor, y una
+  tabla de botones (texto, destino, variante).
+- **Sin filtro de fecha** (excepción, fuente sin ninguna fecha, decisión del analista): `"filtro_fecha": "ninguno"`;
+  no exige Calendario (17 §4.2, 20, 21, plantilla, programas).
+- **Cierre de Creación:** la carpeta se **mueve** de `01_ia` a `00_original` (no se copia; `01_ia` queda vacía).
+- Ancho por defecto de «Mes» 145 (el tope de 3 botones que se puso en esta misma tanda se quitó con la organización
+  flexible).
+- Plantilla del README de cada tablero alineada con la regla 05 (census_id de partida y versión entregada); README
+  de los 3 tableros actualizados. Regla 16: el analista guarda una sola vez, en la revisión final.
+- Corrige en las reglas de Creación la referencia del paso 2 del levantamiento (sección 4, no 6).
+- Versiones de las reglas: 17 → 1.3, 18 → 1.2, 19 → 1.3, 20 → 1.2, 21 → 1.2.
+
 ## V11.4.2 — 2026-12-02 · Guardado del analista, forma del filtro de fecha y lecciones del ensayo
 
 - **El analista no guarda durante el desarrollo** (regla 19 §2): en cada tanda abre, actualiza y revisa sin guardar;

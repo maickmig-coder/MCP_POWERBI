@@ -17,6 +17,7 @@ Completar lo conocido; dejar explícito `Pendiente`, `No aplica` o `Por confirma
 - Especificación del reporte: `01_ia\[Nombre exacto BI]\[Nombre exacto BI] - especificacion.json` (regla 20)
 
 ## 2. Qué quiere saber el cliente
+- «¿Ya tienes un modelo, boceto o imagen de cómo te imaginas el tablero?»: `Sí (adjuntar o indicar ruta)` / `No`. Si lo trae, la propuesta parte de él, ajustada al diseño corporativo; diferencias con el boceto:
 - ¿Qué decisiones va a tomar con el tablero?
 - Público y frecuencia de uso:
 - ¿Contra qué se compara? (periodo anterior, meta, otro centro…)
@@ -51,12 +52,22 @@ Completar lo conocido; dejar explícito `Pendiente`, `No aplica` o `Por confirma
 - Dependencias externas (tablas o archivos que aún no existen):
 - No registrar contraseñas, tokens, secretos ni credenciales.
 
+### 3.1 Perfil de los datos (regla 19 §5; antes de proponer KPI, gráficos y filtros)
+- Cómo se consultó: `Excel` / `Tablero abierto con la conexión real, sin guardar` — fecha:
+- Filas por tabla:
+- Columna de fecha principal y rango (mínima – máxima); si no hay ninguna fecha, decirlo (17 §4.2):
+- Columnas con vacíos o valores raros:
+- Columnas candidatas a filtro: valores distintos y valor más largo (para el ancho, 17 §4.1):
+- Totales de control (para cuadrar cifras al final):
+
 ## 4. KPIs
 - ¿Los define el analista o se proponen desde los datos?: `Analista / Propuesta desde la base / Pendiente`
 
-| KPI | Pregunta (P#) | Qué mide | Fórmula en palabras | Columnas | Granularidad | Periodo/filtros | Cómo se valida | Origen | Decisión | Correo |
-|---|---|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | `Analista / IA` | `Aprobado / Rechazado / Pendiente` | |
+Los KPI se agrupan **por tema**: cada página muestra los de su tema (ej.: «Resumen clientes» lleva los KPI de clientes). Sin cantidad máxima: van al centro, repartidos a lo ancho (17 §3).
+
+| KPI | Página / tema | Color del valor (`neutro` / `informativo` / `positivo` / `negativo`) | Cifra (`completa` / `resumida`, solo dinero) | Pregunta (P#) | Qué mide | Fórmula en palabras | Columnas | Granularidad | Periodo/filtros | Cómo se valida | Origen | Decisión | Correo |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| | | | | | | | | | | | `Analista / IA` | `Aprobado / Rechazado / Pendiente` | |
 
 - Reglas de negocio (fechas, estados, duplicados, nulos, monedas):
 - Fuente de verdad para conciliar cifras:
@@ -64,18 +75,28 @@ Completar lo conocido; dejar explícito `Pendiente`, `No aplica` o `Por confirma
 ## 5. Páginas y gráficos
 - ¿Los define el analista o se proponen según las preguntas?: `Analista / Propuesta / Pendiente`
 
-| Página | Pregunta (P#) | Tipo de pregunta (18, sección 3) | Gráfico | Campos/medidas | Posición (17, sección 3) | Decisión | Correo |
+Organización flexible (17 §3): cada fila lleva los gráficos que necesite según el volumen de datos; si no cabe todo
+sin verse saturado, se reparte en varias páginas, vistas con marcadores o las dos (17 §3.2).
+
+| Página | Pregunta (P#) | Tipo de pregunta (18, sección 3) | Gráfico | Campos/medidas | Fila y peso del ancho (`columnas`) | Decisión | Correo |
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
 
-- Botones, navegación, marcadores:
+- Nota de la página (opcional: aclaración de una regla de negocio o fuente de los datos):
+- Botones de navegación a otras páginas (a la derecha, uno debajo del otro; los que hagan falta, 17 §3):
+
+| Página | Texto del botón | Página destino | Variante (`menu` / `primario` / `texto`) |
+|---|---|---|---|
+| | | | |
+
+- Vistas con marcadores (17 §3.2): `de un gráfico` (botones que cambian solo ese lugar; ej.: mismo gráfico con otra medida) o `de hoja completa` (botones a la izquierda de los KPI que cambian todo el cuerpo); por cada una: página, lugar, texto de cada botón y gráficos de cada vista:
 - Drill-through / tooltips / exportaciones:
 
 ## 6. Filtros del header (segmentaciones)
 
 Primero va siempre el filtro de fecha, que pone el programa (17 §4.2). Preguntar: **«¿Cómo quieres el filtro de fecha:
 uno solo en jerarquía (Año → Mes → Día) o tres filtros aparte (Año, Mes y Día)?»**
-- Respuesta: `Jerarquía (por defecto)` / `Año, Mes y Día aparte` — correo de quien decidió:
+- Respuesta: `Jerarquía (por defecto)` / `Año, Mes y Día aparte` / `Sin filtro de fecha (la fuente no tiene ninguna fecha; excepción)` — correo de quien decidió:
 
 Año, Mes y Día no se repiten como filtros sueltos. Aquí van los demás, en el orden de la jerarquía del diseño 4.2.
 
@@ -88,7 +109,7 @@ Año, Mes y Día no se repiten como filtros sueltos. Aquí van los demás, en el
 - Granularidad de cada tabla:
 - Hechos / dimensiones / claves:
 - Relaciones (cardinalidad y dirección):
-- Calendario estándar (regla 20 §3): `Sí`; columna de fecha principal de los hechos que se une a `Calendario[Fecha]`:
+- Calendario estándar (regla 20 §3): `Sí` / `No (fuente sin fecha, decisión registrada)`; columna de fecha principal de los hechos que se une a `Calendario[Fecha]`:
 - Tabla `Fecha De Actualización` con la medida `Última Actualización` en `AM/PM` (17, 2.3): `Sí`
 - «Fecha y hora automáticas» apagada (regla 19 §3.1): `Sí`
 - Medidas reutilizadas de otros censos:
@@ -115,7 +136,7 @@ Año, Mes y Día no se repiten como filtros sueltos. Aquí van los demás, en el
 - Revisión automática (`revisar_tablero.py`, regla 21): fecha, resultado (`0 errores`) y avisos explicados al analista:
 - Desarrollo terminado y confirmado con el analista (90 %): fecha
 - Revisión del analista: conexión verificada, cifras conciliadas, ajustes (95 %): fecha
-- Versión guardada en `01_versiones\00_original\[BI]\` (con especificación, construcción y revisión):
+- Carpeta movida de `01_ia` a `01_versiones\00_original\[BI]\` (con especificación, construcción y revisión; `01_ia` vacía):
 - Censo `Inicial` registrado (obligatorio): census_id
 - Validación del censo con el dueño: `Hecha / Pendiente (Modificación y Depuración bloqueadas hasta hacerla)`
 - Publicación: a cargo del analista

@@ -60,8 +60,7 @@ entre nombres parecidos. En una creación, si el nombre aún no está definido, 
   No cuenta como versión: el censo la ignora y bloquea censarla (R54). Se llamaba `01_kiro` hasta el 2026-12-01.
 - En Creación, la IA deja además en la raíz de `01_ia\[Nombre exacto BI]\` tres archivos de trabajo:
   `[BI] - especificacion.json` (lo que arma el reporte, regla 20), `[BI] - construccion.json` (huella del reporte
-  construido) y `[BI] - revision.md` (última revisión automática, regla 21). Al cerrar, se guardan **junto con el
-  PBIP** en `00_original`, como documentación de cómo se armó el tablero.
+  construido) y `[BI] - revision.md` (última revisión automática, regla 21). Al cerrar, la carpeta completa (PBIP y estos archivos) se **mueve** a `00_original`: no se copia, así `01_ia` queda vacía y el censo no ve dos tableros. Los archivos quedan como documentación de cómo se armó el tablero.
 - Al aprobarse el trabajo, el resultado se guarda como **versión nueva**, sin sobrescribir las anteriores:
   - Creación: `01_versiones\00_original\[Nombre exacto BI]\`;
   - Modificación / Depuración: `01_versiones\NN_<proceso>_<ID>\[Nombre exacto BI]\`, donde `NN` es el número siguiente

@@ -50,9 +50,12 @@ integridad, aceptación o censo.
 - [ ] Solo logo Nebula (x 1144); ningún otro logo.
 - [ ] Filtro de fecha primero, según lo que eligió el analista: jerarquía Año → Mes → Día abierta hasta el mes (por defecto) o Año, Mes y Día aparte (17 §4.2); sin filtros sueltos repetidos de Año, Mes o Día.
 - [ ] Durante el desarrollo el analista revisó sin guardar; guardó una sola vez, en la revisión final (regla 19 §2).
-- [ ] Segmentaciones oscuras de 69 de alto, radio 6, ancho 8 × L + 65 (+16 por nivel) (17 §4.1), en una fila desde x 9 y en el orden de la jerarquía.
-- [ ] Gráficos de tiempo con `Calendario[Mes Año]` («Enero 2026»).
-- [ ] Fila de KPI, botones y gráficos en las posiciones de 17 §3 (u otra composición aprobada).
+- [ ] Segmentaciones oscuras de 69 de alto, radio 6, ancho 8 × L + 65 (+16 por nivel) (17 §4.1), desde x 9 y en el orden de la jerarquía; en una sola fila salvo caso atípico confirmado con el analista.
+- [ ] Filtros sincronizados en todas las páginas (lo elegido se mantiene al cambiar de página).
+- [ ] Cifras de los KPI completas; resumidas (millones) solo en dinero y por decisión del analista.
+- [ ] Gráficos de tiempo con `Calendario[Mes Año]` («Ene 26»).
+- [ ] Etiquetas de los ejes completas, sin «…» (17 §6); eje de tiempo en dos niveles (meses cortos arriba, año debajo).
+- [ ] Organización de 17 §3: KPI al centro repartidos a lo ancho, botones de navegación a la derecha uno debajo del otro, nota solo si aclara algo, filas de gráficos según el volumen de datos; nada montado ni fuera de la página de 1280 × 720 (revisión automática).
 - [ ] Circulares/anillos con porcentaje y máximo 6 porciones; barras ordenadas con valor; tiempo en orden cronológico.
 - [ ] Títulos de gráficos y filtros corresponden al contenido real.
 - [ ] Tema Nebula escrito desde cero con `good` `#4B8435` y `bad` `#B53737`; dataColors en orden corporativo.
@@ -76,7 +79,7 @@ integridad, aceptación o censo.
 - [ ] Ajustes hechos en `01_ia` y aprobación registrada.
 
 ## H. Versión, censo y cierre (fase 8 · 100 %)
-- [ ] Versión guardada en `01_versiones\00_original\[Nombre exacto BI]\`, con la especificación, el registro de construcción y la última revisión automática (sin `.pbi\localSettings.json` ni `cache.abf`).
+- [ ] Carpeta del tablero movida (no copiada) de `01_ia` a `01_versiones\00_original\[Nombre exacto BI]\` (`01_ia` queda vacía), con la especificación, el registro de construcción y la última revisión automática (sin `.pbi\localSettings.json` ni `cache.abf`).
 - [ ] Censo `Inicial` registrado (obligatorio, no se canceló ni pospuso); el censo actualizó el diccionario.
 - [ ] Validación del censo con el dueño hecha, o registrada como pendiente con su advertencia.
 - [ ] README (census_id de cierre, versión, 100 %) y registro central actualizados.

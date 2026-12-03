@@ -6,7 +6,8 @@ Solo lee el tablero (`01_ia\\[BI]`); no cambia nada. Revisa:
   2. modelo: idioma, compatibilidad, sumas automáticas bloqueadas, «Fecha y hora automáticas» apagada,
      Calendario estándar y medida de la última actualización;
   3. que cada campo que usan los visuales exista en el modelo y que los KPI y gráficos usen medidas;
-  4. encabezado y filtros según el diccionario de formatos (17);
+  4. encabezado y filtros según el diccionario de formatos (17) y que ninguna pieza se monte sobre otra ni se salga
+     de la página;
   5. que no haya contraseñas, tokens ni rutas personales;
   6. texto en UTF-8 sin BOM;
   7. que el reporte no tenga cambios hechos fuera de la especificación.
@@ -35,10 +36,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import construir_reporte as cr  # noqa: E402  (mismas medidas que el programa que arma el reporte)
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"  # 1.1.0 (2026-12-02): revisa choques y límites de la página en vez de cantidades
 CACHE = Path(tempfile.gettempdir()) / "mcp_powerbi_esquemas"
 TABLAS_AUTOMATICAS = ("LocalDateTable_", "DateTableTemplate_")
-COLUMNAS_CALENDARIO = {"Fecha", "Año", "Número Mes", "Mes", "Día", "Orden Mes Año", "Mes Año"}
+COLUMNAS_CALENDARIO = {"Fecha", "Año", "Número Mes", "Mes", "Mes Corto", "Día", "Orden Mes Año", "Mes Año"}
 SECRETOS = re.compile(r"(password|pwd|passwd|contraseña|secret|token|api[_-]?key)\s*[=:]\s*[\"']?[^\s\"';]{3,}", re.I)
 RUTA_PERSONAL = re.compile(r"[A-Za-z]:[\\/]+(Users|Usuarios)[\\/]+[^\\/\"']+", re.I)
 TOL = 1.0  # tolerancia en píxeles al comparar posiciones
@@ -117,7 +118,7 @@ def leer(ruta: Path) -> str:
     return ruta.read_text(encoding="utf-8-sig") if ruta.exists() else ""
 
 
-def revisar_modelo(mod: Path, inf: Informe):
+def revisar_modelo(mod: Path, inf: Informe, modo_fecha: str = "jerarquia"):
     definicion = mod / "definition"
     modelo_tmdl, base_tmdl = leer(definicion / "model.tmdl"), leer(definicion / "database.tmdl")
     tablas = cr.leer_modelo(mod)
@@ -135,7 +136,10 @@ def revisar_modelo(mod: Path, inf: Informe):
     chequear(not automaticas, "Tablas de fecha ocultas", "ninguna",
              f"Hay tablas automáticas de fecha: {', '.join(automaticas)} (borrarlas con el servidor, regla 19)")
     cal = tablas.get("Calendario")
-    if not cal:
+    if not cal and modo_fecha == "ninguno":
+        inf.aviso("Calendario", "Sin Calendario ni filtro de fecha («filtro_fecha»: «ninguno»): solo si la fuente no tiene "
+                  "fecha y el analista lo decidió en el levantamiento (17 §4.2)")
+    elif not cal:
         inf.error("Calendario", "Falta la tabla Calendario estándar (regla 20 §3)")
     else:
         faltan = COLUMNAS_CALENDARIO - cal["columnas"]
@@ -213,11 +217,16 @@ def _lit(obj, *ruta):
     return obj.get("expr", {}).get("Literal", {}).get("Value") if isinstance(obj, dict) else None
 
 
-def revisar_encabezado(rep: Path, inf: Informe):
-    bi = rep.parent
+def modo_fecha_de(bi: Path) -> str:
+    """Forma del filtro de fecha elegida en la especificación: jerarquia (por defecto), separado o ninguno (17 §4.2)."""
     espec = bi / f"{bi.name} - especificacion.json"
-    modo_fecha = (json.loads(espec.read_text(encoding="utf-8-sig")).get("filtro_fecha", "jerarquia")
-                  if espec.exists() else "jerarquia")
+    if not espec.exists():
+        return "jerarquia"
+    return json.loads(espec.read_text(encoding="utf-8-sig")).get("filtro_fecha", "jerarquia")
+
+
+def revisar_encabezado(rep: Path, inf: Informe):
+    modo_fecha = modo_fecha_de(rep.parent)
     paginas = {}
     for f, d in visuales(rep):
         paginas.setdefault(f.parents[2].name, []).append(d)
@@ -229,9 +238,17 @@ def revisar_encabezado(rep: Path, inf: Informe):
         problemas = []
         def buscar(tipo, cond):
             return [d for d in vs if d.get("visual", {}).get("visualType") == tipo and cond(d["position"])]
+        segs_todas = buscar("slicer", lambda p: True)
+        filas_y = sorted({round(d["position"]["y"]) for d in segs_todas}) or [cr.SEG["y"]]
+        esperadas = [cr.SEG["y"] + n * cr.SEG["paso_fila"] for n in range(len(filas_y))]
+        if filas_y != esperadas:
+            problemas.append(f"filas de filtros en y {', '.join(map(str, esperadas))} (hay y {', '.join(map(str, filas_y))})")
+        h_header = cr.alto_header(len(filas_y))
         fondo = buscar("shape", lambda p: _cerca(p["x"], 0) and _cerca(p["y"], 0) and _cerca(p["width"], 1280))
-        if not fondo or not _cerca(fondo[0]["position"]["height"], cr.HEADER_ALTO):
-            problemas.append("fondo del encabezado de 1280 × 156 en 0,0")
+        if not fondo or not _cerca(fondo[0]["position"]["height"], h_header):
+            problemas.append(f"fondo del encabezado de 1280 × {h_header} en 0,0 ({len(filas_y)} fila(s) de filtros)")
+        elif len(filas_y) > 1:
+            inf.aviso(f"Encabezado · {pag}", f"Filtros en {len(filas_y)} filas (caso atípico): confirmar con el analista (17 §4.1)")
         titulos = buscar("textbox", lambda p: _cerca(p["x"], cr.TITULO["x"]) and _cerca(p["y"], cr.TITULO["y"]))
         if not titulos:
             problemas.append("título en x 10, y 7")
@@ -258,13 +275,15 @@ def revisar_encabezado(rep: Path, inf: Informe):
             problemas.append("un solo logo, Nebula, de 121 × 29 en x 1144, y 23")
         elif _lit(logos[0]["visual"]["objects"], "imageScaling", "properties", "imageScalingType") != "'Fit'":
             problemas.append("logo con escala «Ajustar»")
-        segs = sorted(buscar("slicer", lambda p: p["y"] < cr.HEADER_ALTO), key=lambda d: d["position"]["x"])
-        if not segs:
+        segs = sorted(segs_todas, key=lambda d: (d["position"]["y"], d["position"]["x"]))
+        if not segs and modo_fecha != "ninguno":
             problemas.append("filtro de fecha en la fila de filtros")
-        else:
+        elif segs:
             ref = lambda c: c.replace("[", ".").rstrip("]")
             refs_de = lambda s: [p.get("queryRef") for p in s["visual"]["query"]["queryState"]["Values"]["projections"]]
-            if modo_fecha == "separado":
+            if modo_fecha == "ninguno":
+                pass  # sin filtro de fecha por decisión del analista (fuente sin fecha); se avisa en revisar_modelo
+            elif modo_fecha == "separado":
                 esperado = [[ref(c) for c in f["campos"]] for f in cr.FILTROS_FECHA_SEPARADOS]
                 hay = [refs_de(s) for s in segs[:len(esperado)]]
                 if hay != esperado:
@@ -277,21 +296,109 @@ def revisar_encabezado(rep: Path, inf: Informe):
                     problemas.append("filtro de fecha abierto hasta el mes")
             for s in segs:
                 p, v = s["position"], s["visual"]
-                if not _cerca(p["y"], cr.SEG["y"]) or not _cerca(p["height"], cr.SEG["alto"]):
-                    problemas.append(f"filtro en x {round(p['x'])}: y 75 y alto 69")
+                if not _cerca(p["height"], cr.SEG["alto"]):
+                    problemas.append(f"filtro en x {round(p['x'])}: alto 69")
+                if not v.get("syncGroup", {}).get("groupName"):
+                    problemas.append(f"filtro en x {round(p['x'])}: sincronizado con las demás páginas")
                 if _lit(v.get("visualContainerObjects", {}), "border", "properties", "radius") != "6D":
                     problemas.append(f"filtro en x {round(p['x'])}: radio 6")
                 fondo_seg = v.get("visualContainerObjects", {}).get("background", [{}])[0].get("properties", {})
                 if json.dumps(fondo_seg).find(cr.C["seg_fondo"]) < 0:
                     problemas.append(f"filtro en x {round(p['x'])}: fondo #474747")
-            derecha = max(s["position"]["x"] + s["position"]["width"] for s in segs)
-            if derecha > cr.SEG["x0"] + cr.SEG["fila"] + TOL:
-                problemas.append("los filtros se salen del lienzo")
         if problemas:
             for x in problemas:
                 inf.error(f"Encabezado · {pag}", f"Falta o no coincide: {x} (17 §2 y §4)")
         else:
             inf.ok(f"Encabezado · {pag}", "título, separador, última actualización, logo y filtros en su lugar")
+
+
+# ---- 4b. Organización: nada encima de otra cosa ni fuera de la página -------------------------------------------
+def _es_fondo_o_linea(d) -> bool:
+    """El fondo del encabezado lleva piezas encima a propósito; la línea de 1 px va dentro de «Última actualización»."""
+    p, tipo = d["position"], d.get("visual", {}).get("visualType")
+    return tipo == "shape" and ((_cerca(p["x"], 0) and _cerca(p["y"], 0) and _cerca(p["width"], 1280))
+                                or float(p["height"]) <= 2)
+
+
+def _boton_dentro(boton, grafico) -> bool:
+    """True si `boton` es un botón de vista (marcador) completamente dentro de `grafico`."""
+    v = boton.get("visual", {})
+    if v.get("visualType") != "actionButton" or "'Bookmark'" not in json.dumps(v.get("visualContainerObjects", {})):
+        return False
+    b, g = boton["position"], grafico["position"]
+    return (float(b["x"]) >= float(g["x"]) - TOL and float(b["y"]) >= float(g["y"]) - TOL
+            and float(b["x"]) + float(b["width"]) <= float(g["x"]) + float(g["width"]) + TOL
+            and float(b["y"]) + float(b["height"]) <= float(g["y"]) + float(g["height"]) + TOL)
+
+
+def revisar_organizacion(rep: Path, inf: Informe):
+    """Sin cantidades máximas (17 §3): lo que se revisa es que ninguna pieza se monte sobre otra y que todo quede
+    dentro de la página de 1280 × 720 (la página no crece hacia abajo)."""
+    paginas, nombres = {}, {}
+    for f, d in visuales(rep):
+        paginas.setdefault(f.parents[2].name, []).append(d)
+    for pj in (rep / "definition" / "pages").glob("*/page.json"):
+        nombres[pj.parent.name] = json.loads(pj.read_text(encoding="utf-8-sig")).get("displayName", pj.parent.name)
+    ancho_l, alto_l = cr.LIENZO
+    for pid, vs in paginas.items():
+        pag, problemas = nombres.get(pid, pid), []
+        def rect(d):
+            p = d["position"]
+            return float(p["x"]), float(p["y"]), float(p["x"]) + float(p["width"]), float(p["y"]) + float(p["height"])
+        def nombre(d):
+            v = d.get("visual", {})
+            return f"{v.get('visualType')} en x {round(float(d['position']['x']))}, y {round(float(d['position']['y']))}"
+        for d in vs:
+            x0, y0, x1, y1 = rect(d)
+            if x0 < -TOL or y0 < -TOL or x1 > ancho_l + TOL or y1 > alto_l + TOL:
+                problemas.append(f"{nombre(d)} se sale de la página de {ancho_l} × {alto_l}")
+        piezas = [d for d in vs if not _es_fondo_o_linea(d)]
+        for i, a in enumerate(piezas):
+            for b in piezas[i + 1:]:
+                if a.get("isHidden") or b.get("isHidden"):
+                    continue  # vistas con marcadores: comparten lugar y solo una se ve a la vez (17 §3.2)
+                if _boton_dentro(a, b) or _boton_dentro(b, a):
+                    continue  # botón de vista dentro de su gráfico, arriba a la derecha (17 §3.2)
+                ax0, ay0, ax1, ay1 = rect(a)
+                bx0, by0, bx1, by1 = rect(b)
+                if min(ax1, bx1) - max(ax0, bx0) > TOL and min(ay1, by1) - max(ay0, by0) > TOL:
+                    problemas.append(f"{nombre(a)} se monta sobre {nombre(b)}")
+        if problemas:
+            for x in problemas:
+                inf.error(f"Organización · {pag}", f"{x} (17 §3)")
+        else:
+            inf.ok(f"Organización · {pag}", "ninguna pieza se monta sobre otra y todo cabe en la página")
+    revisar_marcadores(rep, paginas, inf)
+
+
+def revisar_marcadores(rep: Path, paginas, inf: Informe):
+    """Vistas con marcadores (17 §3.2): cada botón de vista apunta a un marcador que existe, y cada marcador solo
+    nombra piezas de su propia página."""
+    carpeta = rep / "definition" / "bookmarks"
+    marcadores = {}
+    for f in carpeta.glob("*.bookmark.json") if carpeta.exists() else []:
+        d = json.loads(f.read_text(encoding="utf-8-sig"))
+        marcadores[d.get("name")] = d
+    problemas = []
+    for pid, vs in paginas.items():
+        for d in vs:
+            enlace = d.get("visual", {}).get("visualContainerObjects", {}).get("visualLink", [{}])[0].get("properties", {})
+            if enlace.get("type", {}).get("expr", {}).get("Literal", {}).get("Value") == "'Bookmark'":
+                nombre = (enlace.get("bookmark", {}).get("expr", {}).get("Literal", {}).get("Value") or "").strip("'")
+                if nombre not in marcadores:
+                    problemas.append(f"un botón de vista apunta al marcador {nombre or '(vacío)'}, que no existe")
+    for nombre, d in marcadores.items():
+        estado = d.get("explorationState", {})
+        pid = estado.get("activeSection")
+        nombres = {x.get("name") for x in paginas.get(pid, [])}
+        faltan = [n for n in d.get("options", {}).get("targetVisualNames", []) if n not in nombres]
+        if pid not in paginas or faltan:
+            problemas.append(f"el marcador «{d.get('displayName')}» nombra piezas que no están en su página")
+    if problemas:
+        for x in problemas:
+            inf.error("Vistas con marcadores", f"{x} (17 §3.2)")
+    elif marcadores:
+        inf.ok("Vistas con marcadores", f"{len(marcadores)} marcadores, todos con sus botones y piezas")
 
 
 # ---- 5 y 6. Secretos, rutas personales y codificación ------------------------------------------------------------
@@ -377,9 +484,10 @@ def main(argv=None) -> int:
     inf = Informe()
     try:
         revisar_esquemas(rep, inf)
-        tablas = revisar_modelo(mod, inf)
+        tablas = revisar_modelo(mod, inf, modo_fecha_de(bi))
         revisar_campos(rep, tablas, inf)
         revisar_encabezado(rep, inf)
+        revisar_organizacion(rep, inf)
         revisar_texto(bi, inf)
         revisar_construccion(bi, rep, inf)
     except cr.ErrorEspecificacion as e:

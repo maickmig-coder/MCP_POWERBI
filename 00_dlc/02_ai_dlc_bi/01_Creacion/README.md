@@ -1,6 +1,6 @@
 # AI-DLC — CREACIÓN
 
-Versión V11.4.2 (2026-12-02).
+Versión V11.4.3 (2026-12-02).
 
 ## Propósito
 Construir un BI nuevo **desde cero** que responda las preguntas del cliente, con fuentes, modelo, KPIs, gráficos,
@@ -16,6 +16,10 @@ sobre BI existentes.
 - Español y lenguaje sencillo; los términos técnicos van al final como referencia.
 - **Antes de modificar cualquier cosa, la IA propone el cambio y el analista decide.** Lo que el analista ya decidió
   en su mensaje se puede ejecutar.
+- **No se escribe en la documentación sin autorización.** Lo nuevo que se prueba en un tablero de ensayo (piezas,
+  formatos, reglas) primero se construye para que la persona lo revise en Power BI; solo con su aprobación se
+  escribe en las reglas, plantillas y demás documentos. Mientras tanto solo se cambian los programas que hacen
+  falta para la prueba, y se dice qué se documentará cuando se apruebe.
 - Antes de escribir archivos del tablero, confirmar que el tablero está cerrado en Power BI Desktop.
 - Informar el avance en % al cerrar cada fase.
 
@@ -100,11 +104,12 @@ Las reglas comunes están en `../00_Base_Compartida/` (una sola base para Creaci
    actualizar `02_censo\REGISTRO_CONTROL_TABLEROS.md`.
 4. Crear la copia de trabajo en `MCP_POWERBI\01_bi\01_versiones\01_ia\[Nombre exacto BI]\`.
 5. Regenerar la guía de filtros y formatos (`guia_creacion.py generar`).
-6. Levantamiento en este orden: preguntas del cliente → origen de los datos → KPIs → gráficos → filtros.
+6. Levantamiento en este orden: ¿modelo o boceto del analista? → preguntas del cliente → origen de los datos →
+   perfil de los datos → KPIs (por tema) → gráficos → filtros (primero la forma del filtro de fecha).
 7. Construir (modelo con el servidor, especificación, `construir_reporte.py`) informando el avance por fase.
 8. Revisión automática (`revisar_tablero.py`): sin errores antes de entregar.
 9. Confirmar con el analista el fin del desarrollo; el analista abre, ingresa credenciales, actualiza y revisa.
-10. Guardar la versión base en `01_versiones\00_original\[Nombre exacto BI]\` (el PBIP con su especificación, su
+10. **Mover** la carpeta de `01_ia` (que queda vacía; no se copia) a la versión base `01_versiones\00_original\[Nombre exacto BI]\` (el PBIP con su especificación, su
     registro de construcción y su última revisión automática) y **censarla (tipo `Inicial`),
     obligatorio y sin opción de cancelarlo**.
 11. Actualizar README y registro central al 100 %. La publicación la hace el analista.
@@ -136,14 +141,14 @@ Las reglas comunes están en `../00_Base_Compartida/` (una sola base para Creaci
 
 ## Alcance de diseño
 Diseño corporativo V10.2 (`02_diseno_corporativo.md`) y posiciones exactas del diccionario de formatos
-(`17_diccionario_formatos.md` 1.1):
+(`17_diccionario_formatos.md` 1.3):
 - encabezado de 156 con el título, un separador de 2 px donde termina el título y la «Última actualización» con su
   línea, siempre pegada al separador;
 - solo el logo Nebula de alta resolución;
 - filtro de fecha siempre primero (por defecto Año → Mes → Día, abierto hasta el mes; o Año, Mes y Día aparte si el
   analista lo pide) y filtros oscuros de radio 6 con ancho calculado por la IA;
 - gráficos de tiempo por «Mes Año»;
-- cuerpo según el tablero de referencia «Cotizaciones».
+- cuerpo con organización flexible sin cantidades máximas (17 §3): KPI al centro repartidos a lo ancho, botones de navegación a la derecha uno debajo del otro, filtros en una sola fila salvo casos atípicos, filas de gráficos según el volumen de datos y página siempre de 1280 × 720 (si no cabe: más páginas o vistas con marcadores).
 
 ## Estado actual (2026-12-01)
 - Pasos 1 a 5 del plan de puesta en marcha hechos: herramientas, prueba mínima, regla 19, piezas (regla 20 y

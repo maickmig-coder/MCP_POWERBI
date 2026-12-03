@@ -11,6 +11,10 @@ Los mismos procesos los ejecuta también el agente **Kiro**; aquí se siguen exa
 - **Antes de modificar cualquier cosa (archivos, reglas, programas, tableros), proponer el cambio y esperar la
   decisión de la persona.** Lo que ya decidió en su mensaje se puede ejecutar; si su frase admite dos lecturas,
   preguntar cuál es antes de tocar nada.
+- **No se escribe en la documentación sin autorización.** Lo nuevo que se prueba en un tablero de ensayo (piezas,
+  formatos, reglas) primero se construye para que la persona lo revise en Power BI; solo con su aprobación se
+  escribe en las reglas, plantillas y demás documentos. Mientras tanto solo se cambian los programas que hacen
+  falta para la prueba, y se dice qué se documentará cuando se apruebe.
 - Antes de cambiar archivos, explicar en una o dos frases qué se va a hacer.
 - Al terminar, decir qué cambió y cuál es el siguiente paso natural.
 - Commits: solo cuando la persona lo pide, en una rama aparte (no directo en `main`); subir (push) solo si lo pide.
@@ -115,14 +119,15 @@ Los disparadores y el menú completo están en el archivo importado a continuaci
 Creación (`00_dlc\02_ai_dlc_bi\01_Creacion\README.md`) y seguir su orden de lectura. Las reglas comunes están en
 `00_dlc\02_ai_dlc_bi\00_Base_Compartida\`.
 
-Reglas clave (V11.4.2):
+Reglas clave (V11.4.3):
 - Solo para tableros nuevos. Si se parte de un tablero existente, detenerse: es Modificación o Depuración.
 - Pedir **dos correos**: quién trabaja y quién solicita / es dueño.
 - Crear en `02_censo\[Nombre BI]\` el `README.md` y el `[Nombre BI] - levantamiento.md`; actualizar
   `02_censo\REGISTRO_CONTROL_TABLEROS.md`. Al iniciar, regenerar la guía de filtros y formatos (`guia_creacion.py`).
 - Construir **solo** en `01_bi\01_versiones\01_ia\[Nombre BI]\`. Informar el **avance en %** al cerrar cada fase
   (5 · 20 · 35 · 55 · 80 · 90 · 95 · 100).
-- **Levantamiento en este orden:** preguntas del cliente → origen de los datos → KPIs (los da el analista o se
+- **Levantamiento en este orden:** ¿trae modelo, boceto o imagen? (si sí, la propuesta parte de él) → preguntas
+  del cliente → origen de los datos → perfil de los datos (consulta sin cambiar nada) → KPIs (agrupados por tema) (los da el analista o se
   proponen desde las columnas de la fuente) → gráficos (el adecuado para cada pregunta, `18_kpis_y_graficos.md`) →
   filtros (los da el analista; la IA propone los que existen en la fuente, con la guía como referencia).
 - **Fuentes** (`16_diccionario_datos_y_simulacion.md`): preguntar siempre «¿De dónde vamos a tomar los datos: Excel o
@@ -139,13 +144,15 @@ Reglas clave (V11.4.2):
   `#323131` de 156 de alto; el separador va donde termina el título y «Última actualización» siempre pegada al
   separador; **solo logo Nebula**, sin otros logos; segmentaciones **oscuras** (`#474747`, borde `#323131`, texto blanco), alto 69, **radio 6**, ancho que la
   IA calcula por los caracteres del dato; botones radio 6; letras en pt con el número del diseño; tema
-  `Tema_1_BI_Nebula` escrito desde cero con `good` `#4B8435` y `bad` `#B53737`; cuerpo según el tablero de
-  referencia «Cotizaciones».
+  `Tema_1_BI_Nebula` escrito desde cero con `good` `#4B8435` y `bad` `#B53737`; cuerpo con organización flexible,
+  sin cantidades máximas (17 §3): KPI al centro repartidos a lo ancho, botones de navegación a la derecha uno debajo
+  del otro, filtros en una sola fila salvo casos atípicos, filas de gráficos según el volumen de datos y página
+  siempre de 1280 × 720 (si no cabe: más páginas o vistas con marcadores).
 - Solo siguen pendientes del diseño 4.17-2 (colores 6–8) y 4.17-3 (color de advertencia): se preguntan si el
   tablero los necesita.
 - Ninguna propuesta de IA (KPI, gráfico, filtro) se aplica sin aprobación.
 - **Cierre:** revisión automática sin errores (`revisar_tablero.py`) → confirmar con el analista el fin del
-  desarrollo → revisión del analista → guardar `00_original` (el PBIP con `[BI] - especificacion.json`,
+  desarrollo → revisión del analista → mover la carpeta de `01_ia` a `00_original`, sin copiarla (el PBIP con `[BI] - especificacion.json`,
   `[BI] - construccion.json` y `[BI] - revision.md`) → **censo `Inicial` obligatorio, sin opción de cancelarlo** →
   ofrecer validación con el dueño. La publicación la hace el analista. No declarar listo con bloqueantes,
   validaciones sin ejecutar o sin censo.
@@ -155,7 +162,8 @@ Reglas clave (V11.4.2):
 - **Piezas** (`20_construccion_de_piezas.md`): el reporte lo arma `construir_reporte.py` desde
   `[BI] - especificacion.json`; `Calendario` estándar, filtro de fecha siempre primero (por defecto en jerarquía
   Año → Mes → Día abierta hasta el mes; en el levantamiento se pregunta si lo prefieren como Año, Mes y Día aparte;
-  no se repiten como filtros sueltos), gráficos de tiempo por «Mes Año» («Enero 2026»), logo Nebula de alta
+  no se repiten como filtros sueltos; solo si la fuente no tiene fecha, el analista puede decidir «sin filtro de
+  fecha»), gráficos de tiempo por «Mes Año» («Ene 26»), logo Nebula de alta
   resolución 121 × 29.
 - **«Fecha y hora automáticas» apagada** en todo modelo nuevo (`__PBI_TimeIntelligenceEnabled = 0`): satura el
   tablero con tablas de fecha ocultas; el `Calendario` estándar las reemplaza.
@@ -216,7 +224,7 @@ Lo que una sesión nueva (otro equipo, Claude Code en la nube o una cuenta empre
    especificación, documentación) y se dice qué queda pendiente.
 
 Estado al 2026-12-01 (rama `main` del repositorio remoto):
-- DLC de Creación V11.4.2 listo para la primera creación real: reglas 16–21, programas `guia_creacion.py`,
+- DLC de Creación V11.4.3 listo para la primera creación real: reglas 16–21, programas `guia_creacion.py`,
   `construir_reporte.py` y `revisar_tablero.py`. La carpeta de trabajo es `01_bi\01_versiones\01_ia\[BI]\`
   (antes `01_kiro`).
 - Evidencia: «Ensayo MCP» (tablero de prueba con datos escritos a mano, aprobado por el equipo; borrado, se conserva

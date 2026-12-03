@@ -9,8 +9,10 @@ FASE 1 · INICIO ............................................................. 5
   Actualizar la guía de filtros y formatos (guia_creacion.py)
 
 FASE 2 · LEVANTAMIENTO ..................................................... 20 %
+  ¿Trae un modelo, boceto o imagen? → sí: la propuesta parte de él · no: preguntas y propuesta de la IA
   ¿Qué quiere saber el cliente? → preguntas P1, P2…
   ¿De dónde vienen los datos? (Excel/CSV · DWH Athena · SQL de PSC u otra · otra)
+  Perfil de los datos (consulta sin cambiar nada: filas, fechas, vacíos, valores de filtros)
   ¿KPIs definidos o propuestos desde la base? → aprobar
   ¿Gráficos definidos o propuestos según cada pregunta? → revisar que sean los adecuados → aprobar
   Filtro de fecha: ¿uno en jerarquía (Año → Mes → Día, por defecto) o Año, Mes y Día aparte?
@@ -49,7 +51,7 @@ FASE 7 · REVISIÓN DEL ANALISTA ............................................. 9
   Verificar esquema real · conciliar cifras · ajustes · aprobación
 
 FASE 8 · VERSIÓN Y CENSO (OBLIGATORIO, NO SE CANCELA) ..................... 100 %
-  Guardar 01_versiones\00_original\[BI] (PBIP + especificación, construcción y revisión)
+  MOVER 01_ia\[BI] a 01_versiones\00_original\[BI] (PBIP + especificación, construcción y revisión; 01_ia queda vacía)
   Censo Inicial con el DLC del censo → actualiza el diccionario
   Ofrecer validación del censo con el dueño
   README y registro central al 100 % · publicación: la hace el analista

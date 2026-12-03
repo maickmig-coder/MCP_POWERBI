@@ -1,6 +1,6 @@
 # 19. CONSTRUCCIÓN CON EL SERVIDOR DE POWER BI (MCP) — DESDE CERO
 
-Versión: 1.2 (2026-12-01). Aplica a Creación y a todo lo nuevo que agregue Modificación.
+Versión: 1.3 (2026-12-02). Aplica a Creación y a todo lo nuevo que agregue Modificación.
 Evidencia: ensayo «Ensayo MCP» (borrado; se conserva en el historial de git, commit `07bf5e5`) (2026-12-01). El tablero se armó desde cero: el modelo con el servidor y el
 reporte escrito por la IA. Abrió, actualizó y guardó en Power BI Desktop sin errores.
 
@@ -135,7 +135,12 @@ error el tablero **no se entrega**.
 3. Consultas DAX de solo lectura (`dax_query_operations`). Ejemplos:
    - el largo máximo de los valores de una segmentación, para calcular su ancho:
      `EVALUATE ROW("L", MAXX(VALUES(T[c]), LEN(T[c])))`;
-   - totales para cuadrar con la fuente de verdad.
+   - totales para cuadrar con la fuente de verdad;
+   - el **perfil de los datos** del levantamiento (antes de proponer KPI, gráficos y filtros): filas por tabla
+     (`COUNTROWS`), fecha mínima y máxima, vacíos por columna, valores distintos y valor más largo de las columnas
+     candidatas a filtro.
+   Con Athena o SQL, el perfil necesita datos reales: el analista abre el tablero, pone `ModoSimulacion = false`,
+   ingresa sus credenciales y actualiza, **sin guardar**; al terminar cierra sin guardar.
 4. Registrar el resultado en el levantamiento; `Disconnect` al terminar.
 
 ## 6. Requisitos de las herramientas

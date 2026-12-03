@@ -42,7 +42,7 @@ otra fuente?»** Puede ser más de una; cada fuente sigue su camino.
 
 **Regla de la conexión:** la IA deja todas las consultas **escritas y revisadas** (nombres, tipos, pasos), pero nunca
 tiene credenciales: quien diseña el tablero lo abre en Power BI Desktop, ingresa sus credenciales, actualiza y lo
-guarda en la ruta de trabajo `01_bi\01_versiones\01_ia\[Nombre exacto BI]\`. La IA no da por verificada una
+guarda **una sola vez, en la revisión final** (regla 19 §2) en la ruta de trabajo `01_bi\01_versiones\01_ia\[Nombre exacto BI]\`. La IA no da por verificada una
 conexión hasta que el analista confirme que actualizó sin errores (Paso 5).
 
 ### Paso 0.1 — Excel o CSV (camino sencillo)
@@ -138,7 +138,7 @@ En el PBIP de trabajo (`01_ia`):
 
 Antes de liberar (lo hace el analista con la IA acompañando):
 1. El analista abre el PBIP de `01_ia` en Power BI Desktop, pone `ModoSimulacion = false`, ingresa sus
-   credenciales si se las piden, actualiza y guarda. La IA no ve ni guarda credenciales.
+   credenciales si se las piden, actualiza y guarda (es el guardado único de la revisión final, regla 19 §2). La IA no ve ni guarda credenciales.
 2. Comparar el esquema real con la ficha: columnas faltantes, nuevas o de otro tipo.
 3. Si hay diferencias: registrarlas, ajustar el BI si es seguro y **reportarlas** para que se actualice el censo
    correspondiente y se regenere el diccionario. Creación no edita el diccionario.

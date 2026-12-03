@@ -32,9 +32,9 @@
 
 ## 4. HISTÓRICO DE TRABAJOS
 
-| Fecha | Tipo | Correo quien trabaja/modifica | Correo quien solicita/es dueño | Versión | Cambio realizado | Decisión | Estado |
-|---|---|---|---|---|---|---|---|
-| [AAAA-MM-DD] | [Tipo] | [correo] | [correo] | [vX] | [Cambio] | [Decisión] | [Estado] |
+| Fecha | Tipo de trabajo | Correo quien trabaja/modifica | Correo quien solicita/es dueño | census_id de partida | Versión entregada | Cambio realizado | Decisión | Estado |
+|---|---|---|---|---|---|---|---|---|
+| [AAAA-MM-DD] | [Tipo] | [correo] | [correo] | [census_id / No aplica] | [versión] | [Cambio] | [Decisión] | [Estado] |
 
 ## 5. CAMBIOS REALIZADOS
 

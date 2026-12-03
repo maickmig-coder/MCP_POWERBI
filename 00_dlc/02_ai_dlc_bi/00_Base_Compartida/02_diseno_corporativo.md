@@ -19,14 +19,16 @@ el estándar solo sirve para detectar inconsistencias que afecten la integridad 
 - Fondo de secciones/contenedores: `#FFFFFF` (token `neutral-surface`).
 - Orden vertical obligatorio:
   Header (con segmentaciones) → fila de KPI / datos relevantes → visualizaciones principales → detalle.
-- Composición de referencia del mockup:
-  - fila de KPI: hasta 6 tarjetas del mismo tamaño;
+- Composición de referencia del mockup (referencia, no límite: la organización es flexible, sin cantidades máximas,
+  `17_diccionario_formatos.md` sección 3):
+  - fila de KPI: tarjetas del mismo tamaño;
   - visualizaciones principales: 3 contenedores iguales;
   - detalle: 2 contenedores (tabla/matriz u otro detalle).
 - La grilla de Power BI del mockup reparte el alto en tres zonas: header, cuerpo y detalle.
   Se conserva la proporción entre páginas equivalentes.
-- No ubicar visuales arbitrariamente: usar las posiciones de `17_diccionario_formatos.md` (secciones 2 y 3, basadas en
-  el tablero de referencia «Cotizaciones»). Si el BI requiere otra composición, registrarla como decisión aprobada.
+- No ubicar visuales arbitrariamente: las posiciones las calcula el programa con las reglas de
+  `17_diccionario_formatos.md` (secciones 2 y 3): KPI al centro, botones de navegación a la derecha, filas de gráficos
+  según el volumen de datos y la página siempre de 1280 × 720.
 
 ## 4.1 Header
 

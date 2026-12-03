@@ -17,6 +17,10 @@ de cada tablero es la fuente de verdad para cualquier creación, modificación o
 - **Antes de modificar cualquier cosa (archivos, reglas, programas, tableros), proponer el cambio y esperar la
   decisión de la persona.** Lo que ya decidió en su mensaje se puede ejecutar; si su frase admite dos lecturas,
   preguntar cuál es antes de tocar nada.
+- **No se escribe en la documentación sin autorización.** Lo nuevo que se prueba en un tablero de ensayo (piezas,
+  formatos, reglas) primero se construye para que la persona lo revise en Power BI; solo con su aprobación se
+  escribe en las reglas, plantillas y demás documentos. Mientras tanto solo se cambian los programas que hacen
+  falta para la prueba, y se dice qué se documentará cuando se apruebe.
 - Antes de cambiar archivos, explicar en una o dos frases qué se va a hacer; al terminar, decir qué cambió y cuál es
   el siguiente paso.
 - Commits solo cuando la persona lo pide, en una rama aparte (no directo en `main`); subir (push) solo si lo pide.
@@ -73,7 +77,7 @@ Ciclo: **Censo → Diccionario de datos → Creación / Modificación / Depuraci
 
 ## Estado (2026-12-01)
 
-- DLC de Creación V11.4.2 listo: reglas 16–21 y programas `guia_creacion.py`, `construir_reporte.py` y
+- DLC de Creación V11.4.3 listo: reglas 16–21 y programas `guia_creacion.py`, `construir_reporte.py` y
   `revisar_tablero.py`. Carpeta de trabajo: `01_bi\01_versiones\01_ia\[BI]\` (antes `01_kiro`).
 - Evidencia: «Ensayo MCP» (tablero de prueba, aprobado por el equipo; borrado, se conserva en el historial de git,
   commit `07bf5e5`).

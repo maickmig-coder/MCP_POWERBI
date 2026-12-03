@@ -27,7 +27,7 @@ import sys
 import uuid
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"  # 1.1.0 (2026-12-02): organización flexible sin cantidades máximas
 RAIZ = Path(__file__).resolve().parents[4]
 LOGO = RAIZ / "00_dlc" / "02_ai_dlc_bi" / "00_fuentes" / "Logo_Nebula.png"
 GUIA = RAIZ / "00_dlc" / "02_ai_dlc_bi" / "01_Creacion" / "guia" / "guia-filtros-y-formatos.md"
@@ -44,6 +44,8 @@ ESQ = {
     "pages": f"{FAB}/item/report/definition/pagesMetadata/1.1.0/schema.json",
     "page": f"{FAB}/item/report/definition/page/2.1.0/schema.json",
     "visual": f"{FAB}/item/report/definition/visualContainer/2.13.0/schema.json",
+    "bookmark": f"{FAB}/item/report/definition/bookmark/2.1.0/schema.json",
+    "bookmarks": f"{FAB}/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
 }
 
 # ---- Diseño V10.2 (02_diseno_corporativo.md) ------------------------------------------------------------------
@@ -75,18 +77,38 @@ FILTROS_FECHA_SEPARADOS = [
     dict(titulo="Mes", campos=["Calendario[Mes]"], valor_mas_largo=10),  # «Septiembre»
     dict(titulo="Día", campos=["Calendario[Día]"], valor_mas_largo=2),
 ]
-MODOS_FILTRO_FECHA = ("jerarquia", "separado")
-EJE_TIEMPO = "Calendario[Mes Año]"
+# "ninguno": solo cuando la fuente no tiene ninguna fecha y el analista lo decide en el levantamiento (2026-12-02);
+# entonces no se exige el Calendario.
+MODOS_FILTRO_FECHA = ("jerarquia", "separado", "ninguno")
+EJE_TIEMPO = "Calendario[Mes Año]"  # lo que se pide en la especificación para un gráfico «por mes»
+EJE_TIEMPO_NIVELES = ["Calendario[Año]", "Calendario[Mes Corto]"]  # cómo se dibuja en líneas y columnas (17 §6)
+TABLA_CALENDARIO = "Calendario"
 LOGO_POS = dict(x=1144, y=23, ancho=121, alto=29)  # medida de GC - Flotillas, imagen en «Ajustar» (decisión 2026-12-01)
-# Ancho = 8 × L + 65, +16 por nivel extra de jerarquía (decisión 2026-12-01: con 7 × L + 40 la lista se cortaba)
-SEG = dict(x0=9, y=75, alto=69, separacion=6, minimo=110, maximo=220, fila=1262, max_cantidad=8, tope_valor=30,
+# Organización flexible (decisión 2026-12-02): no hay cantidades máximas de filtros, KPI, botones ni gráficos; el
+# programa acomoda las piezas y solo se detiene si algo no cabe sin verse saturado (17 §3).
+# Ancho = 8 × L + 65, +16 por nivel extra de jerarquía (decisión 2026-12-01: con 7 × L + 40 la lista se cortaba).
+# Filtros en una sola fila siempre que se pueda; una fila más (y 150, 225…) solo en casos atípicos, y el encabezado
+# crece 75 por cada fila extra.
+SEG = dict(x0=9, y=75, alto=69, separacion=6, paso_fila=75, minimo=110, maximo=220, fila=1262, tope_valor=30,
            px_por_caracter=8, margen=65, por_nivel=16)
-KPI = dict(y=165, alto=80, ancho=215, x0=14, x1=1130, separacion_max=40, separacion_min=9)
-BOTON = dict(x=1144, ancho=124, alto=29, y0=166, paso=33)
-GRAF = dict(filas={1: (252, 222), 2: (483, 223)}, columnas=[14, 434, 854], ancho=411, separacion=9)
+CUERPO = dict(x0=14, x1=1266, abajo=706, separacion=9)  # márgenes de 14 a los lados y abajo (17 §1)
+# KPI siempre al centro, repartidos a lo ancho del espacio libre (hasta x 1130 si hay botones de navegación).
+KPI = dict(alto=80, ancho_min=120, separacion=9, x1_con_botones=1130)
+# Botones de navegación (a otras páginas): siempre a la derecha, uno debajo del otro, sin límite de cantidad.
+BOTON = dict(x=1144, ancho=124, alto=29, despues_header=10, paso=33)
+NOTA = dict(alto=26, despues=4)  # texto auxiliar opcional (diseño 4.7: auxiliar 10, `#898C93`); sin relleno interno:
+# con 22 de alto y el relleno de Power BI la letra salía cortada por abajo (ensayo 2026-12-02)
+GRAF = dict(alto_min=180, ancho_min=300)  # por debajo se ve saturado: otra página o una vista con marcadores
+# Vistas con marcadores (17 §3.2): botones encima del gráfico que cambian cuál se ve en ese mismo lugar.
+# Ancho del botón = 8 × caracteres + 30 (mínimo 90); el gráfico queda 6 debajo de la fila de botones.
+VISTA = dict(alto_boton=29, separacion=6, px_por_caracter=8, margen=30, ancho_min=90)
+# Botones de vista DENTRO del gráfico, arriba a la derecha en la línea del título (gráficos; decisión 2026-12-02):
+# más pequeños y el gráfico no pierde alto. Las tablas y matrices llevan la fila de botones encima (VISTA).
+VISTA_DENTRO = dict(alto_boton=27, letra=10, separacion=5, px_por_caracter=8, margen=28, ancho_min=70, arriba=5,
+                    derecha=8, px_titulo=9)
 # Ancho inicial de una segmentación sin datos (17 §4.1, paso 3)
 POR_DEFECTO = [
-    (("año", "anio", "trimestre"), 115), (("mes",), 130),
+    (("año", "anio", "trimestre"), 115), (("mes",), 145),  # mes: «Septiembre» (10) con 8 × L + 65
     (("centro", "asesor", "campaña", "campana", "marca", "modelo", "nombre", "cliente", "concesionario"), 180),
 ]
 POR_DEFECTO_OTRO = 135
@@ -215,7 +237,7 @@ def sin_borde_ni_sombra():
     return {"border": props(show=lit(False)), "dropShadow": props(show=lit(False))}
 
 
-def fondo_header(pid):
+def fondo_header(pid, alto=HEADER_ALTO):
     v = {"visualType": "shape", "objects": {
         "shape": props(tileShape=lit("rectangle")),
         "rotation": props(shapeAngle={"expr": {"Literal": {"Value": "0L"}}}),
@@ -223,7 +245,7 @@ def fondo_header(pid):
         "fill": [{"properties": {"fillColor": color(C["header"])}, "selector": {"id": "default"}}]},
         "visualContainerObjects": {**sin_borde_ni_sombra(), "background": props(show=lit(False))},
         "drillFilterOtherVisuals": True}
-    return contenedor(ident(pid, "header"), 0, 0, LIENZO[0], HEADER_ALTO, 0, v, howCreated="InsertVisualButton")
+    return contenedor(ident(pid, "header"), 0, 0, LIENZO[0], alto, 0, v, howCreated="InsertVisualButton")
 
 
 def ancho_titulo(texto):
@@ -331,14 +353,53 @@ def ancho_segmentacion(s, guia) -> tuple[int, str]:
     return max(SEG["minimo"], min(SEG["maximo"], redondear5(ancho))), origen
 
 
-def acomodar_fila(anchos: list[int]) -> list[int]:
-    anchos = list(anchos)
-    while sum(anchos) + SEG["separacion"] * (len(anchos) - 1) > SEG["fila"]:
-        i = max(range(len(anchos)), key=lambda k: anchos[k])
-        if anchos[i] <= SEG["minimo"]:
-            raise ErrorEspecificacion("Las segmentaciones no caben en una fila: preguntar al analista (17 §4.1, paso 4).")
-        anchos[i] = max(SEG["minimo"], anchos[i] - 5)
-    return anchos
+def _ocupa(anchos) -> int:
+    return sum(anchos) + SEG["separacion"] * (len(anchos) - 1)
+
+
+def acomodar_filtros(anchos: list[int]) -> list[tuple[int, int, int]]:
+    """Posición (x, y, ancho) de cada filtro (17 §4.1, paso 4).
+    1) Una sola fila siempre que se pueda: si no caben, se angosta primero el más ancho, de 5 en 5, sin bajar de 110.
+    2) Solo si aun así no caben (caso atípico), pasan a filas siguientes con su ancho calculado, en el mismo orden."""
+    angostos = list(anchos)
+    while angostos and _ocupa(angostos) > SEG["fila"]:
+        i = max(range(len(angostos)), key=lambda k: angostos[k])
+        if angostos[i] <= SEG["minimo"]:
+            break
+        angostos[i] = max(SEG["minimo"], angostos[i] - 5)
+    if not angostos or _ocupa(angostos) <= SEG["fila"]:
+        filas = [angostos]
+    else:
+        filas, actual = [], []
+        for a in anchos:
+            if actual and _ocupa(actual + [a]) > SEG["fila"]:
+                filas.append(actual)
+                actual = []
+            actual.append(a)
+        filas.append(actual)
+    pos = []
+    for n, fila in enumerate(filas):
+        x = SEG["x0"]
+        for a in fila:
+            pos.append((x, SEG["y"] + n * SEG["paso_fila"], a))
+            x += a + SEG["separacion"]
+    return pos
+
+
+def alto_header(filas_filtros: int) -> int:
+    """156 con una fila de filtros; +75 por cada fila extra (17 §2)."""
+    return HEADER_ALTO + SEG["paso_fila"] * max(0, filas_filtros - 1)
+
+
+def repartir(espacio: float, pesos: list[float], separacion: float) -> list[tuple[float, float]]:
+    """Reparte un espacio en piezas proporcionales a sus pesos, con separación pareja: [(desplazamiento, tamaño)]."""
+    util = espacio - separacion * (len(pesos) - 1)
+    total, d, salida = sum(pesos), 0.0, []
+    for p in pesos:
+        t = util * p / total
+        salida.append((round(d, 2), round(t, 2)))
+        d += t + separacion
+    return salida
 
 
 def expansion(cols, abrir_hasta):
@@ -350,7 +411,7 @@ def expansion(cols, abrir_hasta):
     return [{"roles": ["Values"], "levels": niveles, "root": {"isToggled": True}}]
 
 
-def segmentacion(pid, i, x, ancho, cols, texto, abrir_hasta=0):
+def segmentacion(pid, i, x, y, ancho, cols, texto, abrir_hasta=0):
     """Segmentación oscura; con varias columnas queda en jerarquía (ej.: Año → Mes → Día)."""
     t, c = cols[0]
     v = {"visualType": "slicer",
@@ -373,29 +434,56 @@ def segmentacion(pid, i, x, ancho, cols, texto, abrir_hasta=0):
          "drillFilterOtherVisuals": True}
     if len(cols) > 1 and abrir_hasta:
         v["expansionStates"] = expansion(cols, abrir_hasta)
-    return contenedor(ident(pid, "seg", t, c), x, SEG["y"], ancho, SEG["alto"], 7000 + i, v)
+    # Sincronizado en todas las páginas: los filtros del mismo campo comparten grupo, así lo que se elige en una página
+    # se mantiene en las demás (decisión 2026-12-02, 17 §4).
+    v["syncGroup"] = {"groupName": "Filtro " + " > ".join(f"{tt}.{cc}" for tt, cc in cols),
+                      "fieldChanges": True, "filterChanges": True}
+    return contenedor(ident(pid, "seg", t, c), x, y, ancho, SEG["alto"], 7000 + i, v)
 
 
-def posiciones_kpi(n):
-    espacio = KPI["x1"] - KPI["x0"]
-    ancho = KPI["ancho"]
-    if n * ancho + (n - 1) * KPI["separacion_min"] > espacio:  # 6 tarjetas de 215 no caben (17 §3, corrección V11.3)
-        ancho = int((espacio - (n - 1) * KPI["separacion_min"]) // n)
-    sep = KPI["separacion_max"] if n == 1 else min(KPI["separacion_max"], (espacio - n * ancho) / (n - 1))
-    total = n * ancho + (n - 1) * sep
-    x = KPI["x0"] + (espacio - total) / 2
-    return [(x + i * (ancho + sep), ancho) for i in range(n)]
+def posiciones_kpi(n, y0, x1, x0=CUERPO["x0"]):
+    """KPI al centro, repartidos a lo ancho de x 14 a `x1` con separación 9 (17 §3).
+    Si con todos en una fila quedarían de menos de 120, pasan a una fila más (repartidos parejo)."""
+    if not n:
+        return []
+    espacio = x1 - x0
+    por_fila = max(1, int((espacio + KPI["separacion"]) // (KPI["ancho_min"] + KPI["separacion"])))
+    filas = math.ceil(n / por_fila)
+    base, extra = divmod(n, filas)
+    pos, i = [], 0
+    for f in range(filas):
+        m = base + (1 if f < extra else 0)
+        y = y0 + f * (KPI["alto"] + KPI["separacion"])
+        for dx, ancho in repartir(espacio, [1] * m, KPI["separacion"]):
+            pos.append((x0 + dx, y, ancho))
+            i += 1
+    return pos
 
 
-def tarjeta_kpi(pid, i, x, ancho, med, texto, tono):
+def nota(pid, texto, y):
+    """Texto auxiliar opcional: aclaraciones de reglas de negocio o fuente de los datos (diseño 4.7, `#898C93`)."""
+    v = {"visualType": "textbox", "objects": {"general": [{"properties": {"paragraphs": [{"textRuns": [
+        {"value": texto, "textStyle": {"fontSize": "10pt", "color": C["texto3"], "fontFamily": "Segoe UI"}}]}]}}]},
+        "visualContainerObjects": {**sin_borde_ni_sombra(), "background": props(show=lit(False)),
+                                   "padding": props(top=lit(0), bottom=lit(0), left=lit(0), right=lit(0))},
+        "drillFilterOtherVisuals": True}
+    return contenedor(ident(pid, "nota"), CUERPO["x0"], y, CUERPO["x1"] - CUERPO["x0"], NOTA["alto"], 4800, v)
+
+
+VALOR_KPI = {"completo": 1, "resumido": 0}  # unidades de Power BI: 1 = ninguna (12.493); 0 = automáticas (12 mil, 1,2 mil M)
+
+
+def tarjeta_kpi(pid, i, x, y, ancho, med, texto, tono, valor="completo"):
     t, m = med
     if tono not in COLOR_KPI:
         raise ErrorEspecificacion(f"Color de KPI «{tono}» no válido: {', '.join(COLOR_KPI)}.")
+    if valor not in VALOR_KPI:
+        raise ErrorEspecificacion(f"KPI «{texto}»: «valor» debe ser {' o '.join(VALOR_KPI)} (17 §5).")
     v = {"visualType": "card",
          "query": {"queryState": {"Values": {"projections": [proy_medida(t, m)]}}},
          "objects": {
              "labels": props(fontSize=lit(16), bold=lit(True), color=color(COLOR_KPI[tono]),
-                             fontFamily=lit(FUENTE[1:-1])),
+                             fontFamily=lit(FUENTE[1:-1]), labelDisplayUnits=lit(VALOR_KPI[valor])),
              "categoryLabels": props(show=lit(False))},
          "visualContainerObjects": {
              "title": props(show=lit(True), text=lit(texto), alignment=lit("center"), fontSize=lit(10),
@@ -405,10 +493,12 @@ def tarjeta_kpi(pid, i, x, ancho, med, texto, tono):
              "dropShadow": props(show=lit(False)), "subTitle": props(show=lit(False)),
              "padding": props(top=lit(7))},
          "drillFilterOtherVisuals": True}
-    return contenedor(ident(pid, "kpi", t, m, i), x, KPI["y"], ancho, KPI["alto"], 5000 + i, v)
+    return contenedor(ident(pid, "kpi", t, m, i), x, y, ancho, KPI["alto"], 5000 + i, v)
 
 
-def boton(pid, i, texto, destino_id, variante):
+def boton(pid, i, texto, destino_id, variante, y, x=BOTON["x"], ancho=BOTON["ancho"], marcador=None, clave="boton",
+          z=None, alto=BOTON["alto"], letra=12):
+    """Botón de navegación a otra página o, con `marcador`, botón de vista que aplica ese marcador."""
     estilos = {"menu": (C["accion"], None, C["blanco"]), "primario": (C["blanco"], C["accion"], C["accion"]),
                "texto": (None, None, C["accion"])}
     if variante not in estilos:
@@ -419,18 +509,168 @@ def boton(pid, i, texto, destino_id, variante):
         "outline": props(show=lit(False)),
         "text": [{"properties": {"show": lit(True)}},
                  {"properties": {"text": lit(texto), "fontColor": color(letra), "bold": lit(True),
-                                 "fontSize": lit(12), "fontFamily": lit(FUENTE[1:-1])},
+                                 "fontSize": lit(letra), "fontFamily": lit(FUENTE[1:-1])},
                   "selector": {"id": "default"}}],
         "fill": ([{"properties": {"show": lit(True)}},
                   {"properties": {"fillColor": color(fondo), "transparency": lit(0)}, "selector": {"id": "default"}}]
                  if fondo else props(show=lit(False)))},
         "visualContainerObjects": {
-            "visualLink": props(show=lit(True), type=lit("PageNavigation"), navigationSection=lit(destino_id)),
+            "visualLink": (props(show=lit(True), type=lit("Bookmark"), bookmark=lit(marcador)) if marcador else
+                           props(show=lit(True), type=lit("PageNavigation"), navigationSection=lit(destino_id))),
             "border": props(show=lit(bool(borde)), color=color(borde or C["blanco"]), radius=lit(6)),
             "background": props(show=lit(False)), "dropShadow": props(show=lit(False))},
         "drillFilterOtherVisuals": True}
-    return contenedor(ident(pid, "boton", i), BOTON["x"], BOTON["y0"] + i * BOTON["paso"], BOTON["ancho"],
-                      BOTON["alto"], 6000 + i, v, howCreated="InsertVisualButton")
+    return contenedor(ident(pid, clave, i), x, y, ancho, alto, z if z is not None else 6000 + i, v,
+                      howCreated="InsertVisualButton")
+
+
+BOTON_VISTA_PAGINA = dict(x=14, ancho=124)  # a la izquierda de los KPI, uno debajo del otro (en prueba, ensayo)
+
+
+def marcador(pid, pagina, nombre, texto, objetivos, visibles, tipo_de):
+    contenedores = {}
+    for n in objetivos:
+        estado = {"visualType": tipo_de[n]}
+        if n not in visibles:
+            estado["display"] = {"mode": "hidden"}
+        contenedores[n] = {"singleVisual": estado}
+    return {"$schema": ESQ["bookmark"], "displayName": f"{pagina} · {texto}", "name": nombre,
+            "options": {"applyOnlyToTargetVisuals": True, "targetVisualNames": objetivos, "suppressData": True},
+            "explorationState": {"version": "1.3", "activeSection": pid,
+                                 "sections": {pid: {"visualContainers": contenedores}}}}
+
+
+def vistas_pagina(pid, pagina, vp, modelo, y_botones, y_cuerpo):
+    """Vistas de hoja completa (en prueba): botones a la izquierda de los KPI, uno debajo del otro; cada botón muestra
+    su propio grupo de filas de gráficos y oculta los de las demás vistas. Filtros y KPI no cambian."""
+    if len(vp) < 2:
+        raise ErrorEspecificacion(f"Página «{pagina}»: «vistas_pagina» necesita al menos 2 vistas.")
+    textos = [v.get("boton") for v in vp]
+    if not all(textos) or len(set(textos)) != len(textos):
+        raise ErrorEspecificacion(f"Página «{pagina}»: cada vista de página lleva un «boton» con texto distinto.")
+    marcadores_n = [ident(pid, "marcador_pagina", t) for t in textos]
+    grupos, activos, inactivos, por_defecto = [], [], [], []
+    marcadores_internos, grupos_internos = [], []
+    for k, v in enumerate(vp):
+        piezas_k = []
+        for i, (g, xg, yg, ag, hg) in enumerate(posiciones_graficos(v.get("graficos", []), y_cuerpo,
+                                                                     f"{pagina} · {textos[k]}")):
+            g2 = {**g, "columna": f"vp{k}-{g.get('columna', i)}"}
+            if g.get("vistas"):
+                # Un gráfico con sus propias vistas dentro de una vista de hoja: su marcador solo cambia ese gráfico;
+                # el marcador de la hoja lo deja en su primera opción (es una «foto» de la hoja).
+                pz, lm, gr = vistas(pid, pagina, g2, modelo, 20000 + 200 * k + 40 * i, xg, yg, ag, hg)
+                piezas_k += pz
+                marcadores_internos += lm
+                grupos_internos.append(gr)
+            else:
+                piezas_k.append(grafico(pid, g2, modelo, 9500 + 50 * k + i, xg, yg, ag, hg))
+        grupos.append(piezas_k)
+        por_defecto.append({pz["name"] for pz in piezas_k if not pz.get("isHidden")})
+        yb = y_botones + k * BOTON["paso"]
+        activos.append(boton(pid, k, textos[k], None, "menu", yb, x=BOTON_VISTA_PAGINA["x"],
+                             ancho=BOTON_VISTA_PAGINA["ancho"], marcador=marcadores_n[k], clave="vista-pagina-on",
+                             z=6500 + k))
+        inactivos.append(boton(pid, k, textos[k], None, "primario", yb, x=BOTON_VISTA_PAGINA["x"],
+                               ancho=BOTON_VISTA_PAGINA["ancho"], marcador=marcadores_n[k], clave="vista-pagina-off",
+                               z=6500 + k))
+    for k in range(len(vp)):
+        if k:
+            activos[k]["isHidden"] = True
+            for pz in grupos[k]:
+                pz["isHidden"] = True
+        else:
+            inactivos[k]["isHidden"] = True
+    piezas = [pz for gr in grupos for pz in gr] + activos + inactivos
+    objetivos = [pz["name"] for pz in piezas]
+    tipo_de = {pz["name"]: pz["visual"]["visualType"] for pz in piezas}
+    lista = []
+    for k, t in enumerate(textos):
+        visibles = por_defecto[k] | {activos[k]["name"]} | \
+                   {inactivos[j]["name"] for j in range(len(vp)) if j != k}
+        lista.append(marcador(pid, pagina, marcadores_n[k], t, objetivos, visibles, tipo_de))
+    grupo = {"name": ident(pid, "grupo_vistas_pagina"), "displayName": f"{pagina} · vistas de página",
+             "children": marcadores_n}
+    return piezas, lista + marcadores_internos, [grupo] + grupos_internos
+
+
+def vistas(pid, pagina, g, modelo, z0, x, y, ancho, alto):
+    """Un lugar del cuerpo con varias vistas (17 §3.2): botones arriba, un gráfico por vista en el mismo lugar y un
+    marcador por vista que muestra su gráfico y oculta los demás, sin tocar los filtros (suppressData).
+    Cada botón tiene dos versiones en el mismo lugar: activa (azul lleno) e inactiva (blanca con borde)."""
+    vs = g.get("vistas") or []
+    if len(vs) < 2:
+        raise ErrorEspecificacion(f"Página «{pagina}»: «vistas» necesita al menos 2 vistas, cada una con su «boton».")
+    textos = [v.get("boton") for v in vs]
+    if not all(textos) or len(set(textos)) != len(textos):
+        raise ErrorEspecificacion(f"Página «{pagina}»: cada vista lleva un «boton» con texto distinto.")
+    # Gráficos: botones dentro, arriba a la derecha. Tablas y matrices: fila de botones encima (aprobado en el ensayo).
+    modo = g.get("botones_vista") or ("arriba" if any(v.get("tipo") in ("tabla", "matriz") for v in vs) else "dentro")
+    if modo not in ("dentro", "arriba"):
+        raise ErrorEspecificacion(f"Página «{pagina}»: «botones_vista» debe ser dentro o arriba (17 §3.2).")
+    P = VISTA_DENTRO if modo == "dentro" else VISTA
+    anchos = [max(P["ancho_min"], int(5 * math.ceil((P["px_por_caracter"] * len(t) + P["margen"]) / 5)))
+              for t in textos]
+    total_botones = sum(anchos) + P["separacion"] * (len(anchos) - 1)
+    if modo == "dentro":
+        titulo_mas_largo = max(len(v.get("titulo", "")) for v in vs)
+        if titulo_mas_largo * P["px_titulo"] + 16 + total_botones + P["derecha"] > ancho:
+            raise ErrorEspecificacion(f"Página «{pagina}»: los botones de vista ({', '.join(textos)}) chocan con el título "
+                                      "del gráfico: títulos o botones más cortos, o más ancho para ese lugar (17 §3.2).")
+        y_graf, alto_graf = y, alto
+        y_boton, bx = y + P["arriba"], x + ancho - P["derecha"] - total_botones
+    else:
+        if total_botones > ancho:
+            raise ErrorEspecificacion(f"Página «{pagina}»: los botones de vista ({', '.join(textos)}) no caben encima del "
+                                      "gráfico: textos más cortos o más ancho para ese lugar (17 §3.2).")
+        y_graf = y + P["alto_boton"] + P["separacion"]
+        alto_graf = round(alto - P["alto_boton"] - P["separacion"], 2)
+        y_boton, bx = y, x
+    if alto_graf < GRAF["alto_min"]:
+        raise ErrorEspecificacion(f"Página «{pagina}»: con los botones de vista el gráfico queda de {alto_graf:.0f} de "
+                                  f"alto (mínimo {GRAF['alto_min']}): darle más alto a esa fila (17 §3.2).")
+    clave = f"{g.get('fila', 1)}-{g.get('columna', 0)}"
+    marcadores = [ident(pid, "marcador", clave, t) for t in textos]
+    piezas, graficos_v, activos, inactivos = [], [], [], []
+    for k, v in enumerate(vs):
+        vis = grafico(pid, {**v, "fila": g.get("fila", 1), "columna": f"{clave}-vista-{k}"}, modelo, z0 + k,
+                      x, y_graf, ancho, alto_graf)
+        graficos_v.append(vis)
+    for k, (t, a) in enumerate(zip(textos, anchos)):
+        act = boton(pid, k, t, None, "menu", y_boton, x=bx, ancho=a, marcador=marcadores[k], clave=f"vista-on-{clave}",
+                    z=z0 + 10 + k, alto=P["alto_boton"], letra=P.get("letra", 12))
+        ina = boton(pid, k, t, None, "primario", y_boton, x=bx, ancho=a, marcador=marcadores[k],
+                    clave=f"vista-off-{clave}", z=z0 + 10 + k, alto=P["alto_boton"], letra=P.get("letra", 12))
+        activos.append(act)
+        inactivos.append(ina)
+        bx += a + P["separacion"]
+    # Estado inicial = primera vista
+    for k in range(len(vs)):
+        if k:
+            graficos_v[k]["isHidden"] = True
+            activos[k]["isHidden"] = True
+        else:
+            inactivos[k]["isHidden"] = True
+    piezas = graficos_v + activos + inactivos
+    objetivos = [p["name"] for p in piezas]
+    tipo_de = {p["name"]: p["visual"]["visualType"] for p in piezas}
+    lista = []
+    for k, t in enumerate(textos):
+        visibles = {graficos_v[k]["name"], activos[k]["name"]} | {inactivos[j]["name"] for j in range(len(vs)) if j != k}
+        contenedores = {}
+        for n in objetivos:
+            estado = {"visualType": tipo_de[n]}
+            if n not in visibles:
+                estado["display"] = {"mode": "hidden"}
+            contenedores[n] = {"singleVisual": estado}
+        lista.append({"$schema": ESQ["bookmark"], "displayName": f"{pagina} · {t}", "name": marcadores[k],
+                      "options": {"applyOnlyToTargetVisuals": True, "targetVisualNames": objetivos,
+                                  "suppressData": True},
+                      "explorationState": {"version": "1.3", "activeSection": pid,
+                                           "sections": {pid: {"visualContainers": contenedores}}}})
+    grupo = {"name": ident(pid, "grupo_vistas", clave), "displayName": f"{pagina} · vistas {clave}",
+             "children": marcadores}
+    return piezas, lista, grupo
 
 
 def marco_grafico(texto):
@@ -450,10 +690,26 @@ def etiquetas_datos(**extra):
                  **extra)
 
 
-def ejes():
+def entero(n):
+    """Literal entero de Power BI (sufijo L), como lo escribe Desktop para el alto máximo del eje."""
+    return {"expr": {"Literal": {"Value": f"{int(n)}L"}}}
+
+
+# Etiquetas del eje completas, sin «…» (decisión 2026-12-02, ensayo): el eje puede ocupar hasta el 50 % del gráfico
+# («Alto máximo» en Power BI) y, en el eje de tiempo, cada mes tiene ancho para «Ene 26» (mes corto del Calendario):
+# 12 meses caben en un gráfico de media fila.
+EJE = dict(alto_maximo=50, ancho_mes=45)
+
+
+def ejes(eje_tiempo=False):
     comun = dict(fontSize=lit(10), labelColor=color(C["texto"]), fontFamily=lit(FUENTE[1:-1]),
                  showAxisTitle=lit(False))
-    return {"categoryAxis": props(show=lit(True), **comun), "valueAxis": props(show=lit(False), **comun)}
+    cat = dict(show=lit(True), maxMarginFactor=entero(EJE["alto_maximo"]), **comun)
+    if eje_tiempo:
+        cat["preferredCategoryWidth"] = lit(EJE["ancho_mes"])
+        # Sin concatenar: mes arriba y año abajo, una vez por grupo (con concatenar, Power BI ponía «2026 / Ene»).
+        cat["concatenateLabels"] = lit(False)
+    return {"categoryAxis": props(**cat), "valueAxis": props(show=lit(False), **comun)}
 
 
 def leyenda(mostrar):
@@ -461,16 +717,45 @@ def leyenda(mostrar):
                  labelColor=color(C["texto"]))
 
 
-def grafico(pid, g, modelo: Modelo, z):
+def posiciones_graficos(graficos, y0, pagina) -> list[tuple[dict, float, float, float, float]]:
+    """Cuerpo flexible (17 §3): cada `fila` lleva los gráficos que tenga, repartidos a lo ancho según `columnas`
+    (peso; 1 por defecto) y en el orden de `columna`; las filas se reparten parejo el alto que queda hasta y 706.
+    Se detiene si un gráfico quedaría más pequeño que 300 × 180 (se vería saturado)."""
+    if not graficos:
+        return []
+    filas: dict[int, list[tuple[int, int, dict]]] = {}
+    for orden, g in enumerate(graficos):
+        try:
+            f, c, peso = int(g.get("fila", 1)), int(g.get("columna", orden + 1)), float(g.get("columnas", 1))
+        except (TypeError, ValueError):
+            raise ErrorEspecificacion(f"Gráfico «{g.get('titulo')}»: «fila», «columna» y «columnas» son números.")
+        if f < 1 or peso <= 0:
+            raise ErrorEspecificacion(f"Gráfico «{g.get('titulo')}»: «fila» desde 1 y «columnas» mayor que 0.")
+        filas.setdefault(f, []).append((c, orden, g))
+    alto_total = CUERPO["abajo"] - y0
+    tramos = repartir(alto_total, [1] * len(filas), CUERPO["separacion"])
+    salida = []
+    for (dy, alto), f in zip(tramos, sorted(filas)):
+        fila = sorted(filas[f])
+        if alto < GRAF["alto_min"]:
+            raise ErrorEspecificacion(
+                f"Página «{pagina}»: con {len(filas)} filas de gráficos cada una queda de {alto:.0f} de alto (mínimo "
+                f"{GRAF['alto_min']}): se vería saturado. Pasar gráficos a otra página o a una vista con marcadores (17 §3).")
+        anchos = repartir(CUERPO["x1"] - CUERPO["x0"], [float(g.get("columnas", 1)) for _, _, g in fila],
+                          CUERPO["separacion"])
+        for (dx, ancho), (_, _, g) in zip(anchos, fila):
+            if ancho < GRAF["ancho_min"]:
+                raise ErrorEspecificacion(
+                    f"Página «{pagina}», fila {f}: «{g.get('titulo')}» queda de {ancho:.0f} de ancho (mínimo "
+                    f"{GRAF['ancho_min']}): se vería saturado. Pasar gráficos a otra fila, página o vista (17 §3).")
+            salida.append((g, CUERPO["x0"] + dx, y0 + dy, ancho, alto))
+    return salida
+
+
+def grafico(pid, g, modelo: Modelo, z, x, y, ancho, alto):
     tipo = g.get("tipo")
     if tipo not in TIPOS_GRAFICO:
         raise ErrorEspecificacion(f"Tipo de gráfico «{tipo}» no válido: {', '.join(TIPOS_GRAFICO)}.")
-    fila, col, span = int(g.get("fila", 1)), int(g.get("columna", 1)), int(g.get("columnas", 1))
-    if fila not in GRAF["filas"] or not 1 <= col <= 3 or col + span - 1 > 3:
-        raise ErrorEspecificacion(f"Gráfico «{g.get('titulo')}»: fila 1–2 y columnas 1–3 (17 §3).")
-    y, alto = GRAF["filas"][fila]
-    x = GRAF["columnas"][col - 1]
-    ancho = GRAF["ancho"] * span + GRAF["separacion"] * (span - 1)
     medidas = [modelo.medida(m) for m in g.get("medidas", [])]
     if not medidas:
         raise ErrorEspecificacion(f"Gráfico «{g.get('titulo')}»: falta al menos una medida.")
@@ -502,7 +787,14 @@ def grafico(pid, g, modelo: Modelo, z):
                    "subTotals": props(rowSubtotals=lit(True))}
     else:
         cat = modelo.columna(g.get("categoria", ""))
-        query["Category"] = {"projections": [proy_columna(*cat, activa=True)]}
+        if tipo in ("lineas", "columnas") and cat == campo(EJE_TIEMPO):
+            # Eje de tiempo en dos niveles, abiertos los dos (decisión 2026-12-02, ensayo): meses cortos arriba
+            # (Ene, Feb…) y el año debajo, una vez por grupo. Así ninguna etiqueta se corta ni se parte distinto.
+            niveles = [modelo.columna(n) for n in EJE_TIEMPO_NIVELES]
+            query["Category"] = {"projections": [proy_columna(*n, activa=True) for n in niveles]}
+            cat = niveles[0]  # orden cronológico por Año; los meses siguen el orden de su columna (Número Mes)
+        else:
+            query["Category"] = {"projections": [proy_columna(*cat, activa=True)]}
         query["Y"] = {"projections": [proy_medida(t, m) for t, m in medidas]}
         if g.get("serie"):
             query["Series"] = {"projections": [proy_columna(*modelo.columna(g["serie"]))]}
@@ -511,19 +803,23 @@ def grafico(pid, g, modelo: Modelo, z):
                        "legend": leyenda(False)}
         else:
             objetos = {"labels": etiquetas_datos(), "legend": leyenda(len(medidas) > 1 or bool(g.get("serie"))),
-                       **ejes()}
+                       **ejes(eje_tiempo=cat[0] == TABLA_CALENDARIO and tipo in ("lineas", "columnas"))}
     estado = {"queryState": query}
-    if tipo in ("barras", "columnas") and g.get("orden", "descendente") != "ninguno":
-        t, m = medidas[0]
-        estado["sortDefinition"] = {"sort": [{"field": proy_medida(t, m)["field"], "direction": "Descending"}],
-                                    "isDefaultSort": False}
-    elif tipo == "lineas":
+    # Orden automático según lo que se ve (decisión 2026-12-02; 17 §6):
+    # - eje de tiempo (columna del Calendario) → orden cronológico (las columnas de texto se ordenan por su columna de orden);
+    # - ranking (barras o columnas por otra categoría) → de mayor a menor por la medida.
+    if tipo in ("lineas", "barras", "columnas"):
         t, c = cat
-        estado["sortDefinition"] = {"sort": [{"field": proy_columna(t, c)["field"], "direction": "Ascending"}],
-                                    "isDefaultSort": False}
+        if t == TABLA_CALENDARIO or tipo == "lineas":
+            estado["sortDefinition"] = {"sort": [{"field": proy_columna(t, c)["field"], "direction": "Ascending"}],
+                                        "isDefaultSort": False}
+        else:
+            tm, m = medidas[0]
+            estado["sortDefinition"] = {"sort": [{"field": proy_medida(tm, m)["field"], "direction": "Descending"}],
+                                        "isDefaultSort": False}
     v = {"visualType": vt, "query": estado, "objects": objetos, "visualContainerObjects": marco_grafico(g["titulo"]),
          "drillFilterOtherVisuals": True}
-    return contenedor(ident(pid, "graf", fila, col, g["titulo"]), x, y, ancho, alto, z, v)
+    return contenedor(ident(pid, "graf", g.get("fila", 1), g.get("columna", z), g["titulo"]), x, y, ancho, alto, z, v)
 
 
 # ---- Tema y recursos --------------------------------------------------------------------------------------------
@@ -641,6 +937,7 @@ def construir(bi: Path, forzar: bool) -> list[str]:
     escribir_json(definicion / "pages" / "pages.json", {"$schema": ESQ["pages"], "pageOrder": list(ids.values()),
                                                          "activePageName": ids[paginas[0]["nombre"]]})
 
+    marcadores, grupos_marcadores = [], []
     for p in paginas:
         pid = ids[p["nombre"]]
         carpeta_p = definicion / "pages" / pid
@@ -648,7 +945,7 @@ def construir(bi: Path, forzar: bool) -> list[str]:
             "$schema": ESQ["page"], "name": pid, "displayName": p["nombre"], "displayOption": "FitToPage",
             "height": LIENZO[1], "width": LIENZO[0],
             "objects": {"background": props(color=color(C["pagina"]), transparency=lit(0))}})
-        piezas = [fondo_header(pid)]
+        piezas = []
         texto_titulo = p.get("titulo") or p["nombre"]
         v_titulo, a = titulo(pid, texto_titulo)
         x_sep = TITULO["x"] + a + SEPARADOR["despues_titulo"]
@@ -665,6 +962,10 @@ def construir(bi: Path, forzar: bool) -> list[str]:
             if modo_fecha == "jerarquia":
                 segs = [{"columnas": [modelo.columna(c) for c in FILTRO_FECHA["campos"]], "titulo": FILTRO_FECHA["titulo"],
                          "valor_mas_largo": FILTRO_FECHA["valor_mas_largo"], "abrir_hasta": FILTRO_FECHA["abrir_hasta"]}]
+            elif modo_fecha == "ninguno":
+                segs = []
+                notas.append(f"AVISO {p['nombre']} · sin filtro de fecha («filtro_fecha»: «ninguno»): confirmar que la "
+                             "fuente no tiene fecha y que el analista lo decidió en el levantamiento (17 §4.2).")
             else:
                 segs = [{"columnas": [modelo.columna(c) for c in f["campos"]], "titulo": f["titulo"],
                          "valor_mas_largo": f["valor_mas_largo"]} for f in FILTROS_FECHA_SEPARADOS]
@@ -672,41 +973,77 @@ def construir(bi: Path, forzar: bool) -> list[str]:
             raise ErrorEspecificacion(f"{e} Todo tablero lleva la tabla Calendario estándar (regla 20) para el filtro de fecha.")
         for s in p.get("segmentaciones", []):
             segs.append({**s, "columnas": [modelo.columna(s["campo"])]})
-        if len(segs) > SEG["max_cantidad"]:
-            raise ErrorEspecificacion(f"Página «{p['nombre']}»: más de {SEG['max_cantidad']} filtros; preguntar al analista.")
         anchos, origenes = zip(*[ancho_segmentacion(s, guia) for s in segs]) if segs else ((), ())
-        anchos = acomodar_fila(list(anchos))
-        x = SEG["x0"]
-        for i, (s, ancho, origen) in enumerate(zip(segs, anchos, origenes)):
-            piezas.append(segmentacion(pid, i, x, ancho, s["columnas"], s["titulo"], s.get("abrir_hasta", 0)))
+        posiciones = acomodar_filtros(list(anchos))
+        filas_filtros = len({y for _, y, _ in posiciones}) or 1
+        for i, (s, (x, y, ancho), origen) in enumerate(zip(segs, posiciones, origenes)):
+            piezas.append(segmentacion(pid, i, x, y, ancho, s["columnas"], s["titulo"], s.get("abrir_hasta", 0)))
             notas.append(f"{p['nombre']} · filtro «{s['titulo']}»: ancho {ancho} ({origen})")
-            x += ancho + SEG["separacion"]
+        if filas_filtros > 1:
+            notas.append(f"AVISO {p['nombre']} · los filtros no caben en una fila: quedan en {filas_filtros} filas y el "
+                         "encabezado crece (caso atípico). Confirmar con el analista o pasar filtros al panel de filtros "
+                         "u otra página (17 §4.1).")
+        h_header = alto_header(filas_filtros)
+        piezas.insert(0, fondo_header(pid, h_header))
 
-        kpis = p.get("kpis", [])
-        if len(kpis) > 6:
-            raise ErrorEspecificacion(f"Página «{p['nombre']}»: máximo 6 KPI en la fila (17 §3).")
-        for i, (k, (xk, ak)) in enumerate(zip(kpis, posiciones_kpi(len(kpis)))):
-            piezas.append(tarjeta_kpi(pid, i, xk, ak, modelo.medida(k["medida"]), k["titulo"], k.get("color", "neutro")))
-
-        for i, b in enumerate(p.get("botones", [])[:3]):
+        # Franja de KPI y botones de navegación, debajo del encabezado (17 §3)
+        y_franja = h_header + CUERPO["separacion"]
+        fondo_franja = y_franja
+        botones = p.get("botones", [])
+        for i, b in enumerate(botones):
             if b["pagina"] not in ids:
                 raise ErrorEspecificacion(f"Botón «{b['texto']}»: la página «{b['pagina']}» no existe en la especificación.")
-            piezas.append(boton(pid, i, b["texto"], ids[b["pagina"]], b.get("variante", "menu")))
+            yb = h_header + BOTON["despues_header"] + i * BOTON["paso"]
+            piezas.append(boton(pid, i, b["texto"], ids[b["pagina"]], b.get("variante", "menu"), yb))
+            fondo_franja = max(fondo_franja, yb + BOTON["alto"])
+        x1_kpi = KPI["x1_con_botones"] if botones else CUERPO["x1"]
+        vp = p.get("vistas_pagina") or []
+        if vp and p.get("graficos"):
+            raise ErrorEspecificacion(f"Página «{p['nombre']}»: con «vistas_pagina» los gráficos van dentro de cada vista.")
+        x0_kpi = BOTON_VISTA_PAGINA["x"] + BOTON_VISTA_PAGINA["ancho"] + CUERPO["x0"] if vp else CUERPO["x0"]
+        if vp:  # botones de vista de página a la izquierda: reservan su alto en la franja
+            fondo_franja = max(fondo_franja, h_header + BOTON["despues_header"] + len(vp) * BOTON["paso"] - 4)
+        for i, (k, (xk, yk, ak)) in enumerate(zip(p.get("kpis", []), posiciones_kpi(len(p.get("kpis", [])), y_franja, x1_kpi, x0_kpi))):
+            piezas.append(tarjeta_kpi(pid, i, xk, yk, ak, modelo.medida(k["medida"]), k["titulo"], k.get("color", "neutro"),
+                                      k.get("valor", "completo")))
+            fondo_franja = max(fondo_franja, yk + KPI["alto"])
+        y_cuerpo = fondo_franja + CUERPO["separacion"] if fondo_franja > y_franja else y_franja
 
-        ocupadas = set()
-        for i, g in enumerate(p.get("graficos", [])):
-            celdas = {(int(g.get("fila", 1)), c) for c in range(int(g.get("columna", 1)),
-                                                               int(g.get("columna", 1)) + int(g.get("columnas", 1)))}
-            if celdas & ocupadas:
-                raise ErrorEspecificacion(f"Gráfico «{g.get('titulo')}» se monta sobre otro (fila/columna repetida).")
-            ocupadas |= celdas
+        if p.get("nota"):
+            piezas.append(nota(pid, str(p["nota"]), y_cuerpo))
+            y_cuerpo += NOTA["alto"] + NOTA["despues"]
+
+        if vp:
+            piezas_v, lista_m, grupos_v = vistas_pagina(pid, p["nombre"], vp, modelo,
+                                                        h_header + BOTON["despues_header"], y_cuerpo)
+            piezas += piezas_v
+            marcadores += lista_m
+            grupos_marcadores += grupos_v
+        for i, (g, xg, yg, ag, hg) in enumerate(posiciones_graficos(p.get("graficos", []), y_cuerpo, p["nombre"])):
+            if g.get("vistas"):
+                piezas_v, lista_m, grupo = vistas(pid, p["nombre"], g, modelo, 9000 + 40 * i, xg, yg, ag, hg)
+                piezas += piezas_v
+                marcadores += lista_m
+                grupos_marcadores.append(grupo)
+                continue
             if g.get("tipo") == "lineas" and campo(g.get("categoria", "x[x]")) != campo(EJE_TIEMPO):
                 notas.append(f"AVISO {p['nombre']} · «{g.get('titulo')}»: los gráficos de tiempo usan {EJE_TIEMPO} "
-                             "(«Enero 2026»); confirmar con el analista si es otra cosa.")
-            piezas.append(grafico(pid, g, modelo, 8000 + i))
+                             "(«Ene 26»); confirmar con el analista si es otra cosa.")
+            if (g.get("tipo") in ("lineas", "columnas") and campo(g.get("categoria", "x[x]"))[0] == TABLA_CALENDARIO
+                    and ag < 12 * EJE["ancho_mes"] + 60):
+                notas.append(f"AVISO {p['nombre']} · «{g.get('titulo')}»: con {ag:.0f} de ancho caben unos "
+                             f"{int((ag - 60) // EJE['ancho_mes'])} meses con su nombre completo; con más aparece una "
+                             "barra de desplazamiento. Si el periodo tiene más meses, darle más ancho (17 §6).")
+            piezas.append(grafico(pid, g, modelo, 8000 + i, xg, yg, ag, hg))
 
         for v in piezas:
             escribir_json(carpeta_p / "visuals" / v["name"] / "visual.json", v)
+
+    if marcadores:  # vistas con marcadores (17 §3.2): un grupo por lugar del cuerpo
+        for m in marcadores:
+            escribir_json(definicion / "bookmarks" / f"{m['name']}.bookmark.json", m)
+        escribir_json(definicion / "bookmarks" / "bookmarks.json", {"$schema": ESQ["bookmarks"],
+                                                                     "items": grupos_marcadores})
 
     escribir_json(manifiesto_ruta, {"programa": f"construir_reporte.py v{VERSION}", "especificacion": espec_ruta.name,
                                     "huella_reporte": huella(carpeta_rep)})
